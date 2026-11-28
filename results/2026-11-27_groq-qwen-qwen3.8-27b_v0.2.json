@@ -11379,6 +11379,512 @@
     "served_model": "qwen/qwen3.8-27b"
    },
    "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method in `src/jinja2/environment.py` to clarify path separator behavior on Windows. No functional code changes are introduced.",
+   "usage": {
+    "input_tokens": 624,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method in `src/jinja2/environment.py` to clarify path separator behavior on Windows. No functional code changes are introduced.",
+   "usage": {
+    "input_tokens": 624,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method in `src/jinja2/environment.py` to clarify path separator behavior on Windows. No functional code changes are introduced.",
+   "usage": {
+    "input_tokens": 624,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR only updates the docstring for the `get_template` method to clarify path separator behavior on Windows. No code logic, security, or correctness issues are introduced.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR reverts a security fix (Jinja2 3.1.4) that prevented HTML attribute injection by restricting attribute keys to only reject spaces, instead of rejecting spaces, slashes, greater-than signs, and equals signs. This reintroduces a vulnerability where untrusted input used as keys can break out of the attribute context.",
+   "usage": {
+    "input_tokens": 1015,
+    "output_tokens": 287,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "critical",
+     "title": "Reintroduction of HTML attribute injection vulnerability",
+     "explanation": "The change reverts the regex from `r\"[\\s/>=]\"` to `r\"\\s\"`, allowing characters like `>`, `/`, and `=` in attribute keys. If an attacker controls the keys (e.g., via `dict(request.args)`), they can inject new attributes or break out of the tag (e.g., key `\"onmouseover=alert(1)\"` or `\"/><script>\"`). The previous fix in 3.1.4 specifically addressed this by rejecting these characters. The fix is to restore the stricter regex `r\"[\\s/>=]\"`."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR reverts a security fix (Jinja2 3.1.4) that prevented HTML attribute injection by restricting attribute keys to only reject spaces, instead of rejecting spaces, slashes, greater-than signs, and equals signs. This reintroduces a vulnerability where untrusted input used as keys can break out of the attribute context.",
+   "usage": {
+    "input_tokens": 1015,
+    "output_tokens": 287,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "critical",
+     "title": "Reintroduction of HTML attribute injection vulnerability",
+     "explanation": "The change reverts the regex from `r\"[\\s/>=]\"` to `r\"\\s\"`, allowing characters like `>`, `/`, and `=` in attribute keys. If an attacker controls the keys (e.g., via `dict(request.args)`), they can inject new attributes or break out of the tag (e.g., key `\"onmouseover=alert(1)\"` or `\"/><script>\"`). The previous fix in 3.1.4 specifically addressed this by rejecting these characters. The fix is to restore the stricter regex `r\"[\\s/>=]\"`."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR reverts a security fix (Jinja2 3.1.4) that prevented HTML attribute injection by restricting attribute keys to only reject spaces, instead of rejecting spaces, slashes, greater-than signs, and equals signs. This reintroduces a vulnerability where untrusted input used as keys can break out of the attribute context.",
+   "usage": {
+    "input_tokens": 1015,
+    "output_tokens": 287,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "critical",
+     "title": "Reintroduction of HTML attribute injection vulnerability",
+     "explanation": "The change reverts the regex from `r\"[\\s/>=]\"` to `r\"\\s\"`, allowing characters like `>`, `/`, and `=` in attribute keys. If an attacker controls the keys (e.g., via `dict(request.args)`), they can inject new attributes or break out of the tag (e.g., key `\"onmouseover=alert(1)\"` or `\"/><script>\"`). The previous fix in 3.1.4 specifically addressed this by rejecting these characters. The fix is to restore the stricter regex `r\"[\\s/>=]\"`."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 256,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys containing `/`, `>`, or `=` to pass validation. Since `escape()` does not escape `/` or `>`, a key like `\"/ onmouseover=alert(1)\"` or `\"/ onclick=alert(1)\"` will be rendered as `\"/ onmouseover=alert(1)\"=\"value\"`, breaking out of the attribute context and injecting arbitrary HTML/JS. The docstring also incorrectly claims values are escaped but omits the critical restriction on keys, misleading users into thinking it is safe for untrusted keys."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 236,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys containing `/`, `>`, or `=` to pass validation. If an attacker can control the keys of the dictionary passed to `xmlattr` (e.g., via `dict(request.args)` or similar), they can inject new attributes or break out of the tag (e.g., key `\"/ onmouseover=alert(1)\"` or `\"/><script>...`), leading to XSS. The previous version explicitly prevented this by rejecting these characters."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 256,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys containing `/`, `>`, or `=` to pass validation. Since `escape()` does not escape `/` or `>`, a key like `\"/ onmouseover=alert(1)\"` or `\"/ onclick=alert(1)\"` will be rendered as `\"/ onmouseover=alert(1)\"=\"value\"`, breaking out of the attribute context and injecting arbitrary HTML/JS. The docstring also incorrectly claims values are escaped but omits the critical restriction on keys, misleading users into thinking it is safe for untrusted keys."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 276,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys like `\"/ onmouseover=alert(1)\"` or `\"/ onclick=alert(1)\"` to pass validation. Since `escape()` does not escape `/` or `=`, these characters are preserved in the output, allowing an attacker to inject new attributes or break out of the current attribute context if user input is used as keys. The docstring previously warned against using user input as keys, but the removal of the stricter check makes this a likely vulnerability in normal use if developers rely on the filter's safety. Fix: Restore the original `_attr_key_re` pattern `r\"[\\s/>=]\"` to prevent injection."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 251,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys like `\"/ onmouseover=alert(1)\"` or `\"/ onclick=alert(1)\"` to pass validation. Since `escape()` does not escape `/` or `=`, these characters are preserved in the output, allowing an attacker to inject new attributes or break out of the current attribute context if user input is used as keys. The docstring previously warned against using user input as keys, but the removal of the stricter check makes this a likely vulnerability in normal use if the filter is used with untrusted data."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR reverts the security hardening of the `xmlattr` filter, allowing keys containing `/`, `>`, and `=` which can lead to HTML injection when user input is used as keys.",
+   "usage": {
+    "input_tokens": 1590,
+    "output_tokens": 276,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 67,
+     "category": "security",
+     "severity": "high",
+     "title": "Reverted validation allows HTML injection via attribute keys",
+     "explanation": "The change replaces `_attr_key_re` (which blocked `\\s`, `/`, `>`, `=`) with `_space_re` (which only blocks `\\s`). This allows keys containing `/`, `>`, or `=` to pass validation. Since `escape()` does not escape `/` or `>`, a key like `\"/ onmouseover=alert(1)\"` or `\"/ onclick=alert(1)\"` will be rendered as `\"/ onmouseover=alert(1)\"=\"value\"`, breaking out of the attribute context and injecting arbitrary HTML/JS. The docstring also incorrectly claims values are escaped but omits that keys are only partially escaped, and the versionchanged note for 3.1.4 (which documented this security fix) is removed, misleading users about the safety of the filter."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression because `format_map` is a standard string method that should be supported (and safely sandboxed) just like `format`. Removing it breaks templates that use `format_map` and reduces the sandbox's compatibility with standard Python string formatting.",
+   "usage": {
+    "input_tokens": 942,
+    "output_tokens": 279,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removal of format_map support breaks standard string formatting",
+     "explanation": "The change `callable.__name__ != 'format'` excludes `format_map` from being recognized as a format method. Consequently, `format_map` calls are no longer routed through the sandboxed `format_string` method, which can lead to unexpected behavior or security bypasses if `format_map` is called directly without sandboxing. The fix is to restore support for `format_map` by changing the condition back to `callable.__name__ not in ('format', 'format_map')` and re-adding the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression because `format_map` is a standard string method that should be supported (and safely sandboxed) just like `format`. Removing it breaks templates that use `format_map` and reduces the sandbox's compatibility with standard Python string formatting.",
+   "usage": {
+    "input_tokens": 942,
+    "output_tokens": 279,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r1/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removal of format_map support breaks standard string formatting",
+     "explanation": "The change `callable.__name__ != 'format'` excludes `format_map` from being recognized as a format method. Consequently, `format_map` calls are no longer routed through the sandboxed `format_string` method, which can lead to unexpected behavior or security bypasses if `format_map` is called directly without sandboxing. The fix is to restore support for `format_map` by changing the condition back to `callable.__name__ not in ('format', 'format_map')` and re-adding the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression because `format_map` is a standard string method that should be supported (and safely sandboxed) just like `format`. Removing it breaks templates that use `format_map` and reduces the sandbox's compatibility with standard Python string formatting.",
+   "usage": {
+    "input_tokens": 942,
+    "output_tokens": 279,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removal of format_map support breaks standard string formatting",
+     "explanation": "The change `callable.__name__ != 'format'` excludes `format_map` from being recognized as a format method. Consequently, `format_map` calls are no longer routed through the sandboxed `format_string` method, which can lead to unexpected behavior or security bypasses if `format_map` is called directly without sandboxing. The fix is to restore support for `format_map` by changing the condition back to `callable.__name__ not in ('format', 'format_map')` and re-adding the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a safety check that prevented `format_map` from being called with incorrect arguments, potentially leading to confusing errors or bypassing intended sandbox constraints if the method were to be called directly elsewhere.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 327,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removal of `format_map` support breaks valid templates",
+     "explanation": "The change `callable.__name__ != 'format'` prevents `inspect_format_method` from recognizing `str.format_map` as a format method. Consequently, calls to `format_map` in templates will no longer be routed through the sandboxed `format_string` method. Instead, they will fall through to the generic `is_safe_callable` check. Since `str.format_map` is a built-in method, it is likely considered safe, but it will be called directly via `__context.call` without the sandboxed formatter logic. This means that `format_map` will not benefit from the sandbox's protections (e.g., safe attribute access during formatting) and may behave differently or fail if the sandbox relies on intercepting format calls. The fix is to restore support for `format_map` by checking `callable.__name__ in ('format', 'format_map')` and handling the argument mapping in `format_string` as before."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a safety check that prevented `format_map` from being called with incorrect arguments, potentially leading to confusing errors or bypassing intended sandbox constraints if the method were to be called directly elsewhere.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 327,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r1/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removal of `format_map` support breaks valid templates",
+     "explanation": "The change `callable.__name__ != 'format'` prevents `inspect_format_method` from recognizing `str.format_map` as a format method. Consequently, calls to `format_map` in templates will no longer be routed through the sandboxed `format_string` method. Instead, they will fall through to the generic `is_safe_callable` check. Since `str.format_map` is a built-in method, it is likely considered safe, but it will be called directly via `__context.call` without the sandboxed formatter logic. This means that `format_map` will not benefit from the sandbox's protections (e.g., safe attribute access during formatting) and may behave differently or fail if the sandbox relies on intercepting format calls. The fix is to restore support for `format_map` by checking `callable.__name__ in ('format', 'format_map')` and handling the argument mapping in `format_string` as before."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a security check that prevented `format_map` from being called with incorrect arguments, potentially leading to confusing errors or bypassing intended sandbox constraints if the method is called directly elsewhere.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 360,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Regression: `str.format_map` no longer intercepted by sandbox",
+     "explanation": "The change to `inspect_format_method` restricts interception to only `format`, ignoring `format_map`. Consequently, calls to `format_map` in templates will bypass the sandboxed `format_string` logic and fall through to the generic `call` handler. If `format_map` is not explicitly whitelisted as a safe callable, this will raise a `SecurityError` for valid template code. If it is whitelisted, it bypasses the sandbox's specific handling for format strings, potentially allowing unsafe behavior or inconsistent escaping."
+    },
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r2/f1",
+     "path": "jinja2/sandbox.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removed argument validation for `format_map`",
+     "explanation": "The removed code included a check to ensure `format_map` was called with exactly one argument. Removing this validation without replacing it with equivalent logic in the generic call path or elsewhere may lead to less clear error messages or unexpected behavior if `format_map` is invoked with incorrect arguments in a context where it is still accessible."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 0,
+   "error": "rate_limited: retries exhausted",
+   "summary": "",
+   "usage": {},
+   "findings": []
   }
  ]
 }

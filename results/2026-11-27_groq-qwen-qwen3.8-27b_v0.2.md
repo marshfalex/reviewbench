@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 26/31 (84%, 67–93) | 26/31 (84%, 67–93) | 78/93 runs; per-bug mean 84% (95% CI 67–93, 31 bugs) | not measured (44 of 47 unjudged) | 3/48 (6%, 2–17) | 44 | 0 |
+| L0 | all | 28/33 (85%, 69–93) | 28/33 (85%, 69–93) | 84/99 runs; per-bug mean 85% (95% CI 69–93, 33 bugs) | not measured (44 of 47 unjudged) | 3/51 (6%, 2–16) | 44 | 0 |
 | L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (44 of 47 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
-| L0 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 27/42 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (44 of 47 unjudged) | 0/36 (0%, 0–10) | 34 | 0 |
-| L1 | all | 25/31 (81%, 64–91) | 25/31 (81%, 64–91) | 73/91 runs; per-bug mean 81% (95% CI 64–91, 31 bugs) | not measured (52 of 54 unjudged) | 2/47 (4%, 1–14) | 52 | 3 |
-| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (52 of 54 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
-| L1 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 25/40 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (52 of 54 unjudged) | 0/36 (0%, 0–10) | 48 | 2 |
-| L2 | all | 29/31 (94%, 79–98) | 28/31 (90%, 75–97) | 84/92 runs; per-bug mean 91% (95% CI 76–97, 31 bugs) | not measured (44 of 44 unjudged) | 0/46 (0%, 0–8) | 44 | 1 |
+| L0 | hard | 11/16 (69%, 44–86) | 11/16 (69%, 44–86) | 33/48 runs; per-bug mean 69% (95% CI 44–86, 16 bugs) | not measured (44 of 47 unjudged) | 0/39 (0%, 0–9) | 34 | 0 |
+| L1 | all | 27/33 (82%, 66–91) | 27/33 (82%, 66–91) | 79/97 runs; per-bug mean 82% (95% CI 66–91, 33 bugs) | not measured (53 of 55 unjudged) | 2/50 (4%, 1–14) | 53 | 3 |
+| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (53 of 55 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
+| L1 | hard | 11/16 (69%, 44–86) | 11/16 (69%, 44–86) | 31/46 runs; per-bug mean 69% (95% CI 44–86, 16 bugs) | not measured (53 of 55 unjudged) | 0/39 (0%, 0–9) | 49 | 2 |
+| L2 | all | 30/32 (94%, 80–98) | 29/32 (91%, 76–97) | 87/95 runs; per-bug mean 92% (95% CI 77–97, 32 bugs) | not measured (44 of 44 unjudged) | 0/51 (0%, 0–7) | 44 | 2 |
 | L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (44 of 44 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
-| L2 | hard | 12/14 (86%, 60–96) | 12/14 (86%, 60–96) | 35/41 runs; per-bug mean 86% (95% CI 60–96, 14 bugs) | not measured (44 of 44 unjudged) | 0/34 (0%, 0–10) | 38 | 1 |
+| L2 | hard | 13/15 (87%, 62–96) | 13/15 (87%, 62–96) | 38/44 runs; per-bug mean 87% (95% CI 62–96, 15 bugs) | not measured (44 of 44 unjudged) | 0/39 (0%, 0–9) | 38 | 2 |
 
 ## Per case
 
@@ -161,3 +161,12 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 | py-0047-clean-jinja-required-block-check | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
 | py-0047-clean-jinja-required-block-check | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
 | py-0047-clean-jinja-required-block-check | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0048-clean-jinja-get-template-separator | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0048-clean-jinja-get-template-separator | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0048-clean-jinja-get-template-separator | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0049-jinja-xmlattr-invalid-key-chars | L0 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0049-jinja-xmlattr-invalid-key-chars | L1 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0049-jinja-xmlattr-invalid-key-chars | L2 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0050-jinja-sandbox-format-map | L0 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0050-jinja-sandbox-format-map | L1 | 3/3 | 3 | 0 | 0 | 0 | 1 | 0 |
+| py-0050-jinja-sandbox-format-map | L2 | 0/0 | 0 | 0 | 0 | 0 | 0 | 1 |

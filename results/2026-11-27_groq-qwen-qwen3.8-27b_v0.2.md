@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 26/31 (84%, 67–93) | 26/31 (84%, 67–93) | 78/93 runs; per-bug mean 84% (95% CI 67–93, 31 bugs) | not measured (35 of 38 unjudged) | 3/30 (10%, 4–26) | 35 | 0 |
-| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (35 of 38 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
-| L0 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 27/42 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (35 of 38 unjudged) | 0/18 (0%, 0–18) | 25 | 0 |
-| L1 | all | 25/31 (81%, 64–91) | 25/31 (81%, 64–91) | 73/91 runs; per-bug mean 81% (95% CI 64–91, 31 bugs) | not measured (43 of 45 unjudged) | 2/29 (7%, 2–22) | 43 | 3 |
-| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (43 of 45 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
-| L1 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 25/40 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (43 of 45 unjudged) | 0/18 (0%, 0–18) | 39 | 2 |
-| L2 | all | 29/31 (94%, 79–98) | 28/31 (90%, 75–97) | 84/92 runs; per-bug mean 91% (95% CI 76–97, 31 bugs) | not measured (35 of 35 unjudged) | 0/28 (0%, 0–12) | 35 | 2 |
-| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (35 of 35 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
-| L2 | hard | 12/14 (86%, 60–96) | 12/14 (86%, 60–96) | 35/41 runs; per-bug mean 86% (95% CI 60–96, 14 bugs) | not measured (35 of 35 unjudged) | 0/16 (0%, 0–19) | 29 | 2 |
+| L0 | all | 26/31 (84%, 67–93) | 26/31 (84%, 67–93) | 78/93 runs; per-bug mean 84% (95% CI 67–93, 31 bugs) | not measured (44 of 47 unjudged) | 3/48 (6%, 2–17) | 44 | 0 |
+| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (44 of 47 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
+| L0 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 27/42 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (44 of 47 unjudged) | 0/36 (0%, 0–10) | 34 | 0 |
+| L1 | all | 25/31 (81%, 64–91) | 25/31 (81%, 64–91) | 73/91 runs; per-bug mean 81% (95% CI 64–91, 31 bugs) | not measured (52 of 54 unjudged) | 2/47 (4%, 1–14) | 52 | 3 |
+| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (52 of 54 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
+| L1 | hard | 9/14 (64%, 39–84) | 9/14 (64%, 39–84) | 25/40 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (52 of 54 unjudged) | 0/36 (0%, 0–10) | 48 | 2 |
+| L2 | all | 29/31 (94%, 79–98) | 28/31 (90%, 75–97) | 84/92 runs; per-bug mean 91% (95% CI 76–97, 31 bugs) | not measured (44 of 44 unjudged) | 0/46 (0%, 0–8) | 44 | 1 |
+| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (44 of 44 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
+| L2 | hard | 12/14 (86%, 60–96) | 12/14 (86%, 60–96) | 35/41 runs; per-bug mean 86% (95% CI 60–96, 14 bugs) | not measured (44 of 44 unjudged) | 0/34 (0%, 0–10) | 38 | 1 |
 
 ## Per case
 
@@ -142,4 +142,22 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 | py-0040-clean-click-empty-envvar-is-none | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
 | py-0041-clean-click-invalid-glob-pattern | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
 | py-0041-clean-click-invalid-glob-pattern | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
-| py-0041-clean-click-invalid-glob-pattern | L2 | control | 0 | 0 | 0 | 0 | 0 | 1 |
+| py-0041-clean-click-invalid-glob-pattern | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0042-clean-click-confirm-default-none | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0042-clean-click-confirm-default-none | L1 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0042-clean-click-confirm-default-none | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0043-clean-click-choice-complete-case | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0043-clean-click-choice-complete-case | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0043-clean-click-choice-complete-case | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0044-clean-flask-untag-without-object-hook | L0 | control | 0 | 0 | 0 | 0 | 6 | 0 |
+| py-0044-clean-flask-untag-without-object-hook | L1 | control | 0 | 0 | 0 | 0 | 6 | 0 |
+| py-0044-clean-flask-untag-without-object-hook | L2 | control | 0 | 0 | 0 | 0 | 6 | 0 |
+| py-0045-clean-flask-cert-option-eager | L0 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0045-clean-flask-cert-option-eager | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0045-clean-flask-cert-option-eager | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0046-clean-flask-config-from-file-text | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0046-clean-flask-config-from-file-text | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0046-clean-flask-config-from-file-text | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0047-clean-jinja-required-block-check | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0047-clean-jinja-required-block-check | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0047-clean-jinja-required-block-check | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |

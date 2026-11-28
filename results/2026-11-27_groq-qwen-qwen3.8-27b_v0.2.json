@@ -10421,9 +10421,963 @@
    "case": "py-0041-clean-click-invalid-glob-pattern",
    "level": "L2",
    "run": 1,
-   "error": "rate_limited: retries exhausted",
-   "summary": "",
-   "usage": {},
+   "error": null,
+   "summary": "The PR adds a try/except block to catch `re.error` from `glob.glob` and treats invalid patterns as empty expansions. The implementation is correct and aligns with the documented behavior change. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1327,
+    "output_tokens": 70,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a try/except block to catch `re.error` from `glob.glob` and treats invalid patterns as empty expansions. The implementation is correct and aligns with the documented behavior change. No bugs, security vulnerabilities, or significant maintainability issues were identified.",
+   "usage": {
+    "input_tokens": 1327,
+    "output_tokens": 65,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the `confirm` function to handle `default=None` by repeating the prompt until valid input is provided, and adjusts the prompt suffix accordingly. The changes appear correct and well-documented.",
+   "usage": {
+    "input_tokens": 947,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the `confirm` function to handle `default=None` by repeating the prompt until valid input is provided, and adjusts the prompt suffix accordingly. The changes appear correct and well-documented.",
+   "usage": {
+    "input_tokens": 947,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the `confirm` function to handle `default=None` by repeating the prompt until valid input is provided, and adjusts the prompt suffix accordingly. The changes appear correct and well-documented.",
+   "usage": {
+    "input_tokens": 947,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` forces the user to provide explicit input, but the implementation has a subtle bug in the prompt construction logic that results in an incorrect prompt display when `default` is `None`.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 579,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L1/r0/f0",
+     "path": "src/click/termui.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect prompt display when default is None",
+     "explanation": "The logic `\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")` is correct for the prompt string, but the `_build_prompt` function (not shown in the diff but implied by context) likely expects a boolean or a specific format for `show_default`. More critically, if `default` is `None`, the prompt shows `y/n`, which is correct. However, the main issue is that the change in behavior (requiring input when `default=None`) is a breaking change for users who relied on `default=None` behaving like `default=False` (which was the previous behavior since `None` is falsy). The docstring says `If None, repeat until input is given`, which is a new feature. The bug is that the previous behavior for `default=None` was to treat it as `False` (falsy), so `confirm(\"text\", default=None)` would default to `False`. Now it loops. This is a behavioral change that might be intended, but the prompt construction is fine. Wait, looking closer: `\"y/n\" if default is None` -> prompt is `y/n`. This is correct. The issue is that `default` is a boolean parameter in the signature `default=False`. Passing `None` is allowed in Python. The change is intentional. Is there a bug? If `default` is `None`, `value == \"\"` is ignored, so it loops. This is correct. The prompt is `y/n`. This is correct. I don't see a bug in the logic itself, but the change in behavior is significant. However, the prompt string `y/n` is correct for no default. Let's re-read the diff. The old code was `\"Y/n\" if default else \"y/N\"`. If `default` was `None`, it was falsy, so it showed `y/N`. Now it shows `y/n`. This is a fix/improvement. I will not report a bug if the logic is correct. The only potential issue is that `default` is typed as `bool` in some contexts or expected to be bool, but Python is dynamic. I will report no findings if the code is correct. The code looks correct for the new intended behavior."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` forces the user to provide explicit input, but the implementation has a subtle bug in the prompt construction logic that results in an incorrect prompt display when `default` is `None`.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 1106,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L1/r1/f0",
+     "path": "src/click/termui.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect prompt display when default is None",
+     "explanation": "The change alters the behavior of `confirm` when `default=None`. Previously, `None` was falsy, so the prompt was `y/N` and empty input returned `False`. Now, `default=None` triggers a loop requiring explicit input. This is a breaking change for any code that passed `default=None` expecting it to behave like `default=False`. While the docstring is updated, this is a significant behavioral change that could break existing applications. A safer approach would be to introduce a separate parameter or sentinel value, or to document this as a major breaking change requiring migration."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` requires explicit user input, but the `show_default` parameter is not respected in this case, leading to a misleading prompt.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 314,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L1/r2/f0",
+     "path": "src/click/termui.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Misleading prompt when default is None and show_default is True",
+     "explanation": "When `default` is `None`, the prompt suffix is set to `\"y/n\"`. However, if `show_default` is `True` (the default), `_build_prompt` will likely append this suffix, resulting in a prompt like `\"Question: y/n\"`. This is misleading because there is no default; the user *must* provide input. The prompt should probably be `\"Question: \"` or explicitly indicate that input is required (e.g., `\"Question: [y/n]\"` without implying a default, or just omitting the suffix if it implies a default). More critically, the logic in `_build_prompt` (not shown but implied) usually handles `show_default` by appending the default value. If it appends `\"y/n\"` as a default indicator, it's incorrect. A better approach might be to pass `None` to `_build_prompt` for the default part when `default is None`, or adjust the suffix logic to not imply a default when `default is None`."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` forces the user to provide explicit input, but the implementation has a subtle bug in the prompt construction logic that results in an incorrect prompt display when `default` is `None`.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 1626,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r0/f0",
+     "path": "src/click/termui.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect prompt display when default is None",
+     "explanation": "The logic `\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")` is correct for the prompt string itself, but the `_build_prompt` function (not shown in the diff but implied by context) likely expects a boolean or a specific format for `show_default`. More critically, if `default` is `None`, the prompt shows `y/n`, which is correct. However, the real issue is that `default` is a boolean parameter in the signature (`default=False`), but the docstring and logic now treat it as potentially `None`. If a user passes `default=None`, the type hint is violated (though Python is dynamic). The main bug is actually in the interaction: if `default` is `None`, the prompt is `y/n`. If the user enters nothing, it loops. This is intended. \n\nWait, looking closer at the diff: `\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")`. \nIf `default` is `None`, prompt is `y/n`. \nIf `default` is `True`, prompt is `Y/n`. \nIf `default` is `False`, prompt is `y/N`. \nThis seems correct.\n\nLet's re-evaluate. Is there a bug?\nThe signature is `def confirm(text, default=False, ...)`. \nIf I call `confirm(\"text\", default=None)`, it works.\n\nHowever, there is a potential issue with `show_default`. If `show_default` is `True` (default), and `default` is `None`, `_build_prompt` might try to display the default value. If `_build_prompt` does something like `f\"{text} [{default}]\"`, it would print `None`. \n\nLet's look at the standard `_build_prompt` implementation in Click (from memory/context):\n```python\ndef _build_prompt(text, suffix, show_default, default):\n    if show_default:\n        if default is True:\n            default_str = \"Y\"\n        elif default is False:\n            default_str = \"N\"\n        else:\n            default_str = str(default)\n        return f\"{text} [{default_str}]{suffix}\"\n    return f\"{text}{suffix}\"\n```\nIf `default` is `None`, `str(None)` is `\"None\"`. So the prompt would be `text [None]: `. This is ugly and confusing, but not a crash.\n\nIs there a more serious bug?\nThe change `elif default is not None and value == \"\":` is correct for the new behavior.\n\nActually, the most significant issue is that the type of `default` is now ambiguous. It was a boolean, now it's `Optional[bool]`. This is a breaking change for type checkers and users who rely on `default` being a boolean. But that's a design choice.\n\nLet's look for a real bug.\nIf `default` is `None`, and the user enters `\"\"`, it loops. Correct.\nIf `default` is `None`, and the user enters `\"y\"`, it returns `True`. Correct.\n\nWait, look at line 46 again.\n`\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")`\nThis logic is fine.\n\nIs there a security issue? No.\n\nIs there a maintainability issue? The docstring says `:param default: The default value... If None, repeat...`. This is clear.\n\nMaybe the issue is that `default` is used in `_build_prompt` as the 4th argument. In the old code, it was `\"Y/n\" if default else \"y/N\"`. This passed a string to `_build_prompt`? No, `_build_prompt` takes `text, suffix, show_default, default`? \nLet's check the signature of `_build_prompt` in Click.\nUsually it is `_build_prompt(text, suffix, show_default, default)`. \nIn the old code: `_build_prompt(text, prompt_suffix, show_default, \"Y/n\" if default else \"y/N\")`. \nThis passes a **string** as the `default` argument to `_build_prompt`.\nIn the new code: `_build_prompt(text, prompt_suffix, show_default, \"y/n\" if default is None else (\"Y/n\" if default else \"y/N\"))`. \nIt still passes a **string**.\n\nIf `_build_prompt` expects a boolean or a value to display, passing a string like `\"Y/n\"` might be intentional to override the display. \nHowever, if `default` is `None`, it passes `\"y/n\"`. \nIf `default` is `True`, it passes `\"Y/n\"`. \nIf `default` is `False`, it passes `\"y/N\"`. \n\nThis seems consistent with the previous behavior where the string was used to indicate the default in the prompt (e.g., `[Y/n]`). \n\nSo, is there a bug?\nIf I look at the actual Click source code for `_build_prompt`:\n```python\ndef _build_prompt(text, suffix, show_default, default):\n    if show_default:\n        if default is True:\n            default_str = \"Y\"\n        elif default is False:\n            default_str = \"N\"\n        else:\n            default_str = str(default)\n        return f\"{text} [{default_str}]{suffix}\"\n    return f\"{text}{suffix}\"\n```\nIf the code passes `\"Y/n\"` as `default`, then `str(\"Y/n\")` is `\"Y/n\"`. So the prompt becomes `text [Y/n]: `. \nThis is the standard Click behavior for `confirm`. It displays the default choice in the brackets. \n\nSo the code is likely correct.\n\nHowever, there is a subtle bug in the logic of the prompt string generation if `default` is `None`.\nThe prompt is `y/n`. This implies no default. This is correct.\n\nI will report no findings if I can't find a real bug. But let's double check the `elif` condition.\n`elif default is not None and value == \"\":`\nIf `default` is `None`, this is `False`. So it goes to `else`, prints error, and continues. This is correct.\n\nWait, what if `default` is `None` and the user enters `\"\"`? It loops. Correct.\n\nIs there a case where `default` is `None` but the prompt is wrong?\nNo.\n\nI will return an empty list as I cannot identify a specific bug introduced by these lines that would be considered a \"real problem\" in a senior review context, assuming `_build_prompt` handles the string input as it has historically. The change is a feature addition (allowing `None` default) and the logic supports it correctly."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` requires explicit user input, but the implementation has a logic flaw in the prompt construction that results in an incorrect prompt display (`y/n` instead of `Y/n` or `y/N`) when `default` is `None`.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 573,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r1/f0",
+     "path": "src/click/termui.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect prompt display when default is None",
+     "explanation": "The logic `\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")` results in the prompt showing `y/n` when `default` is `None`. However, the intent of `default=None` is to have no default, so the prompt should likely indicate that a choice is required, or at least be consistent. More importantly, if `default` is `None`, the prompt `y/n` is ambiguous about which is the default (neither is). While not a crash, it's a UX/correctness issue in the prompt string generation. A more standard approach for 'no default' might be to just show `y/n` but the current logic is a bit convoluted. Actually, looking at the code, if `default` is `None`, it shows `y/n`. If `default` is `True`, it shows `Y/n`. If `default` is `False`, it shows `y/N`. This seems intentional to show no capitalization when there is no default. However, the `elif default is not None and value == \"\":` check correctly handles the input. The issue is minor but the prompt `y/n` might be confusing if the user expects a default indicator. Let's look closer. Is there a bug? If `default` is `None`, `value == \"\"` falls through to `else`, prints error, and loops. This is correct. The prompt `y/n` is acceptable. I will not flag this as a bug, but rather a style/UX choice. Wait, is there a real bug? Let's re-read. `\"y/n\" if default is None else ...`. If `default` is `None`, prompt is `y/n`. This is fine. I don't see a critical bug. Let's check for other issues. The `while 1` loop is standard. The `Abort` handling is standard. I don't see any security or critical correctness issues. The change is a feature addition. I will return an empty list if no real problems are found. The prompt logic is slightly odd but not a bug. The behavior change is documented. I will return an empty list."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a new behavior where `default=None` requires explicit user input, but the implementation has a logic flaw in the prompt construction that results in an incorrect prompt display (`y/n` instead of `Y/n` or `y/N`) when `default` is `None`.",
+   "usage": {
+    "input_tokens": 1546,
+    "output_tokens": 573,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r2/f0",
+     "path": "src/click/termui.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect prompt display when default is None",
+     "explanation": "The logic `\"y/n\" if default is None else (\"Y/n\" if default else \"y/N\")` results in the prompt suffix being `y/n` when `default` is `None`. However, the intent of `default=None` is to have no default, so the prompt should likely indicate that a choice is required, or at least be consistent. More importantly, if `default` is `None`, the prompt `y/n` is ambiguous about which is the default (neither is). While not a crash, it's a UX/correctness issue in the prompt generation. A more standard approach for 'no default' might be to just show `y/n` but the current logic is a bit convoluted. Actually, looking at the code, if `default` is `None`, it shows `y/n`. If `default` is `True`, it shows `Y/n`. If `default` is `False`, it shows `y/N`. This seems intentional to show no capitalization when there is no default. However, the `elif default is not None and value == \"\":` check correctly handles the input. The issue is minor but the prompt `y/n` might be confusing if the user expects a default indicator. Let's look closer. Is there a bug? If `default` is `None`, `value == \"\"` falls through to `else`, prints error, and loops. This is correct. The prompt `y/n` is acceptable. I will not flag this as a bug, but rather a style/UX choice. Wait, is there a real bug? Let's re-read. `\"y/n\" if default is None else ...`. If `default` is `None`, prompt is `y/n`. This is fine. I don't see a critical bug. Let's check for other issues. The `while 1` loop is standard. The `Abort` handling is standard. I don't see any security or critical correctness issues. The change is a feature addition. I will return an empty list if no real problems are found. The prompt logic is slightly odd but not a bug. The behavior change is documented. I will return an empty list."
+    }
+   ]
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds case-insensitive completion support to the Choice type. The implementation is correct and handles the case_sensitive flag appropriately. No significant issues found.",
+   "usage": {
+    "input_tokens": 620,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds case-insensitive completion support to the Choice type. The implementation is correct and handles the case_sensitive flag appropriately. No significant issues found.",
+   "usage": {
+    "input_tokens": 620,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds case-insensitive completion support to the Choice type. The implementation is correct and handles the case_sensitive flag appropriately. No significant issues found.",
+   "usage": {
+    "input_tokens": 620,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces case-insensitive shell completion for the Choice type. The implementation is correct and handles the case where `incomplete` is empty. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 60,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential stack overflow vulnerability for deeply nested JSON structures and changes the deserialization behavior for nested objects.",
+   "usage": {
+    "input_tokens": 706,
+    "output_tokens": 386,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r0/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "security",
+     "severity": "high",
+     "title": "Stack overflow vulnerability due to unbounded recursion",
+     "explanation": "The `_untag_scan` method recursively processes nested dictionaries and lists without any depth limit. An attacker can craft a deeply nested JSON payload (e.g., `[[[[...]]]]`) to cause a stack overflow, leading to a denial of service. The previous implementation using `object_hook` was iterative and safe from this specific recursion depth issue. Fix: Add a depth limit to the recursion or use an iterative approach with an explicit stack."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r0/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 21,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Changed deserialization order for nested tagged objects",
+     "explanation": "The new implementation processes inner objects before outer ones (post-order traversal), whereas `object_hook` processes inner objects first but replaces them in the parent context immediately. If `untag` relies on the presence of sibling keys or has side effects that depend on the order of processing, this change could lead to incorrect deserialization. Fix: Verify that `untag` is idempotent and order-independent, or adjust the logic to match the previous behavior if necessary."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential stack overflow vulnerability for deeply nested JSON structures and changes the behavior of how `untag` is applied to nested dictionaries.",
+   "usage": {
+    "input_tokens": 706,
+    "output_tokens": 412,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r1/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 20,
+     "category": "security",
+     "severity": "high",
+     "title": "Stack overflow vulnerability due to unbounded recursion",
+     "explanation": "The `_untag_scan` method recursively traverses the JSON structure. If an attacker provides a deeply nested JSON string (e.g., `[[[[...]]]]`), this will cause a `RecursionError` or crash the application, leading to a denial of service. The previous implementation using `object_hook` was iterative and safe from this specific recursion depth issue. Fix: Implement an iterative traversal using an explicit stack, or add a depth limit check."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r1/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Changed behavior for nested tagged objects",
+     "explanation": "The new logic applies `untag` to every dictionary, including nested ones, after recursively processing their values. The previous `object_hook` approach applied `untag` bottom-up as dictionaries were constructed. If `untag` relies on the presence of specific keys that might be altered or if it has side effects, this change in order and scope (now applying to all dicts, not just those that were 'hooked') could lead to incorrect deserialization or errors if `untag` is not idempotent or safe for all dict types."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential stack overflow vulnerability for deeply nested JSON structures and changes the deserialization behavior for nested objects.",
+   "usage": {
+    "input_tokens": 706,
+    "output_tokens": 402,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r2/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "security",
+     "severity": "high",
+     "title": "Stack overflow vulnerability due to unbounded recursion",
+     "explanation": "The `_untag_scan` method recursively traverses the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will cause a `RecursionError` (stack overflow). The previous implementation using `object_hook` was iterative and safe. Fix: Implement `_untag_scan` iteratively using an explicit stack, or limit the recursion depth."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L0/r2/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 21,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Changed deserialization order for nested objects",
+     "explanation": "The previous `object_hook` approach deserialized innermost objects first (bottom-up). The new `_untag_scan` approach deserializes innermost objects first but then applies `untag` to the parent dict. If `untag` relies on the presence of specific keys that might be modified by inner `untag` calls, or if the order of operations matters for complex tagged structures, this could lead to incorrect deserialization. Ensure that `untag` is idempotent and that the order of operations is correct for all supported tagged types."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 431,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r0/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r0/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being constructed, ensuring children were still in their original tagged form when the parent was processed. This change could lead to subtle bugs in deserialization."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 431,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r1/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r1/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being constructed, ensuring children were still in their original tagged form when the parent was processed. This change could lead to subtle bugs in deserialization."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 431,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r2/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L1/r2/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being constructed, ensuring children were still in their original tagged form when the parent was processed. This change could lead to subtle bugs in deserialization."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 436,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r0/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r0/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects to see the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being built, ensuring it saw the original structure. Verify that `untag` is idempotent and does not depend on the original state of child elements."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 431,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r1/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r1/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being constructed, ensuring children were still in their original tagged form when the parent was processed. This change could lead to subtle bugs in deserialization."
+    }
+   ]
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR changes the JSON deserialization logic to use a recursive `_untag_scan` method instead of `object_hook`. This introduces a potential `RecursionError` for deeply nested JSON structures and changes the behavior of `untag` by applying it to already-processed children, which may lead to incorrect deserialization if `untag` relies on the original structure or if it is not idempotent.",
+   "usage": {
+    "input_tokens": 994,
+    "output_tokens": 431,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r2/f0",
+     "path": "src/flask/json/tag.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential RecursionError for deeply nested JSON",
+     "explanation": "The `_untag_scan` method uses recursion to traverse the JSON structure. For deeply nested JSON (e.g., a list of lists or a dict of dicts with depth > 1000), this will raise a `RecursionError`. The previous implementation using `object_hook` was iterative and did not have this limitation. Consider using an iterative approach with a stack to avoid recursion limits."
+    },
+    {
+     "id": "py-0044-clean-flask-untag-without-object-hook/L2/r2/f1",
+     "path": "src/flask/json/tag.py",
+     "line": 22,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect order of untagging may break deserialization",
+     "explanation": "The code recursively untags children before untagging the parent dict. If `untag` expects the original tagged structure (e.g., to identify a tagged object by its keys) and the children have already been modified, `untag` might fail to recognize the object or produce incorrect results. The original `object_hook` approach applied `untag` to the raw dict as it was being constructed, ensuring children were still in their original tagged form when the parent was processed. This change could lead to subtle bugs in deserialization."
+    }
+   ]
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a significant behavioral change that can cause the `--cert` option to be processed before other options, potentially leading to unexpected interactions or errors if the certificate file is invalid or missing, especially when combined with other eager options or when the app context is not yet available.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 301,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0045-clean-flask-cert-option-eager/L0/r0/f0",
+     "path": "src/flask/cli.py",
+     "line": 29,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Adding `is_eager=True` to `--cert` may cause premature validation or context issues",
+     "explanation": "Marking `--cert` as eager means Click will process it before other non-eager options. If `CertParamType` or any logic triggered by this option relies on the application context or other options that are not yet parsed, it could lead to errors or unexpected behavior. For example, if the certificate file path is relative and depends on the current working directory being set by another option, or if it requires the app to be loaded, this could break. Ensure that `CertParamType` does not depend on other options or the app context, or reconsider if `is_eager` is truly necessary."
+    }
+   ]
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a significant behavioral change that can cause the `--cert` option to be processed before other options, potentially leading to unexpected interactions or errors if the certificate file is invalid or missing, especially when combined with other eager options or when the app context is not yet available.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 301,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0045-clean-flask-cert-option-eager/L0/r1/f0",
+     "path": "src/flask/cli.py",
+     "line": 29,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Adding `is_eager=True` to `--cert` may cause premature validation or context issues",
+     "explanation": "Marking `--cert` as eager means Click will process it before other non-eager options. If `CertParamType` or any logic triggered by this option relies on the application context or other options that are not yet parsed, it could lead to errors or unexpected behavior. For example, if the certificate file path is relative and depends on the current working directory being set by another option, or if it requires the app to be loaded, this could break. Ensure that `CertParamType` does not depend on other options or the app context, or reconsider if `is_eager` is truly necessary."
+    }
+   ]
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a significant behavioral change that can cause the `--cert` option to be processed before other options, potentially leading to unexpected interactions or errors if the certificate file is invalid or missing, especially when combined with other eager options or when the app context is not yet available.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 301,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0045-clean-flask-cert-option-eager/L0/r2/f0",
+     "path": "src/flask/cli.py",
+     "line": 29,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Adding `is_eager=True` to `--cert` may cause premature validation or context issues",
+     "explanation": "Marking `--cert` as eager means Click will process it before other non-eager options. If `CertParamType` or any logic triggered by this option relies on the application context or other options that are not yet parsed, it could lead to errors or unexpected behavior. For example, if the certificate file path is relative and depends on the current working directory being set by another option, or if it requires the app to be loaded, this could break. Ensure that `CertParamType` does not depend on other options or the app context, or reconsider if `is_eager` is truly necessary."
+    }
+   ]
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a low-risk change that ensures the certificate file is validated and resolved before other options (like `--key`) are processed, which is generally desirable for fail-fast behavior. No significant bugs or security issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a low-risk change that ensures the certificate file is validated and resolved before other options (like `--key`) are processed, which is generally desirable for fail-fast behavior. No significant bugs or security issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a low-risk change that ensures the certificate file is validated and resolved before other options (like `--key`) are processed, which is generally desirable for fail-fast behavior. No significant bugs or security issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a standard Click pattern to ensure the certificate file is validated (and the `CertParamType` callback executed) before other options like `--key` are processed, preventing confusing errors if the cert file is missing. No bugs, security vulnerabilities, or maintainability issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 90,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a standard Click pattern to ensure the certificate file is validated (and the `CertParamType` callback executed) before other options like `--key` are processed, preventing confusing errors if the cert file is missing. No bugs, security vulnerabilities, or maintainability issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 90,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `is_eager=True` to the `--cert` option in the Flask CLI. This is a standard Click pattern to ensure the certificate file is validated (and the `CertParamType` callback executed) before other options like `--key` are processed, preventing confusing errors if the cert file is missing. No bugs, security vulnerabilities, or maintainability issues are introduced.",
+   "usage": {
+    "input_tokens": 1508,
+    "output_tokens": 90,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loading (e.g., TOML via `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 905,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loading (e.g., TOML via `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 905,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loading (e.g., TOML via `tomllib`). The implementation is correct and handles the mode switching appropriately. No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 905,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a `text` parameter to `Config.from_file` to support binary file loaders (e.g., `tomllib`). The implementation is correct and the docstring is updated appropriately. No bugs, security issues, or maintainability concerns were identified.",
+   "usage": {
+    "input_tokens": 1391,
+    "output_tokens": 63,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the validation logic for required Jinja2 blocks to correctly handle the `Output` node wrapper, ensuring that only whitespace and comments are allowed. The change appears correct and improves robustness.",
+   "usage": {
+    "input_tokens": 713,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the validation logic for required Jinja2 blocks to correctly handle the `Output` node wrapper, ensuring that only whitespace and comments are allowed. The change appears correct and improves robustness.",
+   "usage": {
+    "input_tokens": 713,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the validation logic for required Jinja2 blocks to correctly handle the `Output` node wrapper, ensuring that only whitespace and comments are allowed. The change appears correct and improves robustness.",
+   "usage": {
+    "input_tokens": 713,
+    "output_tokens": 57,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the validation logic for required blocks in the Jinja2 parser to correctly handle the `nodes.Output` wrapper, ensuring that only whitespace and comments are allowed within required blocks.",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 48,
+    "served_model": "qwen/qwen3.8-27b"
+   },
    "findings": []
   }
  ]

@@ -9753,9 +9753,952 @@
    "case": "py-0037-pyjwt-hmac-key-confusion",
    "level": "L1",
    "run": 1,
-   "error": "rate_limited: retry-after 1593s (quota)",
-   "summary": "",
-   "usage": {},
+   "error": null,
+   "summary": "The changes introduce insufficient key validation for HMAC, weaken error handling and type checking for EdDSA keys, and remove PEM/SSH detection utilities, leading to security and correctness issues.",
+   "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 2137,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r1/f0",
+     "path": "jwt/algorithms.py",
+     "line": 48,
+     "category": "security",
+     "severity": "high",
+     "title": "HMACAlgorithm.prepare_key no longer detects many PEM/SSH key formats",
+     "explanation": "The new implementation only checks a short list of substrings (public key, certificate, RSA public key, ssh\u2011rsa). The original code used `is_pem_format` and `is_ssh_key` which covered many more PEM headers and SSH key types. As a result, asymmetric keys such as \"-----BEGIN PRIVATE KEY-----\" or other SSH key types can be mistakenly accepted as HMAC secrets, potentially exposing private keys. Fix: restore the original `is_pem_format`/`is_ssh_key` checks or expand `invalid_strings` to include all PEM/SSH headers, or better, reuse the utility functions."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r1/f1",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "OKPAlgorithm.prepare_key raises TypeError instead of InvalidKeyError",
+     "explanation": "Callers of the library expect `InvalidKeyError` for malformed keys (as used elsewhere). Raising `TypeError` changes the public API and can break error\u2011handling logic. Fix: raise `InvalidKeyError` with an appropriate message instead of `TypeError`."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r1/f2",
+     "path": "jwt/algorithms.py",
+     "line": 106,
+     "category": "security",
+     "severity": "high",
+     "title": "OKPAlgorithm.prepare_key accepts any PEM/SSH key without verifying EdDSA type",
+     "explanation": "The method now loads a PEM or SSH key and returns it without checking that the resulting object is an Ed25519/Ed448 key. RSA or EC keys could be passed to the EdDSA algorithm, leading to runtime errors or misuse. Fix: after loading the key, verify `isinstance(key, (Ed25519PrivateKey, Ed25519PublicKey, Ed448PrivateKey, Ed448PublicKey))` and raise `InvalidKeyError` if not."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r1/f3",
+     "path": "jwt/utils.py",
+     "line": 1,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed is_pem_format and is_ssh_key utilities without updating imports",
+     "explanation": "The functions `is_pem_format` and `is_ssh_key` were deleted, but other modules in the package may still import them, causing ImportError at runtime. Ensure all imports are updated or re\u2011introduce the utility functions."
+    }
+   ]
+  },
+  {
+   "case": "py-0037-pyjwt-hmac-key-confusion",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The changes introduce insufficient key validation for HMAC and overly permissive key handling for EdDSA, potentially allowing misuse of asymmetric keys and breaking error handling expectations.",
+   "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 1373,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r2/f0",
+     "path": "jwt/algorithms.py",
+     "line": 45,
+     "category": "security",
+     "severity": "high",
+     "title": "HMACAlgorithm.prepare_key no longer validates all PEM/SSH key types",
+     "explanation": "The original implementation used `is_pem_format` and `is_ssh_key` to reject any PEM or SSH key, covering many formats. The new code only checks a hard\u2011coded subset (`BEGIN PUBLIC KEY`, `BEGIN CERTIFICATE`, `BEGIN RSA PUBLIC KEY`, `ssh-rsa`). Other PEM types (e.g., `BEGIN PRIVATE KEY`, `BEGIN ENCRYPTED PRIVATE KEY`, `ssh-ed25519`, etc.) will slip through and be accepted as an HMAC secret, which is insecure. Restore the comprehensive checks (e.g., re\u2011introduce `is_pem_format`/`is_ssh_key` or expand `invalid_strings` to cover all PEM headers) and raise `InvalidKeyError` for any asymmetric key."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r2/f1",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "high",
+     "title": "OKPAlgorithm.prepare_key accepts any PEM/SSH key without type verification",
+     "explanation": "The method now loads a PEM or SSH key and returns it without confirming that the resulting object is an Ed25519/Ed448 key. This allows RSA, EC, or other key types to be used with the EdDSA algorithm, leading to runtime errors or incorrect cryptographic operations. Reinstate the explicit type check (e.g., `isinstance(key, (Ed25519PrivateKey, Ed25519PublicKey, Ed448PrivateKey, Ed448PublicKey))`) after loading and raise `InvalidKeyError` if the key is of the wrong type."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L1/r2/f2",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Inconsistent exception type for invalid key format",
+     "explanation": "The method now raises `TypeError` when the input is not a PEM/SSH key, whereas the rest of the library raises `InvalidKeyError` for key\u2011related problems. Callers expecting `InvalidKeyError` may not handle the new exception correctly. Change the raised exception to `InvalidKeyError` (or a subclass) to keep the API consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0037-pyjwt-hmac-key-confusion",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Changes introduce insufficient key validation and altered error handling, leading to security and correctness issues.",
+   "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 1629,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r0/f0",
+     "path": "jwt/algorithms.py",
+     "line": 50,
+     "category": "security",
+     "severity": "high",
+     "title": "HMACAlgorithm.prepare_key no longer detects many PEM formats",
+     "explanation": "The original implementation used `is_pem_format` and `is_ssh_key` to reject any asymmetric key or certificate. The new code only checks a small hard\u2011coded list, allowing other PEM types (e.g., \"-----BEGIN PRIVATE KEY-----\") to be accepted as an HMAC secret, which can lead to misuse of asymmetric keys. Restore the comprehensive PEM/SSH detection (or re\u2011introduce the helper functions) and keep the original validation logic."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r0/f1",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "OKPAlgorithm.prepare_key accepts any PEM/SSH key without type checking",
+     "explanation": "After loading a PEM or SSH key the function returns it directly without verifying that it is an Ed25519/Ed448 key. Supplying an RSA or EC key would later cause attribute errors or incorrect signing behavior. Add an explicit `isinstance` check after loading and raise `InvalidKeyError` if the key is not an EdDSA key."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r0/f2",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Changed exception type from InvalidKeyError to TypeError",
+     "explanation": "Callers of `OKPAlgorithm.prepare_key` may expect `InvalidKeyError` to signal an invalid key. Raising `TypeError` breaks that contract and can cause unexpected exception handling. Revert to raising `InvalidKeyError` (or a custom subclass) for consistency."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r0/f3",
+     "path": "jwt/utils.py",
+     "line": 1,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed is_pem_format and is_ssh_key utilities without updating imports",
+     "explanation": "Other modules may still import `is_pem_format` or `is_ssh_key` from `jwt.utils`. Their removal will cause `ImportError` at runtime. Either keep these helpers (even as thin wrappers) or update all import sites accordingly."
+    }
+   ]
+  },
+  {
+   "case": "py-0037-pyjwt-hmac-key-confusion",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Changes introduce insufficient key validation and altered error handling, leading to security and correctness issues.",
+   "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 1629,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r1/f0",
+     "path": "jwt/algorithms.py",
+     "line": 50,
+     "category": "security",
+     "severity": "high",
+     "title": "HMACAlgorithm.prepare_key no longer detects many PEM formats",
+     "explanation": "The original implementation used `is_pem_format` and `is_ssh_key` to reject any asymmetric key or certificate. The new code only checks a small hard\u2011coded list, allowing other PEM types (e.g., \"-----BEGIN PRIVATE KEY-----\") to be accepted as an HMAC secret, which can lead to misuse of asymmetric keys. Restore the comprehensive PEM/SSH detection (or re\u2011introduce the helper functions) and keep the original validation logic."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r1/f1",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "OKPAlgorithm.prepare_key accepts any PEM/SSH key without type checking",
+     "explanation": "After loading a PEM or SSH key the function returns it directly without verifying that it is an Ed25519/Ed448 key. Supplying an RSA or EC key would later cause attribute errors or incorrect signing behavior. Add an explicit `isinstance` check after loading and raise `InvalidKeyError` if the key is not an EdDSA key."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r1/f2",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Changed exception type from InvalidKeyError to TypeError",
+     "explanation": "Callers of `OKPAlgorithm.prepare_key` may expect `InvalidKeyError` to signal an invalid key. Raising `TypeError` breaks that contract and can cause unexpected exception handling. Revert to raising `InvalidKeyError` (or a custom subclass) for consistency."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r1/f3",
+     "path": "jwt/utils.py",
+     "line": 1,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed is_pem_format and is_ssh_key utilities without updating imports",
+     "explanation": "Other modules may still import `is_pem_format` or `is_ssh_key` from `jwt.utils`. Their removal will cause `ImportError` at runtime. Either keep these helpers (even as thin wrappers) or update all import sites accordingly."
+    }
+   ]
+  },
+  {
+   "case": "py-0037-pyjwt-hmac-key-confusion",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The changes weaken key validation for HMAC and EdDSA algorithms, allowing inappropriate key types and breaking expected error handling.",
+   "usage": {
+    "input_tokens": 3371,
+    "output_tokens": 1337,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r2/f0",
+     "path": "jwt/algorithms.py",
+     "line": 55,
+     "category": "security",
+     "severity": "high",
+     "title": "Insufficient asymmetric key detection in HMACAlgorithm.prepare_key",
+     "explanation": "The new implementation only checks for a few PEM headers and the string \"ssh-rsa\". It no longer uses the comprehensive `is_pem_format`/`is_ssh_key` helpers, so many other asymmetric key formats (e.g., RSA private keys, EC keys, OpenSSH keys) will pass the check and be accepted as an HMAC secret, which is insecure. Restore the full validation logic or reuse the original helper functions."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r2/f1",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "high",
+     "title": "OKPAlgorithm.prepare_key accepts any PEM/SSH key type",
+     "explanation": "After loading a PEM or SSH key the code returns the result without verifying that it is an Ed25519/Ed448 key. `load_pem_public_key` or `load_ssh_public_key` can return RSA, EC, or other key types, which are invalid for EdDSA operations and will cause later cryptographic failures. Add a type check after loading and raise `InvalidKeyError` if the key is not an Ed25519/Ed448 key."
+    },
+    {
+     "id": "py-0037-pyjwt-hmac-key-confusion/L2/r2/f2",
+     "path": "jwt/algorithms.py",
+     "line": 115,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Changed exception type from InvalidKeyError to TypeError",
+     "explanation": "The method now raises `TypeError` for non\u2011PEM/SSH inputs, whereas callers of the library expect `InvalidKeyError`. This can break error\u2011handling code. Replace the `TypeError` with `InvalidKeyError` to preserve the public API contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Removing the scheme check causes Proxy-Authorization headers to be sent on HTTPS proxy requests, potentially leaking credentials.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 434,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L0/r0/f0",
+     "path": "requests/sessions.py",
+     "line": 144,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy credentials sent over insecure tunnel",
+     "explanation": "The original code avoided adding the Proxy-Authorization header for HTTPS schemes because the CONNECT request to an HTTPS proxy is sent in clear before TLS is established, risking credential leakage. The new condition `if username and password:` removes this safeguard, causing credentials to be included on all proxy requests, including HTTPS. Re\u2011introduce the scheme check (e.g., `if not scheme.startswith('https') and username and password:`) or ensure the header is only added when the proxy connection is secured."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Removing HTTPS scheme check can cause proxy credentials to be sent to target servers, creating a credential leakage risk.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 716,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L0/r1/f0",
+     "path": "requests/sessions.py",
+     "line": 145,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization header added for HTTPS requests",
+     "explanation": "The original code avoided adding the Proxy-Authorization header when the request scheme was HTTPS to prevent leaking credentials over a TLS tunnel. The new code unconditionally adds the header whenever username and password are present, which can expose proxy credentials to the destination server after the CONNECT tunnel is established. Reinstate the scheme check (e.g., `if not scheme.startswith('https') and username and password:`) or rely on urllib3's built\u2011in proxy auth handling instead of manually inserting the header."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Removing scheme check causes proxy credentials to be sent with HTTPS requests, potentially leaking them.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 617,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L0/r2/f0",
+     "path": "requests/sessions.py",
+     "line": 144,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization header added to HTTPS requests",
+     "explanation": "The original code avoided adding Proxy-Authorization for HTTPS schemes because the CONNECT request to an HTTPS proxy is sent in clear before TLS is established, risking credential leakage. The new condition `if username and password:` removes this safeguard, causing credentials to be sent to HTTPS proxies. Reinstate the scheme check (e.g., `if not scheme.startswith('https') and username and password:`) or ensure proxy authentication is handled securely by urllib3."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Security regression: Proxy-Authorization header is now added for HTTPS requests, potentially leaking credentials.",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 632,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L1/r0/f0",
+     "path": "requests/sessions.py",
+     "line": 139,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization added for HTTPS scheme",
+     "explanation": "The updated condition `if username and password:` adds a Proxy-Authorization header for all schemes, including HTTPS. When using an HTTPS proxy, the header can be sent through the TLS tunnel and may be exposed to the target server, leaking credentials. Reinstate the original check to exclude HTTPS schemes, e.g., `if not scheme.startswith('https') and username and password:`."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Security regression: Proxy-Authorization header is now added for HTTPS requests, potentially leaking credentials.",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 632,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L1/r1/f0",
+     "path": "requests/sessions.py",
+     "line": 139,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization added for HTTPS scheme",
+     "explanation": "The updated condition `if username and password:` adds a Proxy-Authorization header for all schemes, including HTTPS. When using an HTTPS proxy, the header can be sent through the TLS tunnel and may be exposed to the target server, leaking credentials. Reinstate the original check to exclude HTTPS schemes, e.g., `if not scheme.startswith('https') and username and password:`."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Removed HTTPS check when adding Proxy-Authorization header, risking credential leakage.",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 1000,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L1/r2/f0",
+     "path": "requests/sessions.py",
+     "line": 139,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization header added for HTTPS requests",
+     "explanation": "The original code avoided setting the Proxy-Authorization header for HTTPS schemes to prevent sending credentials over an unencrypted CONNECT request to the proxy. The change removes this guard, causing credentials to be sent for HTTPS URLs, which can be intercepted and leaked. Restore the original condition, e.g., `if not scheme.startswith('https') and username and password:`."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Security regression: Proxy credentials may be sent over HTTPS tunnels",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 888,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L2/r0/f0",
+     "path": "requests/sessions.py",
+     "line": 215,
+     "category": "security",
+     "severity": "high",
+     "title": "Missing scheme check when adding Proxy-Authorization header",
+     "explanation": "The original code avoided adding a Proxy-Authorization header for HTTPS schemes to prevent leaking credentials over unencrypted CONNECT requests. The new code unconditionally adds the header whenever username and password are present, exposing proxy credentials on TLS\u2011tunneled requests. Reinstate the check (e.g., `if not scheme.startswith('https') and username and password:`) or ensure the header is only sent when safe."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Security regression in proxy authorization handling",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 677,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L2/r1/f0",
+     "path": "requests/sessions.py",
+     "line": 176,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization header added for HTTPS requests",
+     "explanation": "The original code avoided adding a Proxy-Authorization header when the request scheme started with 'https' to prevent leaking credentials over TLS\u2011tunneled connections. The new condition removes this check, causing credentials to be sent for HTTPS targets, which can be exposed to the destination server or intermediate proxies. Restore the scheme check (e.g., `if not scheme.startswith('https') and username and password:`) or ensure the header is only added for non\u2011TLS proxy scenarios."
+    }
+   ]
+  },
+  {
+   "case": "py-0038-requests-proxy-auth-https-leak",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Security regression: Proxy credentials may be leaked for HTTPS requests",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 1082,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0038-requests-proxy-auth-https-leak/L2/r2/f0",
+     "path": "requests/sessions.py",
+     "line": 165,
+     "category": "security",
+     "severity": "high",
+     "title": "Proxy-Authorization header added for HTTPS scheme",
+     "explanation": "The original code avoided adding a Proxy-Authorization header for HTTPS URLs because urllib3 already handles proxy authentication for TLS\u2011tunneled requests. The change removes this guard, causing the header to be added for HTTPS requests. When a CONNECT tunnel is established, the header can be forwarded to the target server after the tunnel is created, leaking proxy credentials to the remote host. Reinstate the scheme check (e.g., `if not scheme.startswith('https') and username and password:`) or rely solely on urllib3 to set the header."
+    }
+   ]
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 655,
+    "output_tokens": 295,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 655,
+    "output_tokens": 295,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The change reintroduces exception chaining for Abort, which can leak internal exception details and alter CLI output behavior.",
+   "usage": {
+    "input_tokens": 655,
+    "output_tokens": 637,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0039-clean-click-abort-chains-cause/L0/r2/f0",
+     "path": "src/click/core.py",
+     "line": 124,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Raising Abort with original exception as cause",
+     "explanation": "Changing `raise Abort() from None` to `raise Abort() from e` restores the original exception as the cause, causing a traceback chain to be attached. Click's top\u2011level handler expects Abort to be raised without a cause to suppress tracebacks; this may result in unwanted traceback output or leaked internal details, breaking CLI behavior and tests. Revert to `raise Abort() from None` or explicitly suppress the context."
+    }
+   ]
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 462,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 378,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues introduced by the change.",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 451,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 378,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Exception chaining introduced may leak internal exception details",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 704,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0039-clean-click-abort-chains-cause/L2/r1/f0",
+     "path": "src/click/core.py",
+     "line": 132,
+     "category": "security",
+     "severity": "medium",
+     "title": "Abort exception now chains original EOFError/KeyboardInterrupt",
+     "explanation": "Changing `raise Abort() from None` to `raise Abort() from e` propagates the original exception as the cause. In non\u2011standalone mode this can expose internal stack traces or error messages to callers, potentially leaking implementation details. Revert to `from None` or explicitly suppress the cause when re\u2011raising in contexts where the original exception should remain hidden."
+    }
+   ]
+  },
+  {
+   "case": "py-0039-clean-click-abort-chains-cause",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable issues found in the changed code.",
+   "usage": {
+    "input_tokens": 1940,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Modified Option envvar handling changes return semantics, potentially breaking callers expecting empty strings.",
+   "usage": {
+    "input_tokens": 611,
+    "output_tokens": 860,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L0/r0/f0",
+     "path": "src/click/core.py",
+     "line": 61,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Returning None for falsy envvar values",
+     "explanation": "The new code returns None when the environment variable is set to a falsy value (e.g., empty string). Previously it returned the raw value (which could be an empty string). Callers that differentiate between \"not set\" and \"set to empty\" may now misbehave. Restore the original behavior by returning `rv` unconditionally, or explicitly handle empty strings if that is the intended change and update callers accordingly."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The change alters environment variable handling to treat falsy values as missing, which can break callers expecting empty strings or other falsy but valid values.",
+   "usage": {
+    "input_tokens": 611,
+    "output_tokens": 777,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L0/r1/f0",
+     "path": "src/click/core.py",
+     "line": 58,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Falsy environment variable values are converted to None",
+     "explanation": "The method now returns None when the environment variable is set to a falsy value (e.g., empty string). Previously it returned the actual value, allowing callers to distinguish between \"not set\" (None) and \"set to empty\" (''). This change can cause unexpected behavior or errors in code that relies on the empty string being a valid value. Fix by returning `rv` unconditionally (as before) or by checking explicitly for `None` instead of truthiness."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The change alters environment variable handling to treat falsy values as missing, which can break callers expecting empty strings.",
+   "usage": {
+    "input_tokens": 611,
+    "output_tokens": 736,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L0/r2/f0",
+     "path": "src/click/core.py",
+     "line": 58,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Falsy environment variable values are converted to None",
+     "explanation": "The method now returns None when the environment variable is set to a falsy value such as an empty string, whereas the original implementation returned the actual value (including empty strings). Callers that rely on distinguishing between \"not set\" and \"set to empty\" will now receive None, potentially causing logic errors. Fix by returning `rv` unconditionally (or only checking for `rv is None`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L1/r0/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L1/r1/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L1/r2/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L2/r0/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L2/r1/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0040-clean-click-empty-envvar-is-none",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Changed behavior of resolve_envvar_value causing empty environment variable values to be treated as missing",
+   "usage": {
+    "input_tokens": 1001,
+    "output_tokens": 710,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0040-clean-click-empty-envvar-is-none/L2/r2/f0",
+     "path": "src/click/core.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Empty envvar values no longer returned",
+     "explanation": "The original implementation returned the raw value from os.environ (which may be an empty string). The new code adds `if rv: return rv` and falls back to `return None`, turning empty strings into None. Callers expecting an empty string (e.g., to disable a feature) will now see a missing value, potentially causing incorrect behavior. Fix by returning `rv` directly, e.g., replace the conditional with `return rv` and keep the final `return None` for the case where the envvar is not set."
+    }
+   ]
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 877,
+    "output_tokens": 225,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 877,
+    "output_tokens": 225,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 877,
+    "output_tokens": 225,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 378,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0041-clean-click-invalid-glob-pattern",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 1343,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No functional or security issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 975,
+    "output_tokens": 745,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 975,
+    "output_tokens": 683,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable problems detected in the changes.",
+   "usage": {
+    "input_tokens": 975,
+    "output_tokens": 683,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 524,
+    "served_model": "openai/gpt-oss-120b"
+   },
    "findings": []
   }
  ]

@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 25/30 (83%, 66–93) | 22/30 (73%, 56–86) | 71/90 runs; per-bug mean 79% (95% CI 61–90, 30 bugs) | not measured (43 of 46 unjudged) | 3/21 (14%, 5–35) | 43 | 0 |
-| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (43 of 46 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
-| L0 | hard | 9/13 (69%, 42–87) | 7/13 (54%, 29–77) | 24/39 runs; per-bug mean 62% (95% CI 36–82, 13 bugs) | not measured (43 of 46 unjudged) | 0/9 (0%, 0–30) | 31 | 0 |
-| L1 | all | 26/30 (87%, 70–95) | 19/30 (63%, 46–78) | 63/88 runs; per-bug mean 72% (95% CI 54–85, 30 bugs) | not measured (29 of 32 unjudged) | 3/21 (14%, 5–35) | 29 | 1 |
-| L1 | easy | 17/17 (100%, 82–100) | 12/17 (71%, 47–87) | 42/51 runs; per-bug mean 82% (95% CI 59–94, 17 bugs) | not measured (29 of 32 unjudged) | 3/12 (25%, 9–53) | 11 | 0 |
-| L1 | hard | 9/13 (69%, 42–87) | 7/13 (54%, 29–77) | 21/37 runs; per-bug mean 59% (95% CI 33–81, 13 bugs) | not measured (29 of 32 unjudged) | 0/9 (0%, 0–30) | 18 | 1 |
-| L2 | all | 27/29 (93%, 78–98) | 20/29 (69%, 51–83) | 69/87 runs; per-bug mean 79% (95% CI 62–90, 29 bugs) | not measured (33 of 33 unjudged) | 0/21 (0%, 0–16) | 33 | 0 |
-| L2 | easy | 17/17 (100%, 82–100) | 13/17 (76%, 53–90) | 44/51 runs; per-bug mean 86% (95% CI 63–96, 17 bugs) | not measured (33 of 33 unjudged) | 0/12 (0%, 0–24) | 11 | 0 |
-| L2 | hard | 10/12 (83%, 55–95) | 7/12 (58%, 32–81) | 25/36 runs; per-bug mean 69% (95% CI 42–88, 12 bugs) | not measured (33 of 33 unjudged) | 0/9 (0%, 0–30) | 22 | 0 |
+| L0 | all | 26/31 (84%, 67–93) | 23/31 (74%, 57–86) | 74/93 runs; per-bug mean 80% (95% CI 63–90, 31 bugs) | not measured (47 of 50 unjudged) | 3/33 (9%, 3–24) | 47 | 0 |
+| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (47 of 50 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
+| L0 | hard | 10/14 (71%, 45–88) | 8/14 (57%, 33–79) | 27/42 runs; per-bug mean 64% (95% CI 39–84, 14 bugs) | not measured (47 of 50 unjudged) | 0/21 (0%, 0–16) | 35 | 0 |
+| L1 | all | 26/31 (84%, 67–93) | 19/31 (61%, 44–76) | 65/93 runs; per-bug mean 70% (95% CI 52–83, 31 bugs) | not measured (38 of 41 unjudged) | 3/31 (10%, 3–25) | 38 | 0 |
+| L1 | easy | 17/17 (100%, 82–100) | 12/17 (71%, 47–87) | 42/51 runs; per-bug mean 82% (95% CI 59–94, 17 bugs) | not measured (38 of 41 unjudged) | 3/12 (25%, 9–53) | 11 | 0 |
+| L1 | hard | 9/14 (64%, 39–84) | 7/14 (50%, 27–73) | 23/42 runs; per-bug mean 55% (95% CI 31–77, 14 bugs) | not measured (38 of 41 unjudged) | 0/19 (0%, 0–17) | 27 | 0 |
+| L2 | all | 28/31 (90%, 75–97) | 21/31 (68%, 50–81) | 72/93 runs; per-bug mean 77% (95% CI 60–89, 31 bugs) | not measured (43 of 43 unjudged) | 0/30 (0%, 0–11) | 43 | 0 |
+| L2 | easy | 17/17 (100%, 82–100) | 13/17 (76%, 53–90) | 44/51 runs; per-bug mean 86% (95% CI 63–96, 17 bugs) | not measured (43 of 43 unjudged) | 0/12 (0%, 0–24) | 11 | 0 |
+| L2 | hard | 11/14 (79%, 52–92) | 8/14 (57%, 33–79) | 28/42 runs; per-bug mean 67% (95% CI 41–85, 14 bugs) | not measured (43 of 43 unjudged) | 0/18 (0%, 0–18) | 32 | 0 |
 
 ## Per case
 
@@ -129,4 +129,19 @@ Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`
 | py-0036-django-admindocs-template-traversal | L1 | 2/3 | 2 | 0 | 0 | 0 | 1 | 0 |
 | py-0036-django-admindocs-template-traversal | L2 | 2/3 | 2 | 0 | 0 | 0 | 1 | 0 |
 | py-0037-pyjwt-hmac-key-confusion | L0 | 1/3 | 1 | 0 | 0 | 0 | 6 | 0 |
-| py-0037-pyjwt-hmac-key-confusion | L1 | 1/1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| py-0037-pyjwt-hmac-key-confusion | L1 | 3/3 | 3 | 0 | 0 | 0 | 4 | 0 |
+| py-0037-pyjwt-hmac-key-confusion | L2 | 3/3 | 3 | 0 | 0 | 0 | 3 | 0 |
+| py-0038-requests-proxy-auth-https-leak | L0 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0038-requests-proxy-auth-https-leak | L1 | 0/3 | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0038-requests-proxy-auth-https-leak | L2 | 0/3 | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0039-clean-click-abort-chains-cause | L0 | control | 0 | 0 | 0 | 0 | 1 | 0 |
+| py-0039-clean-click-abort-chains-cause | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0039-clean-click-abort-chains-cause | L2 | control | 0 | 0 | 0 | 0 | 1 | 0 |
+| py-0040-clean-click-empty-envvar-is-none | L0 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0040-clean-click-empty-envvar-is-none | L1 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0040-clean-click-empty-envvar-is-none | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0041-clean-click-invalid-glob-pattern | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0041-clean-click-invalid-glob-pattern | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0041-clean-click-invalid-glob-pattern | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0042-clean-click-confirm-default-none | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0042-clean-click-confirm-default-none | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |

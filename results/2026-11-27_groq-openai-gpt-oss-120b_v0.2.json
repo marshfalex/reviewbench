@@ -11285,6 +11285,718 @@
     "served_model": "openai/gpt-oss-120b"
    },
    "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Potential breaking change due to added positional argument",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 782,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L1/r1/f0",
+     "path": "src/flask/config.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "New `text` parameter shifts positional arguments",
+     "explanation": "The `from_file` signature now includes `text` after `silent`. Existing callers that use three positional arguments (`filename, load, silent`) will have their `silent` value interpreted as `text`, causing silent handling to break and possibly raise errors. This is a backward\u2011incompatible change. Make `text` a keyword\u2011only argument (e.g., `def from_file(..., silent: bool = False, *, text: bool = True)`) or place it after a `*` to preserve the original positional contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 476,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 483,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No concrete bugs, security issues, or maintainability problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 581,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No concrete bugs, security issues, or maintainability problems directly introduced by the changes.",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 602,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The updated required\u2011block validation incorrectly rejects non\u2011Output nodes, breaking allowed comment handling.",
+   "usage": {
+    "input_tokens": 764,
+    "output_tokens": 1012,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0047-clean-jinja-required-block-check/L0/r0/f0",
+     "path": "src/jinja2/parser.py",
+     "line": 38,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Required block check rejects comments or other non\u2011Output nodes",
+     "explanation": "The original logic only inspected the children of each body node, assuming they all have a .nodes attribute. The new code adds an explicit `isinstance(body_node, nodes.Output)` check and fails if the body node is any other type. Required blocks are allowed to contain comments (nodes.Comment) or other non\u2011Output nodes, so this change will raise a parser error for valid templates. Fix by removing the `not isinstance(body_node, nodes.Output)` part and handling nodes that lack a .nodes attribute gracefully, e.g., skip them or treat them as acceptable if they are comments."
+    }
+   ]
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 764,
+    "output_tokens": 990,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 764,
+    "output_tokens": 805,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The new required\u2011block validation incorrectly rejects comment nodes, breaking the intended allowance for comments in required blocks.",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 963,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0047-clean-jinja-required-block-check/L1/r0/f0",
+     "path": "src/jinja2/parser.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Required block validation rejects comments",
+     "explanation": "The updated logic checks `if not isinstance(body_node, nodes.Output)` and fails, which means any non\u2011Output node (e.g., `nodes.Comment`) triggers an error. The comment in the code states that required blocks may contain *comments or whitespace*, so comments should be allowed. This change will cause valid templates with comments in required blocks to raise a `TemplateAssertionError`.\nFix: Extend the condition to treat comment nodes as acceptable, e.g., `if not isinstance(body_node, (nodes.Output, nodes.Comment))` and adjust the inner check accordingly."
+    }
+   ]
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 1177,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Regression in required block validation: comments are now incorrectly rejected",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 1295,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0047-clean-jinja-required-block-check/L1/r2/f0",
+     "path": "src/jinja2/parser.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Required blocks containing only comments raise an error",
+     "explanation": "The new validation loop treats any node that is not an `Output` as a violation. Jinja allows required blocks to contain only comments, which are represented by `nodes.Comment`. The original implementation ignored non\u2011Output nodes, but the rewrite now fails on them, causing valid templates to raise `TemplateAssertionError`. Fix by allowing `nodes.Comment` (and possibly other non\u2011output nodes) or by only inspecting `Output` nodes and skipping others:\n```python\nif node.required:\n    for body_node in node.body:\n        if isinstance(body_node, nodes.Output):\n            if any(\n                not isinstance(child, nodes.TemplateData) or not child.data.isspace()\n                for child in body_node.nodes\n            ):\n                self.fail(...)\n        elif not isinstance(body_node, nodes.Comment):\n            self.fail(...)\n```"
+    }
+   ]
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Regression in required block validation disallows comments, breaking intended behavior.",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 1080,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0047-clean-jinja-required-block-check/L2/r0/f0",
+     "path": "src/jinja2/parser.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Required blocks reject comments after refactor",
+     "explanation": "The new validation logic treats any node that is not an Output as a failure. Required blocks are documented to allow comments, but comment nodes (e.g., nodes.Comment) are now rejected, causing valid templates to raise a TemplateAssertionError. Adjust the condition to also accept comment nodes (or explicitly skip them) so that comments are permitted alongside whitespace."
+    }
+   ]
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 1225,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0047-clean-jinja-required-block-check",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1151,
+    "output_tokens": 935,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found in the documentation changes.",
+   "usage": {
+    "input_tokens": 683,
+    "output_tokens": 101,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found in the documentation changes.",
+   "usage": {
+    "input_tokens": 683,
+    "output_tokens": 101,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found in the documentation changes.",
+   "usage": {
+    "input_tokens": 683,
+    "output_tokens": 98,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0048-clean-jinja-get-template-separator",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1405,
+    "output_tokens": 69,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The XML attribute filter no longer validates unsafe characters in attribute names, reintroducing a potential injection vulnerability.",
+   "usage": {
+    "input_tokens": 1062,
+    "output_tokens": 540,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 78,
+     "category": "security",
+     "severity": "high",
+     "title": "Insufficient validation of XML attribute keys allows unsafe characters",
+     "explanation": "The filter now only checks for spaces in attribute names, permitting '/', '>', and '=' characters that can break SGML/XML parsing and enable XSS or other injection attacks. Reinstate the original validation (e.g., using a regex that rejects whitespace, '/', '>', and '=') or explicitly reject any characters not allowed by the HTML spec."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Reduced attribute name validation re\u2011introduces unsafe characters, allowing potential HTML injection via attribute names.",
+   "usage": {
+    "input_tokens": 1062,
+    "output_tokens": 542,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 27,
+     "category": "security",
+     "severity": "high",
+     "title": "Missing validation for '/', '>', and '=' in XML attribute names",
+     "explanation": "The original implementation rejected attribute keys containing '/', '>', or '=' to prevent breaking the SGML/XML attribute syntax and possible injection attacks. The new code only checks for spaces, allowing these characters which can be used to inject malformed attributes or break HTML structure, leading to XSS. Reinstate the original regex (or add explicit checks) to reject keys containing any of these characters."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The change relaxes XML attribute name validation, allowing characters that can break attribute parsing and reintroduce injection vulnerabilities.",
+   "usage": {
+    "input_tokens": 1062,
+    "output_tokens": 581,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L0/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 78,
+     "category": "security",
+     "severity": "high",
+     "title": "Insufficient validation of XML attribute names",
+     "explanation": "The original implementation rejected attribute keys containing spaces, '/', '>', or '=' to prevent malformed SGML/XML attributes and potential XSS. The new code only checks for spaces, allowing '/', '>', and '=' which can break the attribute syntax and be exploited for injection. Restore the original regex (or expand the new one) to reject these characters, e.g., use `_attr_key_re = re.compile(r\"[\\s/>=]\", flags=re.ASCII)` and validate against it."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The change relaxes attribute name validation, allowing characters that can break HTML/XML syntax or enable injection attacks.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1359,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 47,
+     "category": "security",
+     "severity": "medium",
+     "title": "Removed validation for unsafe characters in attribute names",
+     "explanation": "The previous implementation rejected attribute names containing '/', '>', or '=' because they can break SGML/XML parsing and enable attribute injection. The new code only checks for spaces, allowing these characters. This can produce malformed markup (e.g., a key containing '=' yields `foo=\"bar\"=\"value\"`) and may be exploitable for XSS via crafted attribute names. Reinstate the original regex (e.g., `_attr_key_re = re.compile(r\"[\\s/>=]\", flags=re.ASCII)`) and use it to validate keys, or extend the current check to reject these characters as well."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The change relaxes attribute name validation, allowing characters that can break HTML/XML syntax or enable injection attacks.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1359,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 47,
+     "category": "security",
+     "severity": "medium",
+     "title": "Removed validation for unsafe characters in attribute names",
+     "explanation": "The previous implementation rejected attribute names containing '/', '>', or '=' because they can break SGML/XML parsing and enable attribute injection. The new code only checks for spaces, allowing these characters. This can produce malformed markup (e.g., a key containing '=' yields `foo=\"bar\"=\"value\"`) and may be exploitable for XSS via crafted attribute names. Reinstate the original regex (e.g., `_attr_key_re = re.compile(r\"[\\s/>=]\", flags=re.ASCII)`) and use it to validate keys, or extend the current check to reject these characters as well."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The XML attribute filter no longer validates attribute names for characters that can break SGML/XML syntax, allowing potentially malformed markup.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 711,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L1/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Insufficient validation of attribute names",
+     "explanation": "The filter now only checks for spaces in attribute keys (using `_space_re`). Previously it also rejected '/', '>', and '=' characters via `_attr_key_re`. Allowing these characters can produce invalid or ambiguous HTML/XML attributes (e.g., `foo/>=\"value\"`), leading to broken markup and possible injection vectors. Reinstate the original validation or extend the regex to reject all characters that are illegal in attribute names."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The change relaxes attribute name validation, allowing characters that can break HTML/XML syntax or enable injection attacks.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1359,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r0/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 47,
+     "category": "security",
+     "severity": "medium",
+     "title": "Removed validation for unsafe characters in attribute names",
+     "explanation": "The previous implementation rejected attribute names containing '/', '>', or '=' because they can break SGML/XML parsing and enable attribute injection. The new code only checks for spaces, allowing these characters. This can produce malformed markup (e.g., a key containing '=' yields `foo=\"bar\"=\"value\"`) and may be exploitable for XSS via crafted attribute names. Reinstate the original regex (e.g., `_attr_key_re = re.compile(r\"[\\s/>=]\", flags=re.ASCII)`) and use it to validate keys, or extend the current check to reject these characters as well."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The XML attribute filter no longer validates attribute names for characters that can break SGML/XML syntax, allowing potentially malformed markup.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 733,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r1/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Insufficient validation of attribute names",
+     "explanation": "The filter now only checks for spaces in attribute keys (using `_space_re`). Previously it also rejected '/', '>', and '=' characters via `_attr_key_re`. Allowing these characters can produce invalid or ambiguous HTML/XML attributes (e.g., `foo/>=\"value\"`), leading to broken markup and possible injection vectors. Reinstate the original validation or extend the regex to reject all characters that are not allowed in attribute names, e.g., `re.compile(r\"[\\s/>=]\", flags=re.ASCII)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0049-jinja-xmlattr-invalid-key-chars",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The XML attribute filter no longer validates attribute names for characters that can break SGML/XML syntax, allowing potentially malformed markup.",
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 733,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0049-jinja-xmlattr-invalid-key-chars/L2/r2/f0",
+     "path": "src/jinja2/filters.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Insufficient validation of attribute names",
+     "explanation": "The filter now only checks for spaces in attribute keys (using `_space_re`). Previously it also rejected '/', '>', and '=' characters via `_attr_key_re`. Allowing these characters can produce invalid or ambiguous HTML/XML attributes (e.g., `foo/>=\"value\"`), leading to broken markup and possible injection vectors. Reinstate the original validation or extend the regex to reject all characters that are not allowed in attribute names, e.g., `re.compile(r\"[\\s/>=]\", flags=re.ASCII)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Removal of format_map handling in sandbox breaks safety checks, allowing unsafe formatting calls to bypass the sandbox.",
+   "usage": {
+    "input_tokens": 970,
+    "output_tokens": 1002,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 19,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer recognized by inspect_format_method",
+     "explanation": "The function `inspect_format_method` now only accepts callables named 'format'. Calls to the built\u2011in `str.format_map` are no longer detected, so later code treats them as normal calls. This bypasses the sandbox's custom formatter, allowing a malicious mapping object to execute arbitrary code via `__getitem__` or other methods. Re\u2011introduce support for `format_map` (e.g., check `callable.__name__ in ('format', 'format_map')`) and restore the corresponding handling in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Removal of format_map handling introduces a security regression and potential runtime errors.",
+   "usage": {
+    "input_tokens": 970,
+    "output_tokens": 1466,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r1/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer recognized as safe formatting method",
+     "explanation": "The `inspect_format_method` function now only accepts callables named 'format'. Calls to `str.format_map` will no longer be intercepted, allowing sandboxed code to invoke the original `format_map` implementation directly, which can expose unsafe attribute access via the mapping argument. Reinstate support for `format_map` by checking `callable.__name__ in ('format', 'format_map')` and handling it in `format_string` as before."
+    },
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r1/f1",
+     "path": "jinja2/sandbox.py",
+     "line": 35,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed `format_func` parameter from `format_string` signature",
+     "explanation": "The method signature was changed, but the surrounding code that relied on the parameter (e.g., handling of `format_map`) was only partially removed, leaving a mismatch between expected and actual behavior. Either fully re\u2011implement `format_map` handling or document that the method no longer supports it to avoid confusion."
+    },
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r1/f2",
+     "path": "jinja2/sandbox.py",
+     "line": 54,
+     "category": "security",
+     "severity": "high",
+     "title": "`__call__` now bypasses sandbox for `format_map`",
+     "explanation": "Because `inspect_format_method` no longer returns a formatter for `format_map`, the call `__self.format_string(fmt, args, kwargs)` is executed without the special handling that sanitizes the mapping. This can allow sandboxed templates to execute arbitrary code via a crafted mapping. Restore the original call `__self.format_string(fmt, args, kwargs, __obj)` and re\u2011add the `format_func` handling logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Removal of format_map handling reintroduces unsafe string formatting in the sandbox.",
+   "usage": {
+    "input_tokens": 970,
+    "output_tokens": 1212,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L0/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer filtered by sandbox",
+     "explanation": "The `inspect_format_method` function now only accepts callables named `format`. Previously it also allowed `format_map`, which was specially handled to enforce a single mapping argument and prevent unsafe usage. By dropping this check, `format_map` calls on strings will bypass the sandbox's validation and be executed as normal methods, potentially exposing the sandbox to arbitrary attribute access or code execution. Restore the original check for `format_map` and re\u2011introduce the validation logic in `format_string` (or explicitly reject `format_map`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Removal of format_map handling introduces a security regression",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 966,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 22,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer sandboxed",
+     "explanation": "The updated `inspect_format_method` only accepts callables named `format`, dropping support for `format_map`. Consequently, calls to `str.format_map` bypass the sandbox and are treated as regular safe callables, allowing a malicious mapping object to execute arbitrary attribute lookups or code. Reinstate the original check for `format_map` and the special handling in `format_string` (or explicitly forbid `format_map`), ensuring all format operations are processed through the sandbox."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Security regression due to removal of format_map handling in sandboxed formatting",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 1127,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r1/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map bypasses sandbox safety checks",
+     "explanation": "The updated `inspect_format_method` only recognises the `format` method and no longer treats `format_map` as a sandboxed formatting call. Consequently, calls like `MarkupString.format_map({...})` will be routed through the generic callable path, bypassing the `_MagicFormatMapping` sanitisation and allowing injection of unsafe content. Reinstate the original check for `format_map` (e.g., `callable.__name__ in ('format', 'format_map')`) and restore the special handling logic in `format_string` to safely process the mapping."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Removal of format_map handling breaks sandboxed string formatting",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 974,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L1/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 23,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "format_map no longer supported in sandbox",
+     "explanation": "The patch changed `inspect_format_method` to only accept callables named 'format', dropping support for 'format_map'. The original code had special handling for `format_map` (ensuring exactly one positional argument and converting it to keyword mapping). Without this, sandboxed templates that use `{{ \"{key}\"|format_map(mapping) }}` will raise a TypeError or produce incorrect output, breaking expected functionality. Re\u2011introduce the `'format_map'` check in `inspect_format_method` and restore the corresponding branch in `format_string` (or explicitly document that `format_map` is unsupported)."
+    }
+   ]
   }
  ]
 }

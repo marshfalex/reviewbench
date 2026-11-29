@@ -10700,6 +10700,591 @@
     "served_model": "openai/gpt-oss-120b"
    },
    "findings": []
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Minor maintainability issue: default parameter default value does not match documented behavior.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 925,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L1/r1/f0",
+     "path": "src/click/termui.py",
+     "line": 31,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Default argument mismatch with documentation",
+     "explanation": "The docstring states that passing ``default=None`` will cause the prompt to repeat until input is given, but the function signature sets ``default=False`` as the default value. This discrepancy can confuse users who rely on the documentation and may lead to unintended behavior if they forget to explicitly pass ``default=None``. Update the signature to ``default=None`` (or adjust the documentation) to keep them consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Minor maintainability issue: default parameter default value does not match documented behavior.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 913,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L1/r2/f0",
+     "path": "src/click/termui.py",
+     "line": 31,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Default argument mismatch with documentation",
+     "explanation": "The docstring states that passing ``default=None`` will cause the prompt to repeat until input is given, but the function signature sets ``default=False`` as the default value. This discrepancy can confuse callers who rely on the documentation and may unintentionally get a non\u2011repeating prompt. Update the signature to ``default=None`` (or adjust the docstring) to keep them consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Minor maintainability issue: default parameter default value does not match documented behavior.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 913,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r0/f0",
+     "path": "src/click/termui.py",
+     "line": 31,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Default argument mismatch with documentation",
+     "explanation": "The docstring states that passing ``default=None`` will cause the prompt to repeat until input is given, but the function signature sets ``default=False`` as the default value. This discrepancy can confuse callers who rely on the documentation and may unintentionally get a non\u2011repeating prompt. Update the signature to ``default=None`` (or adjust the docstring) to keep them consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Minor maintainability issue: default parameter default value does not match documented behavior.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 913,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r1/f0",
+     "path": "src/click/termui.py",
+     "line": 31,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Default argument mismatch with documentation",
+     "explanation": "The docstring states that passing ``default=None`` will cause the prompt to repeat until input is given, but the function signature sets ``default=False`` as the default value. This discrepancy can confuse callers who rely on the documentation and may unintentionally get a non\u2011repeating prompt. Update the signature to ``default=None`` (or adjust the docstring) to keep them consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0042-clean-click-confirm-default-none",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Minor maintainability issue: default parameter default value does not match documented behavior.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 913,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0042-clean-click-confirm-default-none/L2/r2/f0",
+     "path": "src/click/termui.py",
+     "line": 31,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Default argument mismatch with documentation",
+     "explanation": "The docstring states that passing ``default=None`` will cause the prompt to repeat until input is given, but the function signature sets ``default=False`` as the default value. This discrepancy can confuse callers who rely on the documentation and may unintentionally get a non\u2011repeating prompt. Update the signature to ``default=None`` (or adjust the docstring) to keep them consistent."
+    }
+   ]
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 673,
+    "output_tokens": 554,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 673,
+    "output_tokens": 457,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 673,
+    "output_tokens": 457,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 377,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 377,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 497,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 410,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 446,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0043-clean-click-choice-complete-case",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 952,
+    "output_tokens": 377,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 753,
+    "output_tokens": 967,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 753,
+    "output_tokens": 967,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 753,
+    "output_tokens": 956,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No concrete problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 680,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 681,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No concrete problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 659,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No concrete problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 659,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No concrete problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 680,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0044-clean-flask-untag-without-object-hook",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No concrete problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1022,
+    "output_tokens": 680,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the added option flag.",
+   "usage": {
+    "input_tokens": 690,
+    "output_tokens": 190,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 690,
+    "output_tokens": 184,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the added option flag.",
+   "usage": {
+    "input_tokens": 690,
+    "output_tokens": 167,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Introducing eager processing for the --cert option can break validation of the related --key option.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 740,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0045-clean-flask-cert-option-eager/L1/r2/f0",
+     "path": "src/flask/cli.py",
+     "line": 19,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Eager --cert option bypasses key validation",
+     "explanation": "Adding `is_eager=True` makes Click parse the `--cert` option before other options. The `_validate_key` callback for `--key` expects the cert value to be available when it runs; with eager parsing the cert value is not yet set, so the callback may not detect missing or mismatched key files. This can let an invalid SSL configuration slip through and cause a runtime error when `run_simple` receives an incomplete `ssl_context`. Remove the `is_eager=True` flag or move the validation logic to a later stage that sees both options."
+    }
+   ]
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0045-clean-flask-cert-option-eager",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1470,
+    "output_tokens": 468,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The changes introduce compatibility and correctness risks.",
+   "usage": {
+    "input_tokens": 934,
+    "output_tokens": 680,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r0/f0",
+     "path": "src/flask/config.py",
+     "line": 23,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "ImportError on Python versions prior to 3.11",
+     "explanation": "The code now imports ``tomllib`` which is only available in the standard library starting with Python 3.11. On earlier versions this import will raise ImportError, breaking applications that rely on ``Config.from_file`` for TOML files. Add a fallback to the external ``toml`` package or guard the import with a try/except and raise a clear error."
+    },
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r0/f1",
+     "path": "src/flask/config.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Default ``text=True`` may break binary loaders",
+     "explanation": "The new ``text`` parameter defaults to ``True`` and opens files in text mode unless overridden. Existing callers that pass a loader expecting a binary stream (e.g., ``tomllib.load`` or custom binary parsers) will now receive a ``str`` object, causing type errors. Either change the default to ``False`` for backward compatibility or document that callers must explicitly set ``text=False`` for binary loaders."
+    }
+   ]
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The changes introduce compatibility and correctness risks.",
+   "usage": {
+    "input_tokens": 934,
+    "output_tokens": 687,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r1/f0",
+     "path": "src/flask/config.py",
+     "line": 23,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "ImportError on Python versions <3.11",
+     "explanation": "The code now imports `tomllib`, which is only available in the standard library starting with Python 3.11. On earlier versions this import will raise ImportError, breaking applications that rely on Flask's config loading. Fix by adding a fallback to the external `toml` package or guarding the import with a try/except and providing a clear error message."
+    },
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r1/f1",
+     "path": "src/flask/config.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Default `text=True` may break binary loaders",
+     "explanation": "The new `text` parameter defaults to `True`, causing files to be opened in text mode unless callers explicitly set `text=False`. Loaders that expect a binary stream (e.g., `tomllib.load`, `pickle.load`) will now receive a text file object and raise errors. This changes the previous default behavior (binary mode) and can cause runtime failures. Fix by keeping the default `text=False` for backward compatibility or by detecting the loader's expected mode."
+    }
+   ]
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The changes introduce compatibility and correctness risks.",
+   "usage": {
+    "input_tokens": 934,
+    "output_tokens": 680,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r2/f0",
+     "path": "src/flask/config.py",
+     "line": 23,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "ImportError on Python versions prior to 3.11",
+     "explanation": "The code now imports ``tomllib`` which is only available in the standard library starting with Python 3.11. On earlier versions this import will raise ImportError, breaking applications that rely on ``Config.from_file`` for TOML files. Add a fallback to the external ``toml`` package or guard the import with a try/except and raise a clear error."
+    },
+    {
+     "id": "py-0046-clean-flask-config-from-file-text/L0/r2/f1",
+     "path": "src/flask/config.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Default ``text=True`` may break binary loaders",
+     "explanation": "The new ``text`` parameter defaults to ``True`` and opens files in text mode unless overridden. Existing callers that pass a loader expecting a binary stream (e.g., ``tomllib.load`` or custom binary parsers) will now receive a ``str`` object, causing type errors. Either change the default to ``False`` for backward compatibility or document that callers must explicitly set ``text=False`` for binary loaders."
+    }
+   ]
+  },
+  {
+   "case": "py-0046-clean-flask-config-from-file-text",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No concrete bugs, security issues, or maintainability problems directly introduced by the changes.",
+   "usage": {
+    "input_tokens": 1388,
+    "output_tokens": 598,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
   }
  ]
 }

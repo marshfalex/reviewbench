@@ -11881,7 +11881,322 @@
    "case": "py-0050-jinja-sandbox-format-map",
    "level": "L2",
    "run": 0,
-   "error": "rate_limited: retries exhausted",
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a security check that prevented `format_map` from being called with incorrect arguments.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 211,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L2/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Regression: `str.format_map` no longer intercepted by sandbox",
+     "explanation": "The change to `inspect_format_method` restricts interception to only `format`, causing `format_map` calls to bypass the sandbox's `format_string` method. This breaks templates using `format_map` and removes the argument validation that previously prevented `TypeError` from being raised in a controlled way. Fix: Restore `callable.__name__ in ('format', 'format_map')` and re-add the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a security check that prevented `format_map` from being called with incorrect arguments.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 211,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L2/r1/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Regression: `str.format_map` no longer intercepted by sandbox",
+     "explanation": "The change to `inspect_format_method` restricts interception to only `format`, causing `format_map` calls to bypass the sandbox's `format_string` method. This breaks templates using `format_map` and removes the argument validation that previously prevented `TypeError` from being raised in a controlled way. Fix: Restore `callable.__name__ in ('format', 'format_map')` and re-add the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes support for `str.format_map` in the Jinja2 sandbox. This is a regression that breaks valid template code using `format_map` and removes a security check that prevented `format_map` from being called with incorrect arguments.",
+   "usage": {
+    "input_tokens": 1387,
+    "output_tokens": 211,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L2/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 20,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Regression: `str.format_map` no longer intercepted by sandbox",
+     "explanation": "The change to `inspect_format_method` restricts interception to only `format`, causing `format_map` calls to bypass the sandbox's `format_string` method. This breaks templates using `format_map` and removes the argument validation that previously prevented `TypeError` from being raised in a controlled way. Fix: Restore `callable.__name__ in ('format', 'format_map')` and re-add the `format_map` handling logic in `format_string`."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method must change to GET and the body must be discarded. This change introduces a security vulnerability (leaking sensitive data in the body) and a correctness bug (sending invalid requests with bodies to GET endpoints).",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 583,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Sensitive data leak in 303 redirect body",
+     "explanation": "The code no longer sets `body = None` when handling a 303 redirect. This means the original request body (which may contain sensitive data like passwords or tokens) is forwarded to the new URL, violating the security intent of the 303 status code and RFC 9110."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f1",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid request sent on 303 redirect",
+     "explanation": "The code changes the method to GET but retains the original headers (including Content-Length and Content-Type) and body. Sending a body with a GET request is non-standard and may cause errors or unexpected behavior in servers. The removal of `_prepare_for_method_change` means content-specific headers are not stripped."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f2",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Sensitive data leak in 303 redirect body",
+     "explanation": "Similar to connectionpool.py, the code no longer sets `kw[\"body\"] = None` for 303 redirects, leading to potential leakage of sensitive request bodies to the redirect target."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f3",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid request sent on 303 redirect",
+     "explanation": "The code changes the method to GET but does not strip content-specific headers or the body, resulting in an invalid HTTP request being sent to the server."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method must change to GET and the body must be discarded. This change introduces a security vulnerability by potentially leaking sensitive data (e.g., credentials, PII) in the body of a GET request, and a correctness bug by sending invalid requests with bodies to servers that do not expect them.",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 601,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "critical",
+     "title": "Sensitive data leak via 303 redirect",
+     "explanation": "The code no longer sets `body = None` when handling a 303 redirect. This means the original request body (which may contain sensitive data like passwords or tokens) is forwarded in the subsequent GET request, violating RFC 9110 and exposing data to the redirect target."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f1",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid HTTP request sent on 303 redirect",
+     "explanation": "The code no longer strips content-specific headers (like Content-Type, Content-Length) when changing the method to GET for a 303 redirect. This results in sending a GET request with a body and content headers, which is invalid per HTTP standards and may cause errors or unexpected behavior in servers."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f2",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "critical",
+     "title": "Sensitive data leak via 303 redirect in PoolManager",
+     "explanation": "Similar to connectionpool.py, the logic to clear `kw['body']` and sanitize headers for 303 redirects is removed. This allows sensitive request bodies to be leaked to the redirect destination."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f3",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid HTTP request sent on 303 redirect in PoolManager",
+     "explanation": "Content-specific headers are not stripped when the method is changed to GET for a 303 redirect, leading to invalid HTTP requests being sent."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method must change to GET and the body must be discarded. This change introduces a security vulnerability by potentially leaking sensitive data (e.g., credentials, PII) in the body of a GET request, and a correctness bug by sending invalid requests with bodies to servers that do not expect them.",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 601,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "critical",
+     "title": "Sensitive data leak via 303 redirect",
+     "explanation": "The code no longer sets `body = None` when handling a 303 redirect. This means the original request body (which may contain sensitive data like passwords or tokens) is forwarded in the subsequent GET request, violating RFC 9110 and exposing data to the redirect target."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f1",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid HTTP request sent on 303 redirect",
+     "explanation": "The code no longer strips content-specific headers (like Content-Type, Content-Length) when changing the method to GET for a 303 redirect. This results in sending a GET request with a body and content headers, which is invalid per HTTP standards and may cause errors or unexpected behavior in servers."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f2",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "critical",
+     "title": "Sensitive data leak via 303 redirect in PoolManager",
+     "explanation": "Similar to connectionpool.py, the logic to clear `kw['body']` and sanitize headers for 303 redirects is removed. This allows sensitive request bodies to be leaked to the redirect destination."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f3",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid HTTP request sent on 303 redirect in PoolManager",
+     "explanation": "Content-specific headers are not stripped when the method is changed to GET for a 303 redirect, leading to invalid HTTP requests being sent."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r0/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing protocol errors or data leakage. Fix: Restore `body = None` and header stripping logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r0/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to connectionpool.py, the method is changed to 'GET' but `kw['body']` is not set to `None` and headers are not cleaned. This causes the original body to be sent on the redirected GET request. Fix: Restore `kw['body'] = None` and header stripping logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing protocol errors or data leakage. Fix: Restore `body = None` and header stripping logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r1/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to connectionpool.py, the method is changed to 'GET' but `kw['body']` is not set to `None` and headers are not cleaned. This causes the original body to be sent on the redirected GET request. Fix: Restore `kw['body'] = None` and header stripping logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing protocol errors or data leakage. Fix: Restore `body = None` and header stripping logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r2/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to connectionpool.py, the method is changed to 'GET' but `kw['body']` is not set to `None` and headers are not cleaned. This causes the original body to be sent on the redirected GET request. Fix: Restore `kw['body'] = None` and header stripping logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 0,
+   "error": "rate_limited: retry-after 2416s (quota)",
    "summary": "",
    "usage": {},
    "findings": []

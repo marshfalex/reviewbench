@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 29/34 (85%, 70–94) | 29/34 (85%, 70–94) | 87/102 runs; per-bug mean 85% (95% CI 70–94, 34 bugs) | not measured (44 of 47 unjudged) | 3/51 (6%, 2–16) | 44 | 0 |
-| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (44 of 47 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
-| L0 | hard | 12/17 (71%, 47–87) | 12/17 (71%, 47–87) | 36/51 runs; per-bug mean 71% (95% CI 47–87, 17 bugs) | not measured (44 of 47 unjudged) | 0/39 (0%, 0–9) | 34 | 0 |
-| L1 | all | 28/34 (82%, 66–92) | 28/34 (82%, 66–92) | 82/100 runs; per-bug mean 82% (95% CI 66–92, 34 bugs) | not measured (53 of 55 unjudged) | 2/50 (4%, 1–14) | 53 | 3 |
-| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (53 of 55 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
-| L1 | hard | 12/17 (71%, 47–87) | 12/17 (71%, 47–87) | 34/49 runs; per-bug mean 71% (95% CI 47–87, 17 bugs) | not measured (53 of 55 unjudged) | 0/39 (0%, 0–9) | 49 | 2 |
-| L2 | all | 31/33 (94%, 80–98) | 30/33 (91%, 76–97) | 90/98 runs; per-bug mean 92% (95% CI 78–97, 33 bugs) | not measured (44 of 44 unjudged) | 0/51 (0%, 0–7) | 44 | 2 |
-| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (44 of 44 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
-| L2 | hard | 14/16 (88%, 64–96) | 14/16 (88%, 64–96) | 41/47 runs; per-bug mean 88% (95% CI 64–97, 16 bugs) | not measured (44 of 44 unjudged) | 0/39 (0%, 0–9) | 38 | 2 |
+| L0 | all | 30/35 (86%, 71–94) | 29/35 (83%, 67–92) | 89/105 runs; per-bug mean 85% (95% CI 70–93, 35 bugs) | not measured (51 of 54 unjudged) | 3/60 (5%, 2–14) | 51 | 0 |
+| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (51 of 54 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
+| L0 | hard | 13/18 (72%, 49–88) | 12/18 (67%, 44–84) | 38/54 runs; per-bug mean 70% (95% CI 47–86, 18 bugs) | not measured (51 of 54 unjudged) | 0/48 (0%, 0–7) | 41 | 0 |
+| L1 | all | 29/35 (83%, 67–92) | 29/35 (83%, 67–92) | 85/103 runs; per-bug mean 83% (95% CI 67–92, 35 bugs) | not measured (59 of 61 unjudged) | 2/58 (3%, 1–12) | 59 | 4 |
+| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (59 of 61 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
+| L1 | hard | 13/18 (72%, 49–88) | 13/18 (72%, 49–88) | 37/52 runs; per-bug mean 72% (95% CI 49–88, 18 bugs) | not measured (59 of 61 unjudged) | 0/47 (0%, 0–8) | 55 | 3 |
+| L2 | all | 33/35 (94%, 81–98) | 32/35 (91%, 78–97) | 96/104 runs; per-bug mean 92% (95% CI 79–98, 35 bugs) | not measured (50 of 50 unjudged) | 0/57 (0%, 0–6) | 50 | 1 |
+| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (50 of 50 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
+| L2 | hard | 16/18 (89%, 67–97) | 16/18 (89%, 67–97) | 47/53 runs; per-bug mean 89% (95% CI 67–97, 18 bugs) | not measured (50 of 50 unjudged) | 0/45 (0%, 0–8) | 44 | 1 |
 
 ## Per case
 
@@ -172,4 +172,15 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 | py-0050-jinja-sandbox-format-map | L2 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
 | py-0051-urllib3-303-body-not-dropped | L0 | 3/3 | 12 | 0 | 0 | 0 | 0 | 0 |
 | py-0051-urllib3-303-body-not-dropped | L1 | 3/3 | 6 | 0 | 0 | 0 | 0 | 0 |
-| py-0051-urllib3-303-body-not-dropped | L2 | 0/0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| py-0051-urllib3-303-body-not-dropped | L2 | 3/3 | 6 | 0 | 0 | 0 | 0 | 0 |
+| py-0052-requests-verify-false-pool-reuse | L0 | 2/3 | 2 | 0 | 0 | 0 | 1 | 0 |
+| py-0052-requests-verify-false-pool-reuse | L1 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0052-requests-verify-false-pool-reuse | L2 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0053-clean-attrs-cached-property-attributeerror | L0 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0053-clean-attrs-cached-property-attributeerror | L1 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0053-clean-attrs-cached-property-attributeerror | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0054-clean-httpx-send-timeout | L0 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0054-clean-httpx-send-timeout | L1 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0054-clean-httpx-send-timeout | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0055-clean-httpx-encoding-after-text | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0055-clean-httpx-encoding-after-text | L1 | control | 0 | 0 | 0 | 0 | 0 | 1 |

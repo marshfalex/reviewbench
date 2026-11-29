@@ -12196,7 +12196,789 @@
    "case": "py-0051-urllib3-303-body-not-dropped",
    "level": "L2",
    "run": 0,
-   "error": "rate_limited: retry-after 2416s (quota)",
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r0/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing protocol errors or data leakage. Fix: Restore `body = None` and header stripping logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r0/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to connectionpool.py, the method is changed to 'GET' but `kw['body']` is not set to `None` and headers are not cleaned. This causes the original body to be sent on the redirected GET request. Fix: Restore `kw['body'] = None` and header stripping logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 386,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing data leakage or server errors. Fix: Add `body = None` and strip content-specific headers (e.g., using `HTTPHeaderDict` or manual filtering) before recursing."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r1/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to `connectionpool.py`, the `PoolManager.urlopen` method changes the method to 'GET' for 303 redirects but does not clear `kw['body']` or remove content-specific headers from `kw['headers']`. This leads to the same security and correctness issues. Fix: Set `kw['body'] = None` and remove content-specific headers from `kw['headers']`."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the logic to strip the request body and content-specific headers (e.g., Content-Type, Content-Length) when handling HTTP 303 redirects. This violates RFC 9110 (and RFC 7231) which mandates that the method be changed to GET and the body removed, leading to potential data leakage, protocol errors, and incorrect request semantics.",
+   "usage": {
+    "input_tokens": 5758,
+    "output_tokens": 386,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 358,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "The code changes the method to 'GET' for 303 redirects but fails to set `body = None` or remove content-specific headers. This results in sending the original request body (which may contain sensitive data) and headers like `Content-Length` with a GET request, violating RFC 9110 and potentially causing data leakage or server errors. Fix: Add `body = None` and strip content-specific headers (e.g., using `HTTPHeaderDict` or manual filtering) before recursing."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r2/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 75,
+     "category": "security",
+     "severity": "high",
+     "title": "Request body and headers not stripped on 303 redirect",
+     "explanation": "Similar to `connectionpool.py`, the `PoolManager.urlopen` method changes the method to 'GET' for 303 redirects but does not clear `kw['body']` or remove content-specific headers from `kw['headers']`. This leads to the same security and correctness issues. Fix: Set `kw['body'] = None` and remove content-specific headers from `kw['headers']`."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` method and the `_urllib3_request_context` helper, reverting to the standard `get_connection` method. This change removes the logic that explicitly passed `verify` and `cert_reqs` to the urllib3 connection pool, which is a security regression as it relies on the default behavior of `get_connection` which may not correctly handle the `verify` parameter for TLS verification.",
+   "usage": {
+    "input_tokens": 1202,
+    "output_tokens": 279,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification logic removed",
+     "explanation": "The removed `_get_connection` method explicitly constructed `pool_kwargs` with `cert_reqs` based on the `verify` parameter and passed them to `connection_from_host`. The new code calls `self.get_connection(request.url, proxies)` which does not accept a `verify` parameter. If the standard `get_connection` does not internally handle the `verify` flag to set `cert_reqs` on the pool, TLS verification will be broken (either always on or always off depending on defaults), leading to potential security vulnerabilities or connection failures."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` method and the `_urllib3_request_context` helper, reverting to the standard `get_connection` method. This change removes the logic that explicitly passed `verify` and `cert_reqs` to the urllib3 connection pool, potentially causing TLS verification settings to be ignored or handled incorrectly depending on the base class implementation.",
+   "usage": {
+    "input_tokens": 1202,
+    "output_tokens": 278,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification settings may be ignored",
+     "explanation": "The removed `_get_connection` method explicitly constructed `pool_kwargs` including `cert_reqs` and `ca_certs` based on the `verify` parameter and passed them to `connection_from_host`. The new code calls `self.get_connection(request.url, proxies)` without passing `verify`. If the base class `get_connection` does not handle `verify` (which is often a parameter to `send` but not necessarily to `get_connection` in older versions or specific implementations), the TLS verification settings will not be applied to the connection pool, potentially leading to insecure connections or connection failures."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` method and the `_urllib3_request_context` helper, reverting to the standard `get_connection` method. This change removes the logic that explicitly passed `verify` and `cert_reqs` to the urllib3 connection pool, potentially causing TLS verification settings to be ignored or handled incorrectly depending on the base class implementation.",
+   "usage": {
+    "input_tokens": 1202,
+    "output_tokens": 278,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification settings may be ignored",
+     "explanation": "The removed `_get_connection` method explicitly constructed `pool_kwargs` including `cert_reqs` and `ca_certs` based on the `verify` parameter and passed them to `connection_from_host`. The new code calls `self.get_connection(request.url, proxies)` without passing `verify`. If the base class `get_connection` does not handle `verify` (which is often a parameter to `send` but not necessarily to `get_connection` in older versions or specific implementations), the TLS verification settings will not be applied to the connection pool, potentially leading to insecure connections or connection failures."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured for all requests.",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 289,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are not propagated to the connection pool",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method explicitly constructed `pool_kwargs` with `cert_reqs` and `ca_certs` based on `verify` and passed them to `connection_from_host`. By removing this logic and not updating `get_connection` to accept and forward these settings, the adapter fails to enforce TLS verification, potentially allowing man-in-the-middle attacks or connecting to servers with invalid certificates."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured (e.g., `verify=False` will not disable verification, and custom CA bundles will not be used).",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are ignored during connection creation",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method previously used `verify` to configure `pool_kwargs` (e.g., `cert_reqs` and `ca_certs`) for the urllib3 connection pool. Without this, the connection pool will use default TLS settings, ignoring user-specified `verify=False` or custom CA bundles. This leads to security vulnerabilities (e.g., accepting invalid certificates when `verify=False` is intended to disable checks, or failing to trust custom CAs). Fix: Restore the logic to pass `verify` to the connection creation method, or ensure `get_connection` accepts and applies TLS settings."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured (e.g., `verify=False` will not disable verification, and custom CA bundles will not be used).",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 350,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are ignored during connection creation",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method previously used `verify` to configure `pool_kwargs` (e.g., `cert_reqs` and `ca_certs`) for the urllib3 connection pool. Without this, the connection pool will use default TLS settings, ignoring user-specified `verify=False` or custom CA bundles. This leads to security vulnerabilities (e.g., accepting invalid certificates when `verify=False` is intended to disable checks, or failing to trust custom CAs). Fix: Restore the logic to pass `verify` to the connection creation method, or ensure `get_connection` accepts and applies TLS settings."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured (e.g., `verify=False` will not disable verification, and custom CA bundles will not be used).",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 386,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are ignored during connection creation",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method previously used `verify` to configure `pool_kwargs` (e.g., `cert_reqs` and `ca_certs`) for the urllib3 connection pool. Without this, the connection pool will use default TLS settings, ignoring user-specified `verify=False` or custom CA bundles. This is a critical security vulnerability as it can lead to unexpected TLS behavior (e.g., failing to connect to self-signed certs when intended, or potentially bypassing verification if defaults are permissive, though typically it would just fail to honor the user's intent). The fix is to restore the logic that passes `verify` to the connection creation process, likely by reverting to the custom `_get_connection` or updating `get_connection` to accept and use `verify`."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured (e.g., `verify=False` will not disable verification, and custom CA bundles will not be used).",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 351,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are ignored during connection creation",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method previously used `verify` to configure `pool_kwargs` (e.g., `cert_reqs` and `ca_certs`) for the urllib3 connection pool. Without this, the connection pool will use default TLS settings, ignoring user-specified `verify=False` or custom CA bundles. This leads to security vulnerabilities (e.g., accepting invalid certificates when `verify=False` is intended to disable checks, or failing to trust custom CAs). Fix: Restore the logic to pass `verify` to the connection pool configuration, or ensure `get_connection` accepts and applies `verify`."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes the custom `_get_connection` and `_urllib3_request_context` methods, which were responsible for passing TLS verification settings (`verify`) to the urllib3 connection pool. The `send` method is updated to call `self.get_connection(request.url, proxies)`, which does not accept or propagate the `verify` parameter. Consequently, the `verify` argument passed to `send` is ignored during connection establishment, causing TLS certificate verification to be bypassed or misconfigured for all requests.",
+   "usage": {
+    "input_tokens": 2457,
+    "output_tokens": 289,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "security",
+     "severity": "critical",
+     "title": "TLS verification settings are not propagated to the connection pool",
+     "explanation": "The call `self.get_connection(request.url, proxies)` does not pass the `verify` parameter. The removed `_get_connection` method explicitly constructed `pool_kwargs` with `cert_reqs` and `ca_certs` based on `verify` and passed them to `connection_from_host`. By removing this logic and not updating `get_connection` to accept and forward these settings, the adapter fails to enforce TLS verification, potentially allowing man-in-the-middle attacks or connecting to servers with invalid certificates."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR changes the attribute lookup logic in `_make_cached_property_getattr` to use `super().__getattribute__` instead of `hasattr(super(), '__getattr__')`. This introduces a subtle bug: if `super().__getattribute__(item)` raises an `AttributeError` for a reason other than the attribute not existing (e.g., a property getter raises `AttributeError`), the code will incorrectly fall back to `super().__getattr__(item)` if it exists, potentially masking the original error or causing unexpected behavior. Additionally, the logic is more complex than necessary and may not correctly handle all edge cases related to `__getattr__` and `__getattribute__` interactions.",
+   "usage": {
+    "input_tokens": 635,
+    "output_tokens": 330,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 50,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect fallback on AttributeError from __getattribute__",
+     "explanation": "If `super().__getattribute__(item)` raises an `AttributeError` because a property or descriptor's `__get__` method raises `AttributeError`, the code will incorrectly check for `__getattr__` and potentially call it, masking the original error. The original code using `hasattr(super(), '__getattr__')` was simpler and avoided this issue. Consider reverting to the original logic or ensuring that only `AttributeError` due to missing attributes triggers the fallback."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR changes the attribute lookup logic in `_make_cached_property_getattr` to use `super().__getattribute__` instead of `hasattr(super(), '__getattr__')`. This introduces a subtle bug: if `super().__getattribute__(item)` raises an `AttributeError` for a reason other than the attribute not existing (e.g., a property getter raises `AttributeError`), the code will incorrectly fall back to `super().__getattr__(item)` if it exists, potentially masking the original error or causing unexpected behavior. Additionally, the logic is more complex than necessary and may not correctly handle all edge cases related to `__getattr__` and `__getattribute__` interactions.",
+   "usage": {
+    "input_tokens": 635,
+    "output_tokens": 315,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 50,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect fallback on AttributeError from __getattribute__",
+     "explanation": "If `super().__getattribute__(item)` raises an `AttributeError` because a property or descriptor's `__get__` method raises `AttributeError`, the code will incorrectly check for `__getattr__` and potentially call it, masking the original error. The fix should distinguish between 'attribute not found' and other `AttributeError` causes, or revert to the previous logic if it was correct."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR changes the attribute lookup logic in `_make_cached_property_getattr` to use `super().__getattribute__` instead of `hasattr(super(), '__getattr__')`. This introduces a subtle bug: if `super().__getattribute__(item)` raises an `AttributeError` for a reason other than the attribute not existing (e.g., a property getter raises `AttributeError`), the code will incorrectly fall back to `super().__getattr__(item)` if it exists, potentially masking the original error or causing unexpected behavior. Additionally, the logic is more complex than necessary and may not correctly handle all edge cases related to `__getattr__` and `__getattribute__` interactions.",
+   "usage": {
+    "input_tokens": 635,
+    "output_tokens": 346,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 50,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect fallback on AttributeError from __getattribute__",
+     "explanation": "If `super().__getattribute__(item)` raises an `AttributeError` because a property or descriptor's `__get__` method raises `AttributeError`, the code will incorrectly check for `__getattr__` and potentially call it, masking the original error. The fix is to only fall back to `__getattr__` if the attribute truly does not exist, which can be determined by checking if the `AttributeError` message matches the expected pattern or by using a more robust mechanism to distinguish between 'attribute not found' and 'attribute access failed'."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 324,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. This breaks the intended fallback mechanism for classes that rely on `__getattr__` defined in a parent class. The fix is to restructure the logic so that the `hasattr` check and `super().__getattr__` call are evaluated before deciding whether to raise the original error or return the result of `__getattr__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 326,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. As a result, the fallback to `super().__getattr__` is never executed, breaking the intended behavior for classes that rely on a parent class's `__getattr__` implementation. The fix is to remove the `raise` statement and allow the code to proceed to the `hasattr` check and `super().__getattr__` call."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 326,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. As a result, the fallback to `super().__getattr__` is never executed, breaking the intended behavior for classes that rely on a parent class's `__getattr__` implementation. The fix is to remove the `raise` statement and allow the code to proceed to the `hasattr` check and `super().__getattr__` call."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 314,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. This breaks the fallback mechanism for classes that rely on `__getattr__` defined in a parent class. The fix is to remove the `raise` statement and allow the code to fall through to the `hasattr` check, or restructure the logic to correctly handle the fallback."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 314,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. This breaks the fallback mechanism for classes that rely on `__getattr__` defined in a parent class. The fix is to remove the `raise` statement and allow the code to fall through to the `hasattr` check, or restructure the logic to correctly handle both cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a logic error in the generated `__getattr__` method. The `try/except` block is intended to handle the case where `super().__getattribute__` fails, but the `raise` statement inside the `except` block causes the function to exit immediately, making the subsequent `hasattr` check and `super().__getattr__` call unreachable. This breaks the intended fallback behavior for classes that define `__getattr__` in their parent classes.",
+   "usage": {
+    "input_tokens": 1257,
+    "output_tokens": 314,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable code due to premature raise in generated __getattr__",
+     "explanation": "The generated code places `raise` inside the `except AttributeError` block when `hasattr(super(), '__getattr__')` is False. This causes the `AttributeError` to be raised immediately, preventing the execution of the subsequent lines that check for `__getattr__` and call `super().__getattr__(item)`. This breaks the fallback mechanism for classes that rely on `__getattr__` defined in a parent class. The fix is to remove the `raise` statement and allow the code to fall through to the `hasattr` check, or restructure the logic to correctly handle both cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method to inject timeout settings into request extensions. However, the implementation contains a logic error where it attempts to call `.as_dict()` on a `UseClientDefault` sentinel object, which does not have this method. This will cause an `AttributeError` at runtime whenever a client is initialized with the default timeout setting (which is the standard case).",
+   "usage": {
+    "input_tokens": 707,
+    "output_tokens": 300,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError on UseClientDefault sentinel",
+     "explanation": "The code checks `isinstance(self.timeout, UseClientDefault)` but then executes `timeout.as_dict()` on the result. If `self.timeout` is an instance of `UseClientDefault` (which is the default value for `Client` and `AsyncClient`), the variable `timeout` holds the sentinel object, not a `Timeout` instance. The `UseClientDefault` class does not have an `as_dict` method, leading to a crash. The fix is to resolve the default timeout value (e.g., `DEFAULT_TIMEOUT_CONFIG`) when the sentinel is detected, or restructure the logic to only call `as_dict()` on `Timeout` instances."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method to inject timeout settings into request extensions. However, the implementation contains a logic error where it attempts to call `.as_dict()` on a `UseClientDefault` sentinel object, which does not have this method. This will cause an `AttributeError` at runtime whenever a client is initialized with the default timeout setting (which is the standard case).",
+   "usage": {
+    "input_tokens": 707,
+    "output_tokens": 255,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError on default timeout",
+     "explanation": "The code checks `isinstance(self.timeout, UseClientDefault)` but assigns `self.timeout` to the variable `timeout` in that branch. `UseClientDefault` is a sentinel class and does not have an `as_dict()` method. The subsequent call `timeout.as_dict()` will raise an `AttributeError`. The fix is to resolve the default timeout value (e.g., `Timeout()` or a specific default) instead of using the sentinel object directly."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method to inject timeout settings into request extensions. However, the implementation contains a logic error where it attempts to call `.as_dict()` on a `UseClientDefault` sentinel object, which does not have this method. This will cause an `AttributeError` at runtime whenever a client is initialized with the default timeout setting (which is the standard case).",
+   "usage": {
+    "input_tokens": 707,
+    "output_tokens": 255,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError on default timeout",
+     "explanation": "The code checks `isinstance(self.timeout, UseClientDefault)` but assigns `self.timeout` to the variable `timeout` in that branch. `UseClientDefault` is a sentinel class and does not have an `as_dict()` method. The subsequent call `timeout.as_dict()` will raise an `AttributeError`. The fix is to resolve the default timeout value (e.g., `Timeout()` or a specific default) instead of using the sentinel object directly."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 300,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly (e.g., `request._extensions['timeout'] = timeout.as_dict()`) or ensure the property supports setting."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 290,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly: `request._extensions['timeout'] = timeout.as_dict()`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 290,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly: `request._extensions['timeout'] = timeout.as_dict()`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 300,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly (e.g., `request._extensions['timeout'] = timeout.as_dict()`) or ensure the property supports setting."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 300,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly (e.g., `request._extensions['timeout'] = timeout.as_dict()`) or ensure the property supports setting."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `_set_timeout` method that mutates the `request.extensions` dictionary in-place. This is a bug because `request.extensions` is a read-only property that returns a new dictionary on every access. The assignment `request.extensions = ...` will raise an `AttributeError` at runtime, breaking all requests sent via `Client.send` and `AsyncClient.send`.",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 300,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "AttributeError due to assignment to read-only property",
+     "explanation": "The `Request.extensions` property is defined as a getter that returns a new dictionary (e.g., `return dict(self._extensions)`). It does not have a setter. The line `request.extensions = dict(**request.extensions, timeout=timeout.as_dict())` attempts to assign to this property, which will raise `AttributeError: can't set attribute` (or similar) at runtime. This will cause every request sent through `Client.send` or `AsyncClient.send` to fail. The fix is to mutate the underlying `_extensions` attribute directly (e.g., `request._extensions['timeout'] = timeout.as_dict()`) or ensure the property supports setting."
+    }
+   ]
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety measure to avoid inconsistent state, but it relies on `hasattr(self, '_text')` which is a private attribute check. If the `text` property implementation changes or if `_text` is set in other contexts, this check might be insufficient or fragile. However, for the current scope, it is a valid improvement.",
+   "usage": {
+    "input_tokens": 595,
+    "output_tokens": 119,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety measure to avoid inconsistent state, but it relies on `hasattr(self, '_text')` which is a common pattern in Python for caching properties. The implementation is correct and does not introduce any bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 595,
+    "output_tokens": 103,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety measure to avoid inconsistent state, but it relies on `hasattr(self, '_text')` which is a common pattern in Python for caching properties. The implementation is correct and does not introduce any bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 595,
+    "output_tokens": 103,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential issue if the `_text` attribute is set in other contexts or if the check is too broad.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 79,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential issue if the `_text` attribute is set in other contexts or if the check is too broad.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 79,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 2,
+   "error": "rate_limited: retries exhausted",
    "summary": "",
    "usage": {},
    "findings": []

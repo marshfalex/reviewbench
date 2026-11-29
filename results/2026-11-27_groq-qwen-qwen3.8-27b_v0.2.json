@@ -12978,6 +12978,805 @@
    "case": "py-0055-clean-httpx-encoding-after-text",
    "level": "L1",
    "run": 2,
+   "error": null,
+   "summary": "The PR adds a guard to the `encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential issue if the `_text` attribute is set in other contexts or if the check is too broad.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 79,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a guard to the `Response.encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential `AttributeError` if the `text` property is accessed before the `encoding` property is initialized (e.g., if `__init__` is overridden or if `text` is accessed in a context where `encoding` hasn't been set yet). Additionally, the check relies on `hasattr(self, '_text')`, which is a private attribute and may be fragile if the internal implementation changes.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 291,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0055-clean-httpx-encoding-after-text/L2/r0/f0",
+     "path": "httpx/_models.py",
+     "line": 69,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError if `text` is accessed before `encoding` is initialized",
+     "explanation": "The `text` property likely calls `self.encoding` to determine the charset. If `text` is accessed before `encoding` has been set (e.g., in a custom `__init__` or if the default `encoding` property is not yet available), it could raise an `AttributeError` before the `hasattr(self, '_text')` check is even reached. Ensure that `encoding` is always initialized before `text` can be accessed, or use a more robust check."
+    }
+   ]
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to the `Response.encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential `AttributeError` if the `text` property is accessed before the `encoding` property is initialized (e.g., if `__init__` is overridden or if `text` is accessed in a context where `encoding` hasn't been set yet). Additionally, the check relies on `hasattr(self, '_text')`, which is a private attribute and may be fragile if the internal implementation changes.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 291,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0055-clean-httpx-encoding-after-text/L2/r1/f0",
+     "path": "httpx/_models.py",
+     "line": 69,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError if `text` is accessed before `encoding` is initialized",
+     "explanation": "The `text` property likely calls `self.encoding` to determine the charset. If `text` is accessed before `encoding` has been set (e.g., in a custom `__init__` or if the default `encoding` property is not yet available), it could raise an `AttributeError` before the `hasattr(self, '_text')` check is even reached. Ensure that `encoding` is always initialized before `text` can be accessed, or use a more robust check."
+    }
+   ]
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a guard to the `Response.encoding` setter to prevent changing the encoding after the `text` property has been accessed. This is a reasonable safety check to avoid inconsistent state, but it introduces a potential `AttributeError` if the `text` property is accessed before the `encoding` property is initialized (e.g., if `__init__` is overridden or if `text` is accessed in a context where `encoding` hasn't been set yet). Additionally, the check relies on `hasattr(self, '_text')`, which is a private attribute and may be fragile if the internal implementation changes.",
+   "usage": {
+    "input_tokens": 1050,
+    "output_tokens": 291,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0055-clean-httpx-encoding-after-text/L2/r2/f0",
+     "path": "httpx/_models.py",
+     "line": 69,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError if `text` is accessed before `encoding` is initialized",
+     "explanation": "The `text` property likely calls `self.encoding` to determine the charset. If `text` is accessed before `encoding` has been set (e.g., in a custom `__init__` or if the default `encoding` property is not yet available), it could raise an `AttributeError` before the `hasattr(self, '_text')` check is even reached. Ensure that `encoding` is always initialized before `text` can be accessed, or use a more robust check."
+    }
+   ]
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative elapsed times in the TimeElapsedColumn and removes some blank lines. The core change is a correctness improvement.",
+   "usage": {
+    "input_tokens": 784,
+    "output_tokens": 51,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative elapsed times in the TimeElapsedColumn and removes some blank lines. The core change is a correctness improvement.",
+   "usage": {
+    "input_tokens": 784,
+    "output_tokens": 51,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative elapsed times in the TimeElapsedColumn and removes some blank lines. The core change is a correctness improvement.",
+   "usage": {
+    "input_tokens": 784,
+    "output_tokens": 51,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a fix to prevent negative time values in the `TimeElapsedColumn` and removes some blank lines. The fix is correct and addresses a potential display bug.",
+   "usage": {
+    "input_tokens": 1859,
+    "output_tokens": 45,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds the line number to the traceback frame text. The change is straightforward and appears correct, but it introduces a minor maintainability concern regarding the hardcoded style names.",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 176,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L0/r0/f0",
+     "path": "rich/traceback.py",
+     "line": 112,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Hardcoded style names",
+     "explanation": "The style names 'pygments.text' and 'pygments.number' are hardcoded. If the Pygments style names change or if the project wants to support custom styles, this will need to be updated. Consider using constants or a helper function to manage style names."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds the line number to the traceback frame text. The change is straightforward and appears correct, but it introduces a minor maintainability concern regarding the hardcoded style names.",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 176,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L0/r1/f0",
+     "path": "rich/traceback.py",
+     "line": 112,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Hardcoded style names",
+     "explanation": "The style names 'pygments.text' and 'pygments.number' are hardcoded. If the Pygments style names change or if the project wants to support custom styles, this will need to be updated. Consider using constants or a helper function to manage style names."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds the line number to the traceback frame text. The change is straightforward and appears correct, but it introduces a minor maintainability concern regarding the hardcoded style strings.",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 171,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L0/r2/f0",
+     "path": "rich/traceback.py",
+     "line": 112,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Hardcoded style strings",
+     "explanation": "The style strings 'pygments.text' and 'pygments.number' are hardcoded. If these styles are defined elsewhere or need to be changed, they will need to be updated in multiple places. Consider using constants or a centralized style definition."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L1/r0/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L1/r1/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L1/r2/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L2/r0/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L2/r1/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds line numbers to the traceback output for frames where the file does not exist on disk (e.g., `<string>` or `<stdin>`). However, the formatting is inconsistent with the branch for existing files, which places the line number before the function name (e.g., `file.py:10 in func`), whereas the new code places it after (e.g., `in func:10`). This inconsistency is likely a bug or an oversight, as standard traceback formatting (and the other branch) places the line number with the file location.",
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 303,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0057-clean-rich-traceback-missing-file/L2/r2/f0",
+     "path": "rich/traceback.py",
+     "line": 108,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inconsistent traceback formatting for non-existent files",
+     "explanation": "The new code appends `:lineno` after the function name (e.g., `in func:10`), while the branch for existing files places it before (e.g., `file.py:10 in func`). This inconsistency is confusing and likely unintended. The line number should probably be formatted consistently, or the logic should be unified. If the intent is to mimic standard Python tracebacks for `<string>` frames, the format `in func, line 10` or similar might be preferred, but `in func:10` is non-standard. More importantly, it breaks the visual consistency with the other branch."
+    }
+   ]
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and improves debuggability.",
+   "usage": {
+    "input_tokens": 555,
+    "output_tokens": 50,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException`. The implementation for `WebSocketException` is incorrect because it references `self.reason`, which is not a standard attribute of the class (the standard attribute is `self.detail`). This will raise an `AttributeError` when the string representation is requested.",
+   "usage": {
+    "input_tokens": 555,
+    "output_tokens": 229,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0058-clean-starlette-exception-str-kwargs/L0/r1/f0",
+     "path": "starlette/exceptions.py",
+     "line": 17,
+     "category": "correctness",
+     "severity": "high",
+     "title": "AttributeError in WebSocketException.__str__",
+     "explanation": "The `__str__` method for `WebSocketException` attempts to access `self.reason`, but the class defines `self.detail` (inherited from `Exception` or set in `__init__`). This will cause an `AttributeError` when the exception is stringified. Fix: change `self.reason` to `self.detail`."
+    }
+   ]
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException`. The implementation for `WebSocketException` is incorrect because it references `self.reason`, which is not a standard attribute of the class (the standard attribute is `self.detail`). This will raise an `AttributeError` when the string representation is requested.",
+   "usage": {
+    "input_tokens": 555,
+    "output_tokens": 229,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0058-clean-starlette-exception-str-kwargs/L0/r2/f0",
+     "path": "starlette/exceptions.py",
+     "line": 17,
+     "category": "correctness",
+     "severity": "high",
+     "title": "AttributeError in WebSocketException.__str__",
+     "explanation": "The `__str__` method for `WebSocketException` attempts to access `self.reason`, but the class defines `self.detail` (inherited from `Exception` or set in `__init__`). This will cause an `AttributeError` when the exception is stringified. Fix: change `self.reason` to `self.detail`."
+    }
+   ]
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds `__str__` methods to `HTTPException` and `WebSocketException` to provide human-readable representations. The implementation is correct and does not introduce any bugs, security vulnerabilities, or maintainability issues.",
+   "usage": {
+    "input_tokens": 677,
+    "output_tokens": 55,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a logic error in `BaseModel.__new__` where private attributes are incorrectly overwritten with public field values, and it relies on a potentially undefined class attribute.",
+   "usage": {
+    "input_tokens": 632,
+    "output_tokens": 415,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes overwritten with public field values",
+     "explanation": "The loop `for k, v in values.items(): if k in m.__private_attributes__: m.__pydantic_private__[k] = v` iterates over the public field values passed to `__new__`. If a public field name happens to match a private attribute name (e.g., `x: int` and `x: int = PrivateAttr()`), the public value will incorrectly overwrite the private attribute. This violates the separation of public and private state. The fix should ensure that only values explicitly intended for private attributes are assigned, or that this logic is removed if it's redundant with existing private attribute initialization."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r0/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError for `__private_attributes__`",
+     "explanation": "The code accesses `m.__private_attributes__` without checking if it exists. While `__pydantic_private__` is checked, `__private_attributes__` is a class-level attribute that might not be defined in all cases (e.g., if the model class was not properly initialized or in edge cases with inheritance). This could raise an `AttributeError`. The fix should use `getattr(m, '__private_attributes__', {})` or ensure the attribute is always initialized."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a logic error in `BaseModel.__new__` where private attributes are incorrectly overwritten with public field values, and it relies on a potentially undefined class attribute.",
+   "usage": {
+    "input_tokens": 632,
+    "output_tokens": 419,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes overwritten with public field values",
+     "explanation": "The loop `for k, v in values.items(): if k in m.__private_attributes__: m.__pydantic_private__[k] = v` iterates over the public field values passed to `__new__`. If a public field name happens to match a private attribute name (e.g., `x: int` and `x: int = PrivateAttr()`), the private attribute will be incorrectly overwritten with the public field's value. This violates the separation between public and private state. The fix should ensure that only values explicitly intended for private attributes are assigned, or that this logic is removed if it's redundant with existing private attribute initialization."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r1/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError for `__private_attributes__`",
+     "explanation": "The code accesses `m.__private_attributes__` without checking if it exists. While `__pydantic_private__` is checked, `__private_attributes__` is a class-level attribute that may not be defined in all cases (e.g., if the model class was not properly initialized or in edge cases with inheritance). This could raise an `AttributeError`. The fix should use `getattr(m, '__private_attributes__', {})` or ensure the attribute is always initialized."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a logic error in `BaseModel.__new__` where private attributes are incorrectly overwritten with public field values, and it relies on a potentially undefined class attribute.",
+   "usage": {
+    "input_tokens": 632,
+    "output_tokens": 414,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes overwritten with public field values",
+     "explanation": "The loop `for k, v in values.items(): if k in m.__private_attributes__: m.__pydantic_private__[k] = v` iterates over the public field values passed to `__new__`. If a public field name happens to match a private attribute name (e.g., `x: int` and `x: int = PrivateAttr()`), the public value will incorrectly overwrite the private attribute. This violates the separation of public and private state. The fix should ensure that only values explicitly intended for private attributes are assigned, or that this logic is removed if it's redundant with existing private attribute initialization."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r2/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Potential AttributeError for `__private_attributes__`",
+     "explanation": "The code accesses `m.__private_attributes__` without checking if it exists. While `__pydantic_private__` is checked, `__private_attributes__` is a class-level attribute that might not be defined in all cases (e.g., if the model is not fully initialized or in edge cases with inheritance). This could raise an `AttributeError`. The fix should use `getattr(m, '__private_attributes__', {})` or ensure the attribute is always initialized."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is defined. It also incorrectly assigns non-private extra fields to the private attributes dictionary.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 380,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is defined",
+     "explanation": "The code assumes `m.__pydantic_private__` is a dictionary if it exists and is not None. However, if `model_post_init` is defined, `__pydantic_private__` is likely `None` (as it is only initialized in the `else` branch or if `model_post_init` is not defined). This causes a `TypeError` when trying to iterate or assign to `None`."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r0/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Non-private extra fields incorrectly assigned to private attributes",
+     "explanation": "The loop iterates over `values` (which contains extra fields if `extra='allow'` is not set, or remaining values) and assigns them to `__pydantic_private__` if the key is in `__private_attributes__`. However, `values` may contain keys that are not private attributes but are being treated as such if they happen to match a private attribute name, or it may miss private attributes that were already popped into `fields_values`."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is not defined, and it incorrectly attempts to update private attributes from `values` that have already been consumed or are not private.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 445,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is missing",
+     "explanation": "The code only updates `__pydantic_private__` if `cls.__pydantic_post_init__` is truthy. However, if a model has private attributes but no `model_post_init` method, `__pydantic_private__` is set to `None` in the `elif` branch. This means private attributes passed to `model_construct` are silently ignored, leading to `AttributeError` or `None` values when accessing them. The fix should ensure `__pydantic_private__` is initialized as a dict and populated with private attributes regardless of whether `model_post_init` exists."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r1/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrectly updating private attributes from `values`",
+     "explanation": "The loop `for k, v in values.items()` iterates over the remaining `values` after field extraction. However, private attributes are typically passed as `values` and should be extracted before or during the field processing loop. If they are not extracted, they might be treated as extra fields or ignored. The current logic assumes `values` still contains private attributes, which is not guaranteed if they were already popped or if the model doesn't allow extra fields. The fix should explicitly extract private attributes from `values` before or during the main field processing loop."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is not defined, and it incorrectly attempts to update private attributes from `values` that have already been consumed or are not private.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 445,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is missing",
+     "explanation": "The code only updates `__pydantic_private__` if `cls.__pydantic_post_init__` is truthy. However, if a model has private attributes but no `model_post_init` method, `__pydantic_private__` is set to `None` in the `elif` branch. This means private attributes passed to `model_construct` are silently ignored, leading to `AttributeError` or `None` values when accessing them. The fix should ensure `__pydantic_private__` is initialized as a dict and populated with private attributes regardless of whether `model_post_init` exists."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r2/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrectly updating private attributes from `values`",
+     "explanation": "The loop `for k, v in values.items()` iterates over the remaining `values` after field extraction. However, private attributes are typically passed as `values` and should be extracted before or during the field processing loop. If they are not extracted, they might be treated as extra fields or ignored. The current logic assumes `values` still contains private attributes, which is not guaranteed if they were already popped or if the model doesn't allow extra fields. The fix should explicitly extract private attributes from `values` before or during the main field processing loop."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is not defined, and it incorrectly attempts to update private attributes from `values` that have already been consumed or are not private.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 445,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is missing",
+     "explanation": "The code only updates `__pydantic_private__` if `cls.__pydantic_post_init__` is truthy. However, if a model has private attributes but no `model_post_init` method, `__pydantic_private__` is set to `None` in the `elif` branch. This means private attributes passed to `model_construct` are silently ignored, leading to `AttributeError` or `None` values when accessing them. The fix should ensure `__pydantic_private__` is initialized as a dict and populated with private attributes regardless of whether `model_post_init` exists."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r0/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrectly updating private attributes from `values`",
+     "explanation": "The loop `for k, v in values.items()` iterates over the remaining `values` after field extraction. However, private attributes are typically passed as `values` and should be extracted before or during the field processing loop. If they are not extracted, they might be treated as extra fields or ignored. The current logic assumes `values` still contains private attributes, which is not guaranteed if they were already popped or if the model doesn't allow extra fields. The fix should explicitly extract private attributes from `values` before or during the main field processing loop."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is defined. It also incorrectly assigns non-private extra fields to the private attributes dictionary.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 380,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is defined",
+     "explanation": "The code assumes `m.__pydantic_private__` is a dictionary if it exists and is not None. However, if `model_post_init` is defined, `__pydantic_private__` is likely `None` (as it is only initialized in the `else` branch or if `model_post_init` is not defined). This causes a `TypeError` when trying to iterate or assign to `None`."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r1/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Non-private extra fields incorrectly assigned to private attributes",
+     "explanation": "The loop iterates over `values` (which contains extra fields if `extra='allow'` is not set, or remaining values) and assigns them to `__pydantic_private__` if the key is in `__private_attributes__`. However, `values` may contain keys that are not private attributes but are being treated as such if they happen to match a private attribute name, or it may miss private attributes that were already popped into `fields_values`."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 2,
    "error": "rate_limited: retries exhausted",
    "summary": "",
    "usage": {},

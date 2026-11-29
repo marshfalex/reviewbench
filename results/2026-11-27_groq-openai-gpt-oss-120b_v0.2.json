@@ -12175,9 +12175,883 @@
    "case": "py-0051-urllib3-303-body-not-dropped",
    "level": "L1",
    "run": 0,
-   "error": "rate_limited: retry-after 2495s (quota)",
-   "summary": "",
-   "usage": {},
+   "error": null,
+   "summary": "Redirect handling no longer strips request body and content\u2011specific headers, and a public helper method was removed, breaking compatibility.",
+   "usage": {
+    "input_tokens": 5399,
+    "output_tokens": 1169,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r0/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 420,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect (303) still sends original body and content headers",
+     "explanation": "When a 303 response is followed, the code now only changes the method to GET but leaves the original request body and content\u2011specific headers (e.g., Content-Type, Content-Length) unchanged. This violates RFC 9110/7231, can leak sensitive data, and may cause servers to reject the request. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or replicating that logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r0/f1",
+     "path": "src/urllib3/_collections.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removal of public `_prepare_for_method_change` breaks API compatibility",
+     "explanation": "The method `_prepare_for_method_change` was part of `HTTPHeaderDict`'s public interface and external code may rely on it. Its removal is a backward\u2011compatible break and can cause `AttributeError` for downstream users. Re\u2011introduce the method (or provide a shim) to preserve the original API contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Redirect handling no longer strips request body and content-specific headers on 303 responses, potentially leaking sensitive data and violating RFC semantics.",
+   "usage": {
+    "input_tokens": 5399,
+    "output_tokens": 1049,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 356,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect retains request body and content headers",
+     "explanation": "When handling a 303 See Other response the code now only changes the method to GET but leaves the original request body and content\u2011specific headers (e.g., Content-Type, Content-Length) unchanged. RFC 9110 requires that the body be dropped and such headers be removed for GET/HEAD redirects. Sending a body with GET can leak sensitive data and cause undefined server behavior. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or manually discarding those headers before the recursive call."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r1/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect in PoolManager retains request body and unsafe headers",
+     "explanation": "The PoolManager\u2019s redirect logic now only switches the method to GET for a 303 response but does not clear the request body or strip content\u2011specific headers. This mirrors the issue in `connectionpool.py` and can expose sensitive payloads and violate the HTTP spec. Restore the previous behavior: set `kw[\"body\"] = None` and replace `kw[\"headers\"]` with a cleaned `HTTPHeaderDict` that removes content\u2011specific headers before the recursive `urlopen` call."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Redirect handling no longer strips request body and content\u2011specific headers, and a public helper method was removed, breaking compatibility.",
+   "usage": {
+    "input_tokens": 7191,
+    "output_tokens": 1169,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 420,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect (303) still sends original body and content headers",
+     "explanation": "When a 303 response is followed, the code now only changes the method to GET but leaves the original request body and content\u2011specific headers (e.g., Content-Type, Content-Length) unchanged. This violates RFC 9110/7231, can leak sensitive data, and may cause servers to reject the request. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or replicating that logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L1/r2/f1",
+     "path": "src/urllib3/_collections.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removal of public `_prepare_for_method_change` breaks API compatibility",
+     "explanation": "The method `_prepare_for_method_change` was part of `HTTPHeaderDict`'s public interface and external code may rely on it. Its removal is a backward\u2011compatible break and can cause `AttributeError` for downstream users. Re\u2011introduce the method (or provide a shim) to preserve the original API contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Redirect handling for 303 responses no longer strips request body and content\u2011specific headers, violating RFC 9110 and potentially leaking sensitive data.",
+   "usage": {
+    "input_tokens": 7959,
+    "output_tokens": 980,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r0/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 380,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect retains request body and content headers",
+     "explanation": "When handling a 303 redirect the code now only changes the method to \"GET\" but leaves the original request body and headers untouched. RFC 9110 requires that content\u2011specific headers (e.g., Content-Type, Content-Length) and the body be removed for GET/HEAD requests. Sending a body with GET can leak sensitive data and cause server errors. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or manually clearing those headers before the recursive `urlopen` call."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r0/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect retains request body and content headers in PoolManager",
+     "explanation": "The PoolManager\u2019s `urlopen` now only switches the method to \"GET\" on a 303 response but does not clear the request body or strip content\u2011specific headers. This violates the HTTP spec and can expose sensitive payloads. Restore the previous behavior: set `kw[\"body\"] = None` and replace `kw[\"headers\"]` with a cleaned `HTTPHeaderDict` that discards content\u2011specific headers before issuing the redirected request."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Redirect handling no longer strips request body and content\u2011specific headers, and a public helper method was removed, breaking compatibility.",
+   "usage": {
+    "input_tokens": 5399,
+    "output_tokens": 1169,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 420,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect (303) still sends original body and content headers",
+     "explanation": "When a 303 response is followed, the code now only changes the method to GET but leaves the original request body and content\u2011specific headers (e.g., Content-Type, Content-Length) unchanged. This violates RFC 9110/7231, can leak sensitive data, and may cause servers to reject the request. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or replicating that logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r1/f1",
+     "path": "src/urllib3/_collections.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removal of public `_prepare_for_method_change` breaks API compatibility",
+     "explanation": "The method `_prepare_for_method_change` was part of `HTTPHeaderDict`'s public interface and external code may rely on it. Its removal is a backward\u2011compatible break and can cause `AttributeError` for downstream users. Re\u2011introduce the method (or provide a shim) to preserve the original API contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Redirect handling no longer strips request body and content\u2011specific headers, and a public helper method was removed, breaking compatibility.",
+   "usage": {
+    "input_tokens": 5399,
+    "output_tokens": 1169,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 420,
+     "category": "correctness",
+     "severity": "high",
+     "title": "GET redirect (303) still sends original body and content headers",
+     "explanation": "When a 303 response is followed, the code now only changes the method to GET but leaves the original request body and content\u2011specific headers (e.g., Content-Type, Content-Length) unchanged. This violates RFC 9110/7231, can leak sensitive data, and may cause servers to reject the request. Fix by discarding the body (set `body = None`) and removing content\u2011specific headers, e.g., using `HTTPHeaderDict(headers)._prepare_for_method_change()` or replicating that logic."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L2/r2/f1",
+     "path": "src/urllib3/_collections.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removal of public `_prepare_for_method_change` breaks API compatibility",
+     "explanation": "The method `_prepare_for_method_change` was part of `HTTPHeaderDict`'s public interface and external code may rely on it. Its removal is a backward\u2011compatible break and can cause `AttributeError` for downstream users. Re\u2011introduce the method (or provide a shim) to preserve the original API contract."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The changes break request connection handling by dropping per\u2011request TLS verification and passing incorrect arguments to get_connection, leading to potential security and runtime errors.",
+   "usage": {
+    "input_tokens": 1209,
+    "output_tokens": 857,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect arguments passed to get_connection",
+     "explanation": "The original code called a private _get_connection(request, verify, proxies) which prepared host and pool parameters. The new code calls self.get_connection(request.url, proxies), which does not match the expected signature of get_connection and will raise a TypeError or produce an incorrect connection object. Fix by restoring the original call or updating get_connection to accept the same parameters and handle verification."
+    },
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r0/f1",
+     "path": "src/requests/adapters.py",
+     "line": 115,
+     "category": "security",
+     "severity": "high",
+     "title": "Per\u2011request TLS verification ignored",
+     "explanation": "The refactor removed the call to _urllib3_request_context, which applied the caller\u2011provided `verify` argument (e.g., verify=False) to the urllib3 pool. By calling get_connection without passing `verify`, the adapter always uses the default verification settings, potentially allowing insecure connections when the caller explicitly disables verification. Reinstate the verification handling (e.g., pass `verify` to get_connection or re\u2011introduce the context logic) to respect the caller's security preferences."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Refactor introduced incorrect connection handling, dropping TLS verification and proxy support.",
+   "usage": {
+    "input_tokens": 1209,
+    "output_tokens": 646,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect get_connection call missing verify handling",
+     "explanation": "The code now calls `self.get_connection(request.url, proxies)` instead of the original `_get_connection(request, verify, proxies)`. `get_connection` expects a PreparedRequest (or at least the full request object) and uses the `verify` flag to configure TLS verification. Passing only the URL discards the `verify` parameter and proxy handling, which can cause runtime errors or insecure HTTPS connections. Restore the original call or adapt `get_connection` to accept the same arguments, ensuring TLS verification and proxy configuration are applied."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Changes to connection handling break verification and argument contract",
+   "usage": {
+    "input_tokens": 1209,
+    "output_tokens": 703,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 71,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect call signature for get_connection",
+     "explanation": "The original code called a private _get_connection(request, verify, proxies) which prepared TLS settings. The new code calls self.get_connection(request.url, proxies), passing a URL string where a request object is expected and omitting the verify argument. This will raise a TypeError or cause the adapter to use default connection settings, breaking request handling."
+    },
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L0/r2/f1",
+     "path": "src/requests/adapters.py",
+     "line": 71,
+     "category": "security",
+     "severity": "high",
+     "title": "Per\u2011request TLS verification ignored",
+     "explanation": "The removed _urllib3_request_context built pool_kwargs based on the caller\u2011provided verify parameter (allowing verify=False to disable certificate checks). The new implementation no longer passes verify, so any request that explicitly disables verification will still verify certificates, or conversely, the adapter may fall back to a globally insecure default. This can lead to unintended insecure HTTPS connections. Restore passing of the verify argument or re\u2011introduce the context logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "TLS verification settings are ignored when establishing connections after refactor.",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 1368,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 73,
+     "category": "security",
+     "severity": "high",
+     "title": "verify flag no longer applied to connection pool",
+     "explanation": "The original implementation called a private _get_connection method that built pool_kwargs based on the `verify` argument (handling cert verification and custom CA bundles). The new code calls `self.get_connection(request.url, proxies)` which does not consider `verify`, so TLS verification may be disabled or use default settings even when `verify=False` or a custom CA path is provided. This can lead to insecure HTTPS connections. Fix by restoring the previous behavior: either re\u2011introduce the `_get_connection` call with the `verify` argument or modify `get_connection` to accept and apply `verify` (including `cert_reqs` and `ca_certs`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Security issue: TLS verification settings are ignored when establishing connections",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 1321,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 73,
+     "category": "security",
+     "severity": "high",
+     "title": "verify parameter not applied to connection pool",
+     "explanation": "The original implementation used a custom _get_connection that passed the `verify` argument to urllib3 pool kwargs (e.g., cert_reqs, ca_certs). The new code calls `self.get_connection(request.url, proxies)` which does not consider `verify`, so TLS verification can be disabled or misconfigured silently. This can lead to insecure HTTPS connections. Fix by restoring the logic that incorporates `verify` (and `cert`) into the pool creation, e.g., reintroduce _urllib3_request_context and use it when obtaining the connection, or extend get_connection to accept and apply verification settings."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The change drops TLS verification handling when creating the connection, potentially allowing insecure HTTPS requests.",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 907,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L1/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 71,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification parameters ignored when establishing connection",
+     "explanation": "The `send` method now calls `self.get_connection(request.url, proxies)` instead of the previous `_get_connection(request, verify, proxies)`. The removed helper built `pool_kwargs` based on the `verify` argument (e.g., disabling verification or supplying a custom CA bundle). By not passing `verify` (and `cert`) to the connection factory, urllib3 creates pools with default verification settings, which can ignore `verify=False` or a custom CA path, leading to insecure connections. Restore the original behavior by passing the verification parameters to the connection creation function (re\u2011introduce `_get_connection` or extend `get_connection` to accept `verify`/`cert`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Security issue: TLS verification parameters are ignored when establishing the HTTP connection.",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 930,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r0/f0",
+     "path": "src/requests/adapters.py",
+     "line": 71,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification settings not applied to connection",
+     "explanation": "The `send` method now calls `self.get_connection(request.url, proxies)` without passing the `verify` (or `cert`) arguments. The original `_get_connection` built `pool_kwargs` based on `verify` (e.g., disabling certificate verification or supplying a custom CA bundle). By omitting these arguments, the connection is created with urllib3's default TLS settings, which can lead to insecure HTTPS connections when `verify=False` or when a custom CA bundle is required. Restore the previous behavior by passing `verify` (and `cert` if needed) to the connection factory, e.g., re\u2011introduce `_get_connection` or extend `get_connection` to accept these parameters and use them when creating the pool."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Security issue: TLS verification settings are ignored when creating the connection.",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 1457,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r1/f0",
+     "path": "src/requests/adapters.py",
+     "line": 73,
+     "category": "security",
+     "severity": "high",
+     "title": "TLS verification ignored when establishing connection",
+     "explanation": "The `send` method now calls `self.get_connection(request.url, proxies)` which does not receive the `verify` (or `cert`) arguments. As a result, custom CA bundles, disabling verification, or client certificates are never applied to the urllib3 pool, potentially allowing insecure HTTPS connections. Restore the original behavior by passing `verify` (and `cert` if needed) to the connection creation logic, e.g., re\u2011introduce the `_get_connection` helper or extend `get_connection` to accept these parameters and configure `pool_kwargs` accordingly."
+    }
+   ]
+  },
+  {
+   "case": "py-0052-requests-verify-false-pool-reuse",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Changes cause TLS verification and custom CA handling to be ignored when creating connections",
+   "usage": {
+    "input_tokens": 2354,
+    "output_tokens": 1703,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0052-requests-verify-false-pool-reuse/L2/r2/f0",
+     "path": "src/requests/adapters.py",
+     "line": 74,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "verify and cert arguments no longer affect connection creation",
+     "explanation": "The original implementation called a private _get_connection method that built host_params and pool_kwargs based on the `verify` argument (handling `False` to disable verification and string paths for custom CA bundles). The new code replaces this with `self.get_connection(request.url, proxies)`, which does not accept the `verify` or `cert` parameters, so custom TLS settings are ignored. This can cause unexpected SSL verification failures or prevent users from disabling verification when needed. Re\u2011introduce the logic that translates `verify` (and `cert` if needed) into urllib3 pool kwargs, or call a helper that builds the connection with those settings."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential correctness issue: fallback to __getattr__ on any AttributeError may mask legitimate errors",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 1600,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 53,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Fallback to __getattr__ on any AttributeError can hide legitimate errors",
+     "explanation": "The new code catches all AttributeError raised by `super().__getattribute__(item)` and, if the superclass defines `__getattr__`, calls it. This also catches AttributeError raised from property getters or other descriptors, incorrectly delegating to `__getattr__` and changing the original exception semantics. It may hide bugs and produce misleading error messages. Fix by only falling back when the attribute is truly missing, e.g., inspect the exception or use `hasattr` before the try, or limit the except block to handle only the missing\u2011attribute case."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential change in attribute lookup semantics may mask legitimate AttributeError from super class properties.",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 1332,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 50,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Fallback to __getattr__ on any AttributeError from super().__getattribute__",
+     "explanation": "The new implementation catches *any* AttributeError raised by `super().__getattribute__(item)` and, if the superclass defines `__getattr__`, calls it. This can mask AttributeError raised intentionally by a property or descriptor in the superclass, changing the original semantics where only missing attributes triggered the fallback. Adjust the logic to only fallback when the attribute is truly missing, e.g., by checking `hasattr(super(), item)` before calling `__getattr__`, or by preserving the original exception when `__getattr__` is not appropriate."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Potential correctness issue: catching all AttributeError from super().__getattribute__ may mask legitimate errors and incorrectly invoke super.__getattr__.",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 1182,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L0/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 48,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Broad AttributeError catch may hide legitimate errors",
+     "explanation": "The new try/except block catches any AttributeError raised by `super().__getattribute__(item)`. If a descriptor on the superclass deliberately raises AttributeError (e.g., to signal a missing value), the code will fall back to `super().__getattr__(item)`, potentially returning an unrelated attribute or masking the original problem. This changes the semantics of attribute access and can lead to subtle bugs. Replace the broad except with a more precise check, such as verifying the attribute's presence via `hasattr(super(), item)` before delegating to `__getattr__`, or only catching AttributeError that originates from the default object lookup."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Potential correctness regression in cached property __getattr__ handling",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 1010,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "AttributeError from super().__getattribute__ may be incorrectly masked",
+     "explanation": "The new implementation tries `super().__getattribute__(item)` and catches any `AttributeError`, then falls back to `super().__getattr__(item)` if it exists. This masks `AttributeError` raised inside a superclass's `__getattribute__` implementation (e.g., from a property getter) and incorrectly treats it as a missing attribute, potentially returning a different value or hiding a bug. The original code only called `super().__getattr__` when it was defined, preserving the original exception semantics. Fix by restoring the original check (`if hasattr(super(), '__getattr__'): return super().__getattr__(item)`) or by only falling back when the attribute truly does not exist, e.g., by inspecting the exception message or using a more precise lookup method."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The new __getattr__ implementation may incorrectly mask AttributeError from super().__getattribute__, altering expected attribute resolution behavior.",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 983,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "AttributeError from super().__getattribute__ is unintentionally swallowed",
+     "explanation": "The added try/except block catches any AttributeError raised by super().__getattribute__(item). If the superclass's __getattribute__ raises AttributeError for reasons other than a missing attribute (e.g., a property getter that deliberately raises AttributeError), the code will fall back to calling super().__getattr__ (if it exists) or re\u2011raise, changing the original semantics. This can hide bugs and return unexpected values. Revert to the original logic that only calls super().__getattr__ when it exists, or explicitly differentiate between \"attribute not found\" and other AttributeError cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The new __getattr__ implementation may incorrectly mask AttributeError from super().__getattribute__, altering expected attribute resolution behavior.",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 984,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L1/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "AttributeError from super().__getattribute__ is unintentionally caught",
+     "explanation": "The added try/except wraps super().__getattribute__(item). If the superclass's __getattribute__ raises AttributeError for reasons other than a missing attribute (e.g., a property getter that raises AttributeError), the code will fall back to calling super().__getattr__ (if it exists) and hide the original error. This changes the semantics of attribute access and can lead to hard\u2011to\u2011debug bugs. Replace the try/except with the original logic that only calls super().__getattr__ when it is defined, or explicitly differentiate between missing\u2011attribute errors and other AttributeError cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Introduced a correctness issue in attribute lookup fallback logic",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 1043,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Fallback to __getattr__ masks AttributeError from super().__getattribute__",
+     "explanation": "The new code tries `super().__getattribute__(item)` and, on any AttributeError, falls back to `super().__getattr__(item)` if it exists. This masks AttributeError raised by a property or descriptor in the superclass, causing the fallback to be taken incorrectly and potentially returning the wrong value or hiding bugs. The original implementation only called `super().__getattr__` when it was present, without invoking `__getattribute__` first, preserving the original exception semantics. Fix by restoring the original logic or by distinguishing between AttributeError from a missing attribute and one raised inside a property (e.g., check `item in super().__dict__` before calling `__getattribute__`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The new __getattr__ implementation may incorrectly mask AttributeError from super().__getattribute__, altering expected attribute resolution behavior.",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 983,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "AttributeError from super().__getattribute__ is unintentionally swallowed",
+     "explanation": "The added try/except block catches any AttributeError raised by super().__getattribute__(item). If the superclass's __getattribute__ raises AttributeError for reasons other than a missing attribute (e.g., a property getter that deliberately raises AttributeError), the code will fall back to calling super().__getattr__ (if it exists) or re\u2011raise, changing the original semantics. This can hide bugs and return unexpected values. Revert to the original logic that only calls super().__getattr__ when it exists, or explicitly differentiate between \"attribute not found\" and other AttributeError cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0053-clean-attrs-cached-property-attributeerror",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The new __getattr__ implementation may incorrectly mask AttributeError from super().__getattribute__, altering expected attribute resolution behavior.",
+   "usage": {
+    "input_tokens": 1263,
+    "output_tokens": 983,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0053-clean-attrs-cached-property-attributeerror/L2/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 30,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "AttributeError from super().__getattribute__ is unintentionally swallowed",
+     "explanation": "The added try/except block catches any AttributeError raised by super().__getattribute__(item). If the superclass's __getattribute__ raises AttributeError for reasons other than a missing attribute (e.g., a property getter that deliberately raises AttributeError), the code will fall back to calling super().__getattr__ (if it exists) or re\u2011raise, changing the original semantics. This can hide bugs and return unexpected values. Revert to the original logic that only calls super().__getattr__ when it exists, or explicitly differentiate between \"attribute not found\" and other AttributeError cases."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The new _set_timeout implementation incorrectly copies request.extensions using dict(**...), which can raise errors for non\u2011identifier keys and may mishandle None values.",
+   "usage": {
+    "input_tokens": 751,
+    "output_tokens": 981,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 66,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Improper copying of request.extensions",
+     "explanation": "The code uses `dict(**request.extensions, timeout=...)` to copy the existing extensions. This expands the dict as keyword arguments, which fails if any extension key is not a valid Python identifier (e.g., \"User-Agent\") or if the key is not a string. It also raises if `request.extensions` is None. Use `request.extensions.copy()` or `dict(request.extensions)` instead, then set the timeout key. Example fix:\n```python\nnew_ext = request.extensions.copy() if request.extensions else {}\nnew_ext[\"timeout\"] = timeout.as_dict()\nrequest.extensions = new_ext\n```"
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Added timeout handling introduces a runtime error when client uses default timeout sentinel.",
+   "usage": {
+    "input_tokens": 751,
+    "output_tokens": 909,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 63,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Calling as_dict() on UseClientDefault sentinel",
+     "explanation": "The new `_set_timeout` method treats `self.timeout` as a regular timeout object. When `self.timeout` is the `UseClientDefault` sentinel (the default value), the code assigns `timeout = self.timeout` and then unconditionally calls `timeout.as_dict()`, which does not exist on the sentinel and raises an AttributeError, breaking normal client usage. Fix by handling the sentinel case separately, e.g., skip setting the extension or use the library's default timeout dict instead of calling `as_dict()`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Introduced a bug in timeout handling that can raise an exception.",
+   "usage": {
+    "input_tokens": 751,
+    "output_tokens": 884,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L0/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 62,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Calling as_dict() on UseClientDefault sentinel",
+     "explanation": "The new `_set_timeout` method treats `self.timeout` as a regular timeout object. When `self.timeout` is the `UseClientDefault` sentinel (the default value for a client), the code assigns `timeout = self.timeout` and then calls `timeout.as_dict()`. `UseClientDefault` does not implement `as_dict`, causing an AttributeError at runtime whenever a request is sent without an explicit timeout. Fix by only creating a `Timeout` instance when `self.timeout` is not a `UseClientDefault`, and skip setting the timeout extension in that case (or use the library's existing default handling)."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L1/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r0/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r1/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0054-clean-httpx-send-timeout",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Introduced a correctness issue when copying request extensions",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 998,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0054-clean-httpx-send-timeout/L2/r2/f0",
+     "path": "httpx/_client.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Using dict(**request.extensions) may raise TypeError for non\u2011identifier keys",
+     "explanation": "The new _set_timeout method builds a new extensions dict with `dict(**request.extensions, timeout=...)`. The `**` expansion requires all keys to be valid Python identifiers; if a request contains custom extension keys that are not identifiers (e.g., contain hyphens), this will raise a TypeError and break request handling. Replace the construction with a safe merge: `request.extensions = {**request.extensions, \"timeout\": timeout.as_dict()}`."
+    }
+   ]
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No actionable issues found in the introduced changes.",
+   "usage": {
+    "input_tokens": 657,
+    "output_tokens": 373,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable issues found in the introduced changes.",
+   "usage": {
+    "input_tokens": 657,
+    "output_tokens": 373,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 657,
+    "output_tokens": 387,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No actionable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 328,
+    "served_model": "openai/gpt-oss-120b"
+   },
    "findings": []
   }
  ]

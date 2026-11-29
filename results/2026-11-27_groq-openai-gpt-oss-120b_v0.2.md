@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 28/33 (85%, 69–93) | 24/33 (73%, 56–85) | 78/99 runs; per-bug mean 79% (95% CI 62–89, 33 bugs) | not measured (57 of 60 unjudged) | 3/51 (6%, 2–16) | 57 | 0 |
-| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (57 of 60 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
-| L0 | hard | 12/16 (75%, 50–90) | 9/16 (56%, 33–77) | 31/48 runs; per-bug mean 65% (95% CI 41–83, 16 bugs) | not measured (57 of 60 unjudged) | 0/39 (0%, 0–9) | 45 | 0 |
-| L1 | all | 28/33 (85%, 69–93) | 20/33 (61%, 44–75) | 70/99 runs; per-bug mean 71% (95% CI 54–83, 33 bugs) | not measured (43 of 46 unjudged) | 3/51 (6%, 2–16) | 43 | 0 |
+| L0 | all | 29/34 (85%, 70–94) | 25/34 (74%, 57–85) | 81/102 runs; per-bug mean 79% (95% CI 63–90, 34 bugs) | not measured (59 of 62 unjudged) | 3/51 (6%, 2–16) | 59 | 0 |
+| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (59 of 62 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
+| L0 | hard | 13/17 (76%, 53–90) | 10/17 (59%, 36–78) | 34/51 runs; per-bug mean 67% (95% CI 43–84, 17 bugs) | not measured (59 of 62 unjudged) | 0/39 (0%, 0–9) | 47 | 0 |
+| L1 | all | 28/33 (85%, 69–93) | 20/33 (61%, 44–75) | 70/99 runs; per-bug mean 71% (95% CI 54–83, 33 bugs) | not measured (43 of 46 unjudged) | 3/51 (6%, 2–16) | 43 | 1 |
 | L1 | easy | 17/17 (100%, 82–100) | 12/17 (71%, 47–87) | 42/51 runs; per-bug mean 82% (95% CI 59–94, 17 bugs) | not measured (43 of 46 unjudged) | 3/12 (25%, 9–53) | 11 | 0 |
-| L1 | hard | 11/16 (69%, 44–86) | 8/16 (50%, 28–72) | 28/48 runs; per-bug mean 58% (95% CI 35–78, 16 bugs) | not measured (43 of 46 unjudged) | 0/39 (0%, 0–9) | 32 | 0 |
-| L2 | all | 29/32 (91%, 76–97) | 21/32 (66%, 48–80) | 73/96 runs; per-bug mean 76% (95% CI 59–88, 32 bugs) | not measured (46 of 46 unjudged) | 0/51 (0%, 0–7) | 46 | 0 |
+| L1 | hard | 11/16 (69%, 44–86) | 8/16 (50%, 28–72) | 28/48 runs; per-bug mean 58% (95% CI 35–78, 16 bugs) | not measured (43 of 46 unjudged) | 0/39 (0%, 0–9) | 32 | 1 |
+| L2 | all | 30/33 (91%, 76–97) | 21/33 (64%, 47–78) | 75/99 runs; per-bug mean 76% (95% CI 59–87, 33 bugs) | not measured (46 of 46 unjudged) | 0/51 (0%, 0–7) | 46 | 0 |
 | L2 | easy | 17/17 (100%, 82–100) | 13/17 (76%, 53–90) | 44/51 runs; per-bug mean 86% (95% CI 63–96, 17 bugs) | not measured (46 of 46 unjudged) | 0/12 (0%, 0–24) | 11 | 0 |
-| L2 | hard | 12/15 (80%, 55–93) | 8/15 (53%, 30–75) | 29/45 runs; per-bug mean 64% (95% CI 40–83, 15 bugs) | not measured (46 of 46 unjudged) | 0/39 (0%, 0–9) | 35 | 0 |
+| L2 | hard | 13/16 (81%, 57–93) | 8/16 (50%, 28–72) | 31/48 runs; per-bug mean 65% (95% CI 41–83, 16 bugs) | not measured (46 of 46 unjudged) | 0/39 (0%, 0–9) | 35 | 0 |
 
 ## Per case
 
@@ -169,3 +169,6 @@ Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`
 | py-0049-jinja-xmlattr-invalid-key-chars | L2 | 1/3 | 1 | 0 | 0 | 0 | 2 | 0 |
 | py-0050-jinja-sandbox-format-map | L0 | 3/3 | 3 | 0 | 0 | 0 | 1 | 0 |
 | py-0050-jinja-sandbox-format-map | L1 | 3/3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| py-0050-jinja-sandbox-format-map | L2 | 2/3 | 2 | 0 | 0 | 0 | 0 | 0 |
+| py-0051-urllib3-303-body-not-dropped | L0 | 3/3 | 6 | 0 | 0 | 0 | 2 | 0 |
+| py-0051-urllib3-303-body-not-dropped | L1 | 0/0 | 0 | 0 | 0 | 0 | 0 | 1 |

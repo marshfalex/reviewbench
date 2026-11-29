@@ -11997,6 +11997,188 @@
      "explanation": "The patch changed `inspect_format_method` to only accept callables named 'format', dropping support for 'format_map'. The original code had special handling for `format_map` (ensuring exactly one positional argument and converting it to keyword mapping). Without this, sandboxed templates that use `{{ \"{key}\"|format_map(mapping) }}` will raise a TypeError or produce incorrect output, breaking expected functionality. Re\u2011introduce the `'format_map'` check in `inspect_format_method` and restore the corresponding branch in `format_string` (or explicitly document that `format_map` is unsupported)."
     }
    ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Removal of format_map handling introduces a security regression",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 966,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L2/r0/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 22,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer sandboxed",
+     "explanation": "The updated `inspect_format_method` only accepts callables named `format`, dropping support for `format_map`. Consequently, calls to `str.format_map` bypass the sandbox and are treated as regular safe callables, allowing a malicious mapping object to execute arbitrary attribute lookups or code. Reinstate the original check for `format_map` and the special handling in `format_string` (or explicitly forbid `format_map`), ensuring all format operations are processed through the sandbox."
+    }
+   ]
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 806,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0050-jinja-sandbox-format-map",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Removal of format_map handling introduces a security regression",
+   "usage": {
+    "input_tokens": 1385,
+    "output_tokens": 966,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0050-jinja-sandbox-format-map/L2/r2/f0",
+     "path": "jinja2/sandbox.py",
+     "line": 22,
+     "category": "security",
+     "severity": "high",
+     "title": "format_map no longer sandboxed",
+     "explanation": "The updated `inspect_format_method` only accepts callables named `format`, dropping support for `format_map`. Consequently, calls to `str.format_map` bypass the sandbox and are treated as regular safe callables, allowing a malicious mapping object to execute arbitrary attribute lookups or code. Reinstate the original check for `format_map` and the special handling in `format_string` (or explicitly forbid `format_map`), ensuring all format operations are processed through the sandbox."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The changes remove handling of 303 redirects and the HTTPHeaderDict._prepare_for_method_change method, reintroducing potential data leakage and breaking the public API.",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 1323,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f0",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 73,
+     "category": "security",
+     "severity": "high",
+     "title": "Redirect handling no longer clears request body",
+     "explanation": "When a 303 response is received the code now changes the method to GET but does not set `kw[\"body\"] = None`. This can cause a request body to be sent with a GET request, leaking potentially sensitive data and violating RFC 7231. Fix by restoring the body\u2011clearing line after setting the method to GET."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 73,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Redirect handling no longer removes content\u2011specific headers",
+     "explanation": "The original implementation wrapped the headers in `HTTPHeaderDict` and called `_prepare_for_method_change()` to discard headers such as Content-Type and Content-Length on a 303 redirect. The new code leaves those headers untouched, which is non\u2011compliant with RFC 9110 and can cause incorrect request semantics. Fix by reinstating the header\u2011cleaning step (e.g., `kw[\"headers\"] = HTTPHeaderDict(kw[\"headers\"])._prepare_for_method_change()`)."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r0/f2",
+     "path": "src/urllib3/_collections.py",
+     "line": 30,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removal of public _prepare_for_method_change method breaks API",
+     "explanation": "`HTTPHeaderDict._prepare_for_method_change` was part of the public API; external callers may still rely on it. Deleting the method will raise an AttributeError for any existing code that imports and uses it. Either keep the method (perhaps as a no\u2011op with a deprecation warning) or document the breaking change and bump the major version."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The changes remove header/body sanitization for 303 redirects and delete a public method, introducing security and compatibility issues.",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 1217,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 357,
+     "category": "security",
+     "severity": "high",
+     "title": "GET redirect no longer clears request body",
+     "explanation": "When handling a 303 response the code now changes the method to GET but does not clear the request body. This can cause a body to be sent with a GET request, violating RFC 9110 and potentially leaking sensitive data. Restore the original behavior by discarding the body (e.g., set `body = None`) and removing content\u2011specific headers."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 73,
+     "category": "security",
+     "severity": "high",
+     "title": "GET redirect no longer clears request body and headers",
+     "explanation": "After a 303 redirect the method is switched to GET, but the body is left untouched and content\u2011specific headers are not removed. This can expose sensitive payload data and send inappropriate headers. Re\u2011introduce the body clearance (`kw[\"body\"] = None`) and header sanitization using `HTTPHeaderDict(...)._prepare_for_method_change()`."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r1/f2",
+     "path": "src/urllib3/_collections.py",
+     "line": 22,
+     "category": "maintainability",
+     "severity": "medium",
+     "title": "Removed public _prepare_for_method_change method breaks API",
+     "explanation": "The `_prepare_for_method_change` method was part of `HTTPHeaderDict`'s public interface and is used by callers (e.g., in other modules). Deleting it without deprecation creates an AttributeError for existing code. Re\u2011add the method (or provide a compatibility shim) and deprecate it properly before removal."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Removal of header/body sanitization on 303 redirects can cause sensitive data leakage and RFC violations.",
+   "usage": {
+    "input_tokens": 1294,
+    "output_tokens": 1129,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f0",
+     "path": "src/urllib3/connectionpool.py",
+     "line": 360,
+     "category": "security",
+     "severity": "high",
+     "title": "Missing body and header cleanup on 303 redirect",
+     "explanation": "After a 303 response the code now only changes the method to GET but no longer clears the request body or removes content\u2011specific headers. This can cause a GET request to be sent with a body and inappropriate headers, leaking sensitive data and violating RFC 9110. Re\u2011introduce the body = None assignment and header sanitization (e.g., using HTTPHeaderDict._prepare_for_method_change or equivalent logic)."
+    },
+    {
+     "id": "py-0051-urllib3-303-body-not-dropped/L0/r2/f1",
+     "path": "src/urllib3/poolmanager.py",
+     "line": 78,
+     "category": "security",
+     "severity": "high",
+     "title": "Missing body and header cleanup on 303 redirect",
+     "explanation": "The PoolManager's redirect handling now only switches the method to GET for a 303 response, but it no longer clears the request body or strips content\u2011specific headers. This mirrors the issue in connectionpool and can expose sensitive payloads. Restore the clearing of kw[\"body\"] and the header sanitization (e.g., via HTTPHeaderDict._prepare_for_method_change) to comply with RFC 7231/9110."
+    }
+   ]
+  },
+  {
+   "case": "py-0051-urllib3-303-body-not-dropped",
+   "level": "L1",
+   "run": 0,
+   "error": "rate_limited: retry-after 2495s (quota)",
+   "summary": "",
+   "usage": {},
+   "findings": []
   }
  ]
 }

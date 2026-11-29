@@ -13777,7 +13777,863 @@
    "case": "py-0059-clean-pydantic-model-construct-private",
    "level": "L2",
    "run": 2,
-   "error": "rate_limited: retries exhausted",
+   "error": null,
+   "summary": "The PR introduces a bug in `model_construct` where private attributes are not correctly initialized when `model_post_init` is not defined, and it incorrectly attempts to update private attributes from `values` that have already been consumed or are not private.",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 445,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 82,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Private attributes not initialized when `model_post_init` is missing",
+     "explanation": "The code only updates `__pydantic_private__` if `cls.__pydantic_post_init__` is truthy. However, if a model has private attributes but no `model_post_init` method, `__pydantic_private__` is set to `None` in the `elif` branch. This means private attributes passed to `model_construct` are silently ignored, leading to `AttributeError` or `None` values when accessing them. The fix should ensure `__pydantic_private__` is initialized as a dict and populated with private attributes regardless of whether `model_post_init` exists."
+    },
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r2/f1",
+     "path": "pydantic/main.py",
+     "line": 85,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrectly updating private attributes from `values`",
+     "explanation": "The loop `for k, v in values.items()` iterates over the remaining `values` after field extraction. However, private attributes are typically passed as `values` and should be extracted before or during the field processing loop. If they are not extracted, they might be treated as extra fields or ignored. The current logic assumes `values` still contains private attributes, which is not guaranteed if they were already popped or if the model doesn't allow extra fields. The fix should explicitly extract private attributes from `values` before or during the main field processing loop."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies the `__iter__` method of `FieldInfo` to explicitly yield the `default` value if it is set, and changes the handling of `default_factory` to an `elif` branch. This introduces a bug where `default_factory` is no longer yielded if `default` is set, and it changes the behavior of `default` to be yielded even when it is `PydanticUndefined` (if the check was intended to be `is not PydanticUndefined`, it's correct, but the logic for `default_factory` is broken).",
+   "usage": {
+    "input_tokens": 606,
+    "output_tokens": 321,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L0/r0/f0",
+     "path": "pydantic/fields.py",
+     "line": 48,
+     "category": "correctness",
+     "severity": "high",
+     "title": "default_factory is not yielded when default is set",
+     "explanation": "The change converts the `if s == 'default_factory'` check into an `elif` that depends on the previous condition `if s == 'default' and self.default is not PydanticUndefined`. If `self.default` is not `PydanticUndefined`, the `elif` for `default_factory` is skipped, meaning `default_factory` will not be yielded even if it is set. This breaks the iteration logic for fields that have both a default and a default_factory (or where the logic intends to yield both if present). The original code likely yielded `default_factory` independently. The fix is to separate the conditions or ensure `default_factory` is checked independently of `default`."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies the `__iter__` method of `FieldInfo` to explicitly yield the `default` value if it is set, and changes the handling of `default_factory` to an `elif` branch. This introduces a bug where `default_factory` is no longer yielded when both `default` and `default_factory` are set (which is a valid state in Pydantic, though often discouraged, or if `default` is explicitly set to a non-undefined value alongside a factory). More critically, the logic change implies that if `default` is set, `default_factory` is skipped, which may break serialization or representation logic that expects `default_factory` to be present when defined. However, the most significant issue is that the original code likely relied on the `else` branch to handle `default_factory` if it wasn't explicitly skipped, but now the `elif` structure means that if `default` is set, `default_factory` is never yielded, even if it exists. This changes the behavior of `FieldInfo` iteration, potentially affecting tools that rely on iterating over field attributes.",
+   "usage": {
+    "input_tokens": 606,
+    "output_tokens": 395,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L0/r1/f0",
+     "path": "pydantic/fields.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "high",
+     "title": "default_factory is skipped when default is set",
+     "explanation": "The change introduces an `elif` for `default_factory` after checking `default`. If both `default` and `default_factory` are set on a `FieldInfo` instance, `default_factory` will no longer be yielded. This can break code that relies on iterating over `FieldInfo` to access all defined attributes, such as serialization or debugging tools. The fix is to ensure that `default_factory` is yielded independently of `default`, or to adjust the logic to handle both cases correctly without skipping one when the other is present."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies the `__iter__` method of `FieldInfo` to explicitly yield the `default` value if it is set. This is a correct and necessary change to ensure that the `default` attribute is included when iterating over the field's attributes, which is important for serialization and representation. No issues found.",
+   "usage": {
+    "input_tokens": 606,
+    "output_tokens": 87,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies the `__repr_args__` method in `pydantic/fields.py` to explicitly yield the `default` value if it is set, and to use an `elif` for `default_factory`. This change is correct and improves the repr output by ensuring `default` is shown when present, while preventing `default_factory` from being shown if `default` is already set (since they are mutually exclusive in Pydantic). No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 1086,
+    "output_tokens": 121,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a guard to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the validator rebuild logic, which may cause an unnecessary rebuild or obscure the intended error. Additionally, the import of `BaseModel` inside the function is redundant if it is already imported at the module level, and the error type `AttributeError` is semantically incorrect for this misuse.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 502,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r0/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 71,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Redundant local import of BaseModel",
+     "explanation": "The import `from .main import BaseModel` is placed inside the function. If `BaseModel` is already imported at the top of the module (which is standard in Pydantic), this local import is redundant and may be used to avoid circular imports. However, if it's not needed for circular import avoidance, it should be moved to the top of the file for consistency and performance."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r0/f1",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect exception type for misuse",
+     "explanation": "Raising `AttributeError` for calling a method on the wrong class is misleading. `TypeError` is the standard exception for calling a function/method with the wrong type of argument or on the wrong object. This change should raise `TypeError` instead."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r0/f2",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Check placed after side-effecting code",
+     "explanation": "The check `if cls is BaseModel` is placed after `cls.__pydantic_validator__.rebuild()`. If `cls` is `BaseModel`, this will trigger a rebuild of the validator before raising the error. While `BaseModel` likely doesn't have a mock validator, it's cleaner to validate the input before performing any side effects."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the validator rebuild logic, which may cause an unnecessary rebuild or obscure the intended error. Additionally, the import of `BaseModel` inside the function is redundant if it is already imported at the module level, and the error type `AttributeError` is semantically incorrect for this misuse.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 517,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r1/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 71,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Redundant local import of BaseModel",
+     "explanation": "The import `from .main import BaseModel` is placed inside the function. If `BaseModel` is already imported at the top of the module (which is standard in Pydantic), this local import is redundant and may be used to avoid circular imports. However, if it's not needed for circular import avoidance, it should be moved to the top of the file for consistency and performance."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r1/f1",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect exception type for misuse",
+     "explanation": "Raising `AttributeError` for calling `model_json_schema` on `BaseModel` is misleading. `AttributeError` is typically used when an attribute is missing. A `TypeError` or `ValueError` would be more appropriate for indicating that the argument is of the wrong type or value. This could confuse users and make debugging harder."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r1/f2",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Check placed after side-effecting code",
+     "explanation": "The check `if cls is BaseModel` is placed after `cls.__pydantic_validator__.rebuild()`. If `cls` is `BaseModel`, the rebuild is executed unnecessarily before the error is raised. While `BaseModel` likely doesn't have a mock validator, it's cleaner to validate inputs before performing side effects."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a guard to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the validator rebuild logic, which may cause an unnecessary rebuild or obscure the intended error. Additionally, the import of `BaseModel` inside the function is redundant if it is already imported at the module level, and the error type `AttributeError` is semantically incorrect for this misuse.",
+   "usage": {
+    "input_tokens": 639,
+    "output_tokens": 517,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r2/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 71,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Redundant local import of BaseModel",
+     "explanation": "The import `from .main import BaseModel` is placed inside the function. If `BaseModel` is already imported at the top of the module (which is standard in Pydantic), this local import is redundant and may be used to avoid circular imports. However, if it's not needed for circular import avoidance, it should be moved to the top of the file for consistency and performance."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r2/f1",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect exception type for misuse",
+     "explanation": "Raising `AttributeError` for calling `model_json_schema` on `BaseModel` is misleading. `AttributeError` is typically used when an attribute is missing. A `TypeError` or `ValueError` would be more appropriate for indicating that the argument is of the wrong type or value. This could confuse users and make debugging harder."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L0/r2/f2",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Check placed after side-effecting code",
+     "explanation": "The check `if cls is BaseModel` is placed after `cls.__pydantic_validator__.rebuild()`. If `cls` is `BaseModel`, the rebuild is executed unnecessarily before the error is raised. While `BaseModel` likely doesn't have a mock validator, it's cleaner to validate inputs before performing side effects."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a check to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the code that attempts to access `cls.__pydantic_validator__`. Since `BaseModel` does not have a `__pydantic_validator__` attribute, this results in an `AttributeError` being raised before the intended, more descriptive `AttributeError` can be triggered.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 319,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L1/r0/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 73,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Check for BaseModel is placed after attribute access that fails on BaseModel",
+     "explanation": "The line `if isinstance(cls.__pydantic_validator__, _mock_val_ser.MockValSer):` is executed before the check `if cls is BaseModel:`. Because `BaseModel` does not define `__pydantic_validator__`, accessing `cls.__pydantic_validator__` when `cls` is `BaseModel` will raise an `AttributeError` (e.g., \"type object 'BaseModel' has no attribute '__pydantic_validator__'\"), preventing the intended, more descriptive error message from being raised. The `if cls is BaseModel:` check should be moved to the top of the function, before any attribute access on `cls`."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the `MockValSer` rebuild logic. This causes a confusing `AttributeError` (from the rebuild) to be raised instead of the intended, descriptive `AttributeError` when the function is called on `BaseModel`.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 310,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L1/r1/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Guard check placed after MockValSer rebuild",
+     "explanation": "The check `if cls is BaseModel` is placed after `if isinstance(cls.__pydantic_validator__, _mock_val_ser.MockValSer): cls.__pydantic_validator__.rebuild()`. When `model_json_schema` is called on `BaseModel`, `BaseModel.__pydantic_validator__` is a `MockValSer` instance. Calling `.rebuild()` on it will raise an `AttributeError` (or similar) because `BaseModel` has no fields to rebuild, which masks the intended, more descriptive `AttributeError` that the new check is supposed to provide. The check should be moved to the top of the function, before any interaction with `cls.__pydantic_validator__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a check to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the `rebuild()` call, which will fail with an `AttributeError` before the intended error is raised. Additionally, the error type and message are misleading.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 357,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L1/r2/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Check for BaseModel is placed after rebuild() call",
+     "explanation": "The check `if cls is BaseModel` is placed after `cls.__pydantic_validator__.rebuild()`. If `cls` is `BaseModel`, `rebuild()` will likely fail or behave unexpectedly before the intended `AttributeError` is raised. The check should be moved to the top of the function, before any other operations on `cls`."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L1/r2/f1",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Misleading error type and message",
+     "explanation": "Raising `AttributeError` for a logical error (calling a method on the wrong class) is misleading. A `TypeError` or `ValueError` would be more appropriate. The message should also be clearer, e.g., 'model_json_schema() must be called on a subclass of BaseModel, not BaseModel itself.'"
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR adds a check to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the `rebuild()` call, which will fail with an `AttributeError` before the intended error is raised. Additionally, the error type and message are misleading.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 357,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L2/r0/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Check for BaseModel is placed after rebuild() call",
+     "explanation": "The check `if cls is BaseModel` is placed after `cls.__pydantic_validator__.rebuild()`. If `cls` is `BaseModel`, `rebuild()` will likely fail or behave unexpectedly before the intended `AttributeError` is raised. The check should be moved to the top of the function, before any other operations on `cls`."
+    },
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L2/r0/f1",
+     "path": "pydantic/json_schema.py",
+     "line": 76,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Misleading error type and message",
+     "explanation": "Raising `AttributeError` for a logical error (calling a method on the wrong class) is misleading. A `TypeError` or `ValueError` would be more appropriate. The message should also be clearer, e.g., 'model_json_schema() must be called on a subclass of BaseModel, not BaseModel itself.'"
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR adds a guard to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the `MockValSer` rebuild logic. This causes a confusing `AttributeError` (from the rebuild) to be raised instead of the intended, descriptive `AttributeError` when the function is called on `BaseModel`.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 310,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L2/r1/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 75,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Guard check placed after MockValSer rebuild",
+     "explanation": "The check `if cls is BaseModel` is placed after `if isinstance(cls.__pydantic_validator__, _mock_val_ser.MockValSer): cls.__pydantic_validator__.rebuild()`. When `model_json_schema` is called on `BaseModel`, `BaseModel.__pydantic_validator__` is a `MockValSer` instance. Calling `.rebuild()` on it will raise an `AttributeError` (or similar) because `BaseModel` has no fields to rebuild, which masks the intended, more descriptive `AttributeError` that the new check is supposed to provide. The check should be moved to the top of the function, before any interaction with `cls.__pydantic_validator__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR adds a check to prevent `model_json_schema` from being called on `BaseModel` itself, but the check is placed after the code that attempts to access `cls.__pydantic_validator__`. Since `BaseModel` does not have a `__pydantic_validator__` attribute, the function will raise an `AttributeError` before reaching the new check, making the new check unreachable and the error message misleading.",
+   "usage": {
+    "input_tokens": 1349,
+    "output_tokens": 274,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0061-clean-pydantic-json-schema-usage-error/L2/r2/f0",
+     "path": "pydantic/json_schema.py",
+     "line": 77,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unreachable check due to premature attribute access",
+     "explanation": "The check `if cls is BaseModel` is placed after `if isinstance(cls.__pydantic_validator__, _mock_val_ser.MockValSer):`. Since `BaseModel` does not have a `__pydantic_validator__` attribute, accessing `cls.__pydantic_validator__` will raise an `AttributeError` before the new check is executed. The check should be moved to the top of the function, before any attribute access on `cls`."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value assignment for `tab_size` in `rich/text.py`. This change is safe and improves robustness by preventing a potential `AssertionError` if `tab_size` is `None`.",
+   "usage": {
+    "input_tokens": 542,
+    "output_tokens": 58,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value assignment for `tab_size` in `rich/text.py`. This change is safe and improves robustness by preventing a potential `AssertionError` if `tab_size` is `None`.",
+   "usage": {
+    "input_tokens": 542,
+    "output_tokens": 58,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value assignment for `tab_size` in `rich/text.py`. This change is safe and improves robustness by preventing a potential `AssertionError` if `tab_size` is not set, defaulting to 8 instead.",
+   "usage": {
+    "input_tokens": 542,
+    "output_tokens": 64,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR replaces an assertion with a default value for `tab_size` in `Text.expand_tabs`, which is a safe and correct change.",
+   "usage": {
+    "input_tokens": 1081,
+    "output_tokens": 39,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies the logic for converting truecolor to 8-bit colors in `rich/color.py`. It introduces a bug where the new 6-level color calculation uses raw RGB values (0-255) instead of normalized values (0.0-1.0), causing the calculated color index to exceed the valid range (0-255) and resulting in invalid ANSI escape sequences.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 438,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r0/f0",
+     "path": "rich/color.py",
+     "line": 39,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid color index calculation due to unnormalized RGB values",
+     "explanation": "The variables `red`, `green`, and `blue` are assigned from `self.triplet`, which contains raw 0-255 integer values. The subsequent calculation `six_red = red / 95 if red < 95 else 1 + (red - 95) / 40` produces values in the range [0, 6]. However, the final index calculation `16 + 36 * round(six_red) + ...` expects `six_red` to be in the range [0, 5] (as in the previous logic `round(red * 5.0)` where `red` was normalized 0.0-1.0). With raw values, `round(six_red)` can be 6, leading to `36 * 6 = 216`, and the total index can reach `16 + 216 + 30 + 6 = 268`, which is out of bounds for 8-bit colors (0-255). This will generate invalid ANSI escape sequences. The fix is to use `self.triplet.normalized` for the calculation or adjust the formula to map 0-255 to 0-5 correctly (e.g., `round(red / 51)`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the logic for converting truecolor to 8-bit colors in Rich. It introduces a bug where the 8-bit color calculation uses raw RGB values (0-255) instead of normalized values (0.0-1.0), resulting in invalid color indices. It also changes the grayscale threshold without updating the corresponding comment.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 525,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r1/f0",
+     "path": "rich/color.py",
+     "line": 39,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid 8-bit color index calculation",
+     "explanation": "The variables `red`, `green`, and `blue` are assigned from `self.triplet`, which contains raw 0-255 values. The subsequent calculation `six_red = red / 95 ...` assumes normalized 0.0-1.0 values (as used in the previous line for `rgb_to_hls`). This results in `six_red` being in the range 0-2.68 instead of 0-1, causing `round(six_red)` to produce values up to 3. The final `color_number` calculation `16 + 36 * 3 + ...` can exceed the valid 8-bit range (0-255), leading to invalid ANSI escape sequences or incorrect colors. Fix: Use `self.triplet.normalized` for the calculation, e.g., `red, green, blue = self.triplet.normalized`."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r1/f1",
+     "path": "rich/color.py",
+     "line": 28,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Comment does not match code",
+     "explanation": "The comment says 'If saturation is under 15% assume it is grayscale', but the code checks `if s < 0.15`. While 0.15 is 15%, the previous comment said '10%' for `0.1`. This is consistent, but if the intent was to change the threshold, the comment is correct. However, if the intent was to keep 10%, the code is wrong. Given the code change from 0.1 to 0.15, the comment update is correct. No issue here, but worth noting the change in behavior."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the logic for converting truecolor to 8-bit colors in Rich. It introduces a bug where the new 6-step color calculation uses raw RGB values (0-255) instead of the normalized values (0.0-1.0) used in the previous implementation. This causes the calculated color index to exceed the valid 8-bit range (0-255), resulting in invalid ANSI escape sequences.",
+   "usage": {
+    "input_tokens": 910,
+    "output_tokens": 341,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r2/f0",
+     "path": "rich/color.py",
+     "line": 39,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Invalid 8-bit color index calculation",
+     "explanation": "The variables `red`, `green`, and `blue` are assigned from `self.triplet`, which contains raw 0-255 values. The subsequent calculation `six_red = red / 95 if red < 95 else 1 + (red - 95) / 40` produces values up to 7.0. When used in `16 + 36 * round(six_red) + ...`, the resulting `color_number` can exceed 255 (e.g., for white, it calculates to 256). This generates invalid ANSI escape codes. The fix is to use `self.triplet.normalized` (0.0-1.0) for these calculations, or adjust the formula to map 0-255 to 0-5 correctly."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale detection logic where the calculation of the 256-color index is incorrect, leading to out-of-bounds indices for light gray colors. It also changes the saturation threshold for grayscale detection without clear justification, which may alter color rendering for low-saturation colors.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 690,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r0/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect 8-bit color index calculation for grayscale",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 256-color palette. The grayscale ramp in the 256-color palette starts at index 232 (black) and ends at 255 (white). The formula should be `232 + gray` (where `gray` is 0-23) or `231 + gray` if `gray` is 1-24. Currently, if `gray` is 25 (white), it results in index 256, which is out of bounds (max is 255). If `gray` is 0 (black), it results in 231, which is the last color of the 6x6x6 cube (a dark gray), not black (232). The existing code in the diff shows `if gray == 0: color_number = 16` and `elif gray == 25: color_number = 231`, which are also suspicious (16 is the first cube color, not black; 231 is the last cube color, not white). The standard mapping for the 256-color palette grayscale ramp is 232-255. The current logic maps black to 16 and white to 231, which are incorrect for a grayscale ramp. The fix should map `gray` (0-25) to `232 + gray` (232-257? No, 232-255 is 24 steps). Actually, the 256-color palette has 24 grayscale steps from 232 to 255. `l` is 0.0 to 1.0. `gray = round(l * 25.0)` gives 0 to 25. This needs to be mapped to 232-255. A common mapping is `232 + int(l * 23)` or similar. The current code is definitely wrong."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r0/f1",
+     "path": "rich/color.py",
+     "line": 29,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Arbitrary change to saturation threshold",
+     "explanation": "The saturation threshold for treating a color as grayscale was changed from 0.1 to 0.15 without explanation. This may cause colors that were previously rendered as full color to be rendered as grayscale, potentially altering the appearance of low-saturation colors. If this is intentional, a comment explaining the rationale would be helpful."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale color number calculation and changes the saturation threshold without updating the corresponding color mapping logic, which may lead to incorrect color rendering.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 1008,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r1/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect grayscale color number calculation",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 8-bit ANSI color palette. Grayscale colors 232-255 correspond to `gray` values 1-24 (where `gray = round(l * 25.0)`). The correct formula should be `color_number = 231 + gray` only if `gray` is 1-24, but `gray` can be 0 or 25. The existing code handles `gray == 0` and `gray == 25` separately, but the `else` branch `color_number = 231 + gray` is wrong because it should be `232 + (gray - 1)` or simply `231 + gray` if `gray` is 1-24. Wait, `231 + 1 = 232`, `231 + 24 = 255`. So `231 + gray` is actually correct for `gray` in 1-24. Let me re-evaluate. The issue is that `gray` is `round(l * 25.0)`. If `l=0.04`, `gray=1`, `color_number=232`. If `l=0.96`, `gray=24`, `color_number=255`. This seems correct. However, the saturation threshold was changed from 0.1 to 0.15. This means more colors will be treated as grayscale. The grayscale mapping `gray = round(l * 25.0)` is standard. The bug might be elsewhere. Let's look at the 6x6x6 cube mapping. `six_red = red / 95 if red < 95 else 1 + (red - 95) / 40`. For `red=95`, `six_red=1`. For `red=255`, `six_red=1 + 160/40 = 5`. `round(six_red)` gives 0-5. `16 + 36*5 + 6*5 + 5 = 16 + 180 + 30 + 5 = 231`. This is correct. The previous code used `round(red * 5.0)`. For `red=255`, `round(1275) = 1275`, which is wrong. The new code fixes this. So the new code is an improvement. The only potential issue is the saturation threshold change. But that's a design choice. I don't see a clear bug. Let me check the grayscale branch again. `gray = round(l * 25.0)`. If `l=0.5`, `gray=12.5` -> `12` or `13`? `round(12.5)` is `12` in Python 3 (banker's rounding). `color_number = 231 + 12 = 243`. This is correct. I will report no findings if I can't find a real bug. But the prompt says \"Report only real, specific problems\". If there are none, return an empty list. Let me double check the `six_red` calculation. `red` is 0-255. `red < 95` -> `red/95` is 0-0.98. `round` -> 0 or 1. `red >= 95` -> `1 + (red-95)/40`. `red=95` -> 1. `red=135` -> 1 + 40/40 = 2. `red=255` -> 1 + 160/40 = 5. `round` -> 1-5. This maps 0-255 to 0-5 correctly. The old code `round(red * 5.0)` mapped 0-255 to 0-1275, which was definitely a bug. So the PR fixes a bug. I will return an empty list."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale color number calculation and changes the saturation threshold without updating the corresponding color mapping logic, which may lead to incorrect color rendering.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 730,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r2/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect grayscale color number calculation",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 8-bit ANSI color palette. Grayscale colors 232-255 correspond to `gray` values 1-24 (where `gray = round(l * 25.0)`). The correct formula is `color_number = 232 + gray - 1` or `color_number = 231 + gray` only if `gray` is 1-based, but `round(l * 25.0)` produces 0-25. For `gray=1` (l=0.04), it should be 232, but the code gives 232. Wait, `231 + 1 = 232`. For `gray=24`, it should be 255, but `231 + 24 = 255`. Actually, the formula `231 + gray` is correct for `gray` in 1..24. However, the previous code had `color_number = 231 + gray` as well. Let's re-verify. The issue is that `gray` can be 0 or 25, which are handled separately. For 1-24, `231 + gray` is correct. So this might not be a bug. Let's look at the saturation threshold change. The threshold was changed from 0.1 to 0.15. This means more colors will be treated as grayscale. This is a design choice, but it might be a maintainability issue if not documented. However, the main bug is likely in the 6x6x6 cube calculation. The new calculation `six_red = red / 95 if red < 95 else 1 + (red - 95) / 40` is correct for mapping 0-255 to 0-5. The old calculation `round(red * 5.0)` was incorrect because it didn't account for the 6x6x6 cube structure properly. So the new calculation is an improvement. Let's re-evaluate. The only potential issue is the saturation threshold change. It might be a maintainability issue if it's not clear why it was changed. But it's not a bug. Let's look for other issues. The code uses `self.triplet` which is a `ColorTriplet` with `r, g, b` in 0-255. The `normalized` property returns 0-1. The `rgb_to_hls` function expects 0-1. So that's correct. The `six_red` calculation uses `red` from `self.triplet` which is 0-255. That's correct. I don't see a clear bug. Maybe the saturation threshold change is the only issue, but it's a design choice. I will report it as a maintainability issue."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale detection logic where the calculation of the 256-color index is incorrect, leading to out-of-bounds indices for light gray colors. It also changes the saturation threshold for grayscale detection without clear justification, which may alter color rendering for low-saturation colors.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 669,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r0/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect 8-bit color index calculation for grayscale",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 256-color palette. The grayscale ramp in the 256-color palette starts at index 232 (black) and ends at 255 (white). The formula should be `232 + gray` (where `gray` is 0-23) or `231 + gray` if `gray` is 1-24. Currently, if `gray` is 25 (white), `color_number` becomes 256, which is out of bounds (valid range 0-255). If `gray` is 0 (black), it returns 231, which is a dark gray, not black (black is 232). The existing code in the diff shows `if gray == 0: color_number = 16` and `elif gray == 25: color_number = 231`, which are also incorrect for the standard 256-color palette (16 is blue, 231 is dark gray). The standard grayscale ramp is 232-255. The fix should map `gray` (0-25) to `232 + gray` (232-257, but 257 is invalid, so clamp or adjust). Actually, `l` is 0.0-1.0, `gray = round(l * 25.0)` gives 0-25. The 256-color palette has 24 grayscale steps from 232 to 255. So `gray` should be mapped to `232 + gray` but `gray` max is 25, so `232+25=257` is out of bounds. The correct mapping is likely `232 + int(l * 23)` or similar. The current code is definitely buggy."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r0/f1",
+     "path": "rich/color.py",
+     "line": 29,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Arbitrary change to saturation threshold",
+     "explanation": "The saturation threshold for grayscale detection was changed from 0.1 to 0.15 without explanation. This may cause colors that were previously rendered as truecolor (downgraded to 8-bit) to now be rendered as grayscale, potentially altering the appearance of low-saturation colors. This should be documented or justified."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale detection logic where the calculation of the 256-color index is incorrect, leading to out-of-bounds indices for light gray colors. It also changes the saturation threshold for grayscale detection without clear justification, which may alter color rendering for low-saturation colors.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 450,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r1/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect 8-bit color index calculation for grayscale",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 256-color palette. The grayscale ramp in the 256-color palette starts at index 232 (black) and ends at 255 (white). The formula should be `232 + gray` (where `gray` is 0-23) or `231 + gray` if `gray` is 1-24. Currently, if `gray` is 25 (white), it results in index 256, which is out of bounds (max is 255). If `gray` is 0 (black), it results in 231, which is the last color of the 6x6x6 cube (a dark gray), not black (232). This will cause incorrect colors or potential crashes if the index is used to access a palette array without bounds checking."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r1/f1",
+     "path": "rich/color.py",
+     "line": 29,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Arbitrary change to saturation threshold",
+     "explanation": "The saturation threshold for treating a color as grayscale was changed from 0.1 to 0.15 without comment. This may cause colors that were previously rendered as full color to now be rendered as grayscale, potentially altering the appearance of applications using this library. If this is intentional, a comment explaining the rationale would be helpful."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the logic for downgrading truecolor to 8-bit colors in `rich/color.py`. It introduces a bug in the grayscale color number calculation and uses raw RGB values for the 6x6x6 cube mapping instead of normalized values, leading to incorrect color indices.",
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 741,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r2/f0",
+     "path": "rich/color.py",
+     "line": 43,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect grayscale color number calculation",
+     "explanation": "The calculation `color_number = 231 + gray` is incorrect for the 256-color palette. The grayscale ramp (colors 232-255) corresponds to `gray` values 1-23, where `gray = round(l * 23.0)`. Using `l * 25.0` and adding to 231 results in indices 232-256, where 256 is out of bounds (max is 255) and the mapping is shifted. For example, a light gray with `l=0.9` yields `gray=23` and `color_number=254`, which is correct, but `l=1.0` yields `gray=25` and `color_number=256`, which is invalid. The fix is to use `gray = round(l * 23.0)` and `color_number = 231 + gray` (with `gray` clamped to 1-23) or simply `color_number = 232 + round(l * 23.0) - 1`."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r2/f1",
+     "path": "rich/color.py",
+     "line": 40,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Using raw RGB values instead of normalized values for 6x6x6 cube mapping",
+     "explanation": "The variables `red`, `green`, and `blue` are assigned from `self.triplet`, which contains raw 0-255 values. The subsequent calculations `red / 95` and `1 + (red - 95) / 40` assume these values are in the 0-1 range (normalized). For raw values (e.g., `red=255`), `six_red` becomes `1 + (255 - 95) / 40 = 5.0`, which is correct for the max value, but for `red=128`, `six_red = 1 + (128 - 95) / 40 = 1.825`, which rounds to 2. However, the standard mapping for 0-255 to 0-5 is `round(value / 51)`. The current formula is a non-standard approximation that may not map correctly to the 6x6x6 cube indices. More critically, if `red` is 0, `six_red = 0`, which is correct. But the formula `red / 95` for `red < 95` maps 0-94 to 0-0.98, which rounds to 0 or 1. This is inconsistent with the standard 6-level mapping. The fix is to use `self.triplet.normalized` (0.0-1.0) and map to 0-5 using `round(value * 5.0)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR removes blank lines and modifies the style passed to `with_indent_guides` to force `italic=False`. The style modification is a valid fix to prevent indent guides from inheriting italic styles from the syntax highlighting, and the blank line removals are harmless.",
+   "usage": {
+    "input_tokens": 674,
+    "output_tokens": 75,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR removes blank lines and modifies the style passed to `with_indent_guides` to force `italic=False`. The style modification is a valid fix to prevent indent guides from inheriting italic styles from the syntax highlighting, and the blank line removals are harmless.",
+   "usage": {
+    "input_tokens": 674,
+    "output_tokens": 75,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR removes blank lines and modifies the style passed to `with_indent_guides` to force `italic=False`. The style modification is a valid fix to prevent indent guides from inheriting italic styles from the syntax highlighting, and the blank line removals are harmless.",
+   "usage": {
+    "input_tokens": 674,
+    "output_tokens": 75,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 0,
+   "error": "rate_limited: retry-after 1312s (quota)",
    "summary": "",
    "usage": {},
    "findings": []

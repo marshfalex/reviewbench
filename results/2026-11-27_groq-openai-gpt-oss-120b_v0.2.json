@@ -14297,6 +14297,133 @@
      "explanation": "The new piecewise scaling (red/95 or 1+(red-95)/40) does not match the standard conversion used previously (round(red * 5 / 255)). This yields different 8\u2011bit color numbers for many inputs (e.g., red=135 maps to 2 instead of 3), causing visible color mismatches. Replace the custom scaling with the original formula or a mathematically equivalent implementation, e.g., `six_red = round(red * 5 / 255)` (and similarly for green and blue)."
     }
    ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Potential incorrect color conversion introduced by using raw triplet values instead of normalized values for 8\u2011bit mapping.",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 1450,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r1/f0",
+     "path": "rich/color.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect use of raw ColorTriplet values for 8\u2011bit conversion",
+     "explanation": "The code now unpacks `red, green, blue = self.triplet` (raw 0\u2011255 values) and applies a custom scaling formula. Previously the conversion used normalized values (`self.triplet.normalized`) with a simple linear mapping (`round(red * 5.0)`). If `ColorTriplet` stores 0\u2011255 components, the new scaling produces different and inaccurate 8\u2011bit color numbers, potentially yielding out\u2011of\u2011range or visually incorrect colors. Fix by using the normalized components (e.g., `red, green, blue = self.triplet.normalized`) and the original linear mapping, or clearly document and validate the new scaling logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 995,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential TypeError due to adding a Style object to a string style",
+   "usage": {
+    "input_tokens": 722,
+    "output_tokens": 1426,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0064-clean-rich-syntax-superfluous-italics/L0/r0/f0",
+     "path": "rich/syntax.py",
+     "line": 263,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Adding Style to string may raise TypeError",
+     "explanation": "The code now does `style=style + Style(italic=False)`. If `style` is a string (the default value for Syntax is \"syntax\"), the `+` operator will attempt string concatenation with a `Style` instance, causing a TypeError at runtime. Convert `style` to a `Style` object before combining, e.g., `style = Style.parse(style) if isinstance(style, str) else style; style = style + Style(italic=False)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential TypeError introduced by unguarded Style addition",
+   "usage": {
+    "input_tokens": 722,
+    "output_tokens": 692,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0064-clean-rich-syntax-superfluous-italics/L0/r1/f0",
+     "path": "rich/syntax.py",
+     "line": 263,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Unprotected addition of Style may raise when style is None",
+     "explanation": "The new code does `style=style + Style(italic=False)`. If `style` can be `None` (as allowed by the original implementation), adding a `Style` instance will raise a `TypeError`. Guard the operation by ensuring `style` is a `Style` object before adding, e.g., `style = (style or Style()) + Style(italic=False)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Potential TypeError when style is None",
+   "usage": {
+    "input_tokens": 722,
+    "output_tokens": 712,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0064-clean-rich-syntax-superfluous-italics/L0/r2/f0",
+     "path": "rich/syntax.py",
+     "line": 261,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Adding Style to possibly None style causes exception",
+     "explanation": "The new code unconditionally evaluates `style + Style(italic=False)`. If `style` is `None` (allowed by the original implementation), the `+` operator will raise a TypeError, breaking rendering of syntax highlighting. Guard against None or use `style = style or Style()` before merging. Fix: `merged_style = (style or Style()) + Style(italic=False)` and pass `merged_style` to `with_indent_guides`."
+    }
+   ]
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 413,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 1,
+   "error": "rate_limited: retry-after 1256s (quota)",
+   "summary": "",
+   "usage": {},
+   "findings": []
   }
  ]
 }

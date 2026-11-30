@@ -13676,6 +13676,627 @@
      "explanation": "The added loop accesses `m.__private_attributes__` directly. If the model class defines no private attributes, this attribute is absent and accessing it raises an AttributeError, breaking model construction. Use `getattr(m, \"__private_attributes__\", ())` or check the class attribute instead before iterating."
     }
    ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 670,
+    "output_tokens": 604,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential NameError due to missing import of PydanticUndefined in new default handling logic.",
+   "usage": {
+    "input_tokens": 670,
+    "output_tokens": 770,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L0/r1/f0",
+     "path": "pydantic/fields.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Undefined reference to PydanticUndefined",
+     "explanation": "The added condition checks `self.default is not PydanticUndefined` but the module does not import or define `PydanticUndefined`. This will raise a NameError at runtime when the code path is executed. Import `PydanticUndefined` from the appropriate pydantic module or reference the correct sentinel value."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable issues found in the changes.",
+   "usage": {
+    "input_tokens": 670,
+    "output_tokens": 533,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Duplicate default field representation introduced",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 793,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L1/r0/f0",
+     "path": "pydantic/fields.py",
+     "line": 57,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Default value yielded twice in __repr_args__",
+     "explanation": "The added block now yields the 'default' attribute when iterating __slots__, and the original block later in the same method also yields it. This results in duplicate entries in the representation, which can cause incorrect __repr__ output or errors in callers expecting unique keys. Remove the newly added default handling (or the original one) so that 'default' is yielded only once."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 1167,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Added explicit handling for default values changes repr output for None defaults",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 1519,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L1/r2/f0",
+     "path": "pydantic/fields.py",
+     "line": 57,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Default=None now included in __repr_args__ output",
+     "explanation": "The new branch yields the field's default whenever it is not PydanticUndefined, even if the default is None. Previously, the generic else\u2011branch filtered out None values, so a default of None was omitted from the representation. This change alters the string representation of fields with default=None and may break code that relies on the prior behaviour. Adjust the condition to also exclude None (e.g., `if s == 'default' and self.default is not PydanticUndefined and self.default is not None:`) or retain the original filtering logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 1065,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Added duplicate handling for default values in FieldInfo.__repr_args__, causing duplicate 'default' entries in the representation.",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 1513,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L2/r1/f0",
+     "path": "pydantic/fields.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Duplicate default handling in __repr_args__",
+     "explanation": "The new code adds a branch that yields the 'default' attribute when iterating over __slots__, but the existing logic later in the same method already yields 'default' under the same condition. This results in two 'default' entries in the ReprArgs iterator, which can cause incorrect or ambiguous representations and may break callers that expect unique keys. Remove the newly added branch or consolidate the logic to ensure each attribute is yielded only once."
+    }
+   ]
+  },
+  {
+   "case": "py-0060-clean-pydantic-fieldinfo-repr-default",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Added default handling in FieldInfo.__repr_args__ changes representation semantics for None defaults.",
+   "usage": {
+    "input_tokens": 1129,
+    "output_tokens": 1348,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0060-clean-pydantic-fieldinfo-repr-default/L2/r2/f0",
+     "path": "pydantic/fields.py",
+     "line": 57,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Default=None now included in __repr_args__ output",
+     "explanation": "The new branch `if s == 'default' and self.default is not PydanticUndefined:` yields the default value even when it is `None`. Previously the fallback `else` block filtered out `None` values (`if value is not None`). This changes the string representation of FieldInfo objects, potentially breaking code that relies on the previous omission of `default=None`. Adjust the condition to also exclude `None` (e.g., `if s == 'default' and self.default is not PydanticUndefined and self.default is not None:`) or retain the original filtering logic."
+    }
+   ]
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No actionable issues found in the introduced changes.",
+   "usage": {
+    "input_tokens": 702,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 702,
+    "output_tokens": 470,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 702,
+    "output_tokens": 610,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 643,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable issues detected in the changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 782,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 411,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No actionable problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 594,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 609,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0061-clean-pydantic-json-schema-usage-error",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No actionable issues detected in the changes.",
+   "usage": {
+    "input_tokens": 1362,
+    "output_tokens": 782,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The change replaces an assert with a silent default, potentially masking errors.",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 703,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L0/r0/f0",
+     "path": "rich/text.py",
+     "line": 44,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Silent fallback for missing tab_size may hide bugs",
+     "explanation": "The original code asserted that `tab_size` is not None, ensuring callers provide a valid value. Replacing it with `if tab_size is None: tab_size = 8` silently substitutes a default, which can produce incorrect tab rendering and hide programming errors. Restore the assert or raise a clear exception (e.g., `if tab_size is None: raise ValueError('tab_size must be provided')`) and document any intended default."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The change replaces an assert with a silent default, potentially masking errors.",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 697,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L0/r1/f0",
+     "path": "rich/text.py",
+     "line": 44,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Silent fallback for missing tab_size may hide bugs",
+     "explanation": "The original code asserted that `tab_size` is not None, ensuring callers provide a valid value. Replacing it with `if tab_size is None: tab_size = 8` silently substitutes a default, which can produce incorrect tab rendering and hide programming errors. Restore the assert or raise a clear exception (e.g., `raise ValueError('tab_size must be provided')`) and document any intended default."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Introduced silent fallback for missing tab_size that can mask errors",
+   "usage": {
+    "input_tokens": 608,
+    "output_tokens": 628,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L0/r2/f0",
+     "path": "rich/text.py",
+     "line": 44,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Silent default tab_size hides programming errors",
+     "explanation": "The original code asserted that `tab_size` is not None, ensuring callers provide a valid value. Replacing the assert with `if tab_size is None: tab_size = 8` silently substitutes a default, which can lead to incorrect text rendering when the caller unintentionally omitted the parameter. This masks bugs and may produce unexpected output. Restore the assert or raise a clear exception (e.g., `raise ValueError('tab_size must be provided')`) and document any intended default behavior."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 435,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 384,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Added fallback default for tab_size removes assert, potentially masking misconfiguration.",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 575,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L1/r2/f0",
+     "path": "rich/text.py",
+     "line": 48,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed assert that enforced explicit tab_size configuration",
+     "explanation": "The original code asserted that `tab_size` is not None, ensuring callers provide a valid size or that `self.tab_size` is set. Replacing it with a silent default of 8 can hide configuration errors, making debugging harder. Consider keeping the assert or raising a clear exception if `tab_size` remains undefined, and only fall back to 8 when explicitly intended."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Added silent fallback for missing tab_size, removing assert that previously caught misconfiguration.",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 872,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L2/r0/f0",
+     "path": "rich/text.py",
+     "line": 46,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Silent fallback masks missing tab_size configuration",
+     "explanation": "The original code asserted that `tab_size` must be set after falling back to `self.tab_size`, raising an error if it remained `None`. The new code silently defaults to 8, which can hide configuration bugs and make debugging harder. Replace the fallback with an explicit check that raises a clear exception (e.g., `raise ValueError('tab_size must be set')`) or retain the assert to ensure misconfiguration is detected."
+    }
+   ]
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 435,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0062-clean-rich-text-tab-size",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Added fallback default for tab_size removes assert, potentially masking misconfiguration.",
+   "usage": {
+    "input_tokens": 1107,
+    "output_tokens": 575,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0062-clean-rich-text-tab-size/L2/r2/f0",
+     "path": "rich/text.py",
+     "line": 48,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Removed assert that enforced explicit tab_size configuration",
+     "explanation": "The original code asserted that `tab_size` is not None, ensuring callers provide a valid value or that `self.tab_size` is set. Replacing it with a silent default of 8 can hide configuration errors, making debugging harder. Consider keeping the assert or raising a clear exception if `tab_size` remains undefined, and only fall back to 8 when explicitly intended."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Found a correctness issue introduced by the new RGB scaling logic.",
+   "usage": {
+    "input_tokens": 941,
+    "output_tokens": 1448,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r0/f0",
+     "path": "rich/color.py",
+     "line": 38,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect use of normalized RGB values for 8\u2011bit conversion",
+     "explanation": "self.triplet returns normalized RGB components in the range 0\u20111, but the new code treats them as 0\u2011255 values when computing six_red, six_green, and six_blue. This makes the condition `red < 95` always true and results in `six_*` being near zero, causing almost all colors to map to the same 8\u2011bit color (16). Fix by using the normalized values (e.g., `red, green, blue = self.triplet.normalized`) or convert the normalized values to 0\u2011255 before applying the 95/40 scaling, or revert to the original rounding formula."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential correctness and maintainability issues introduced in color conversion logic.",
+   "usage": {
+    "input_tokens": 941,
+    "output_tokens": 2132,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r1/f0",
+     "path": "rich/color.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Off\u2011by\u2011one mapping for 8\u2011bit color conversion",
+     "explanation": "The new piecewise scaling (using 95 and 40) followed by `round()` can produce different cube indices than the original linear scaling (`round(red * 5.0)`). Because Python's `round()` uses banker's rounding, values like `red = 48` map to 0 instead of 1, resulting in inaccurate 8\u2011bit color numbers. Replace `round(six_red)` etc. with `int(six_red + 0.5)` (or use `math.floor(six_red + 0.5)`) to mimic the original rounding behavior."
+    },
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r1/f1",
+     "path": "rich/color.py",
+     "line": 33,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Magic numbers in 8\u2011bit conversion",
+     "explanation": "The constants `95` and `40` used to map 0\u2011255 RGB values to the 0\u20115 cube are undocumented, making the code harder to understand and maintain. Add a comment or define named constants (e.g., `XTERM_COLOR_BASE = 95`, `XTERM_COLOR_STEP = 40`)."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The updated truecolor to 8\u2011bit conversion introduces an inaccurate color mapping algorithm.",
+   "usage": {
+    "input_tokens": 941,
+    "output_tokens": 1669,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L0/r2/f0",
+     "path": "rich/color.py",
+     "line": 38,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect 8\u2011bit color mapping after truecolor conversion",
+     "explanation": "The new code extracts raw RGB components (0\u2011255) and applies a piecewise scaling (using magic numbers 95 and 40) before rounding. This produces off\u2011by\u2011one errors compared to the original linear scaling of normalized values (0\u20111) and can map many colors to the wrong 8\u2011bit index. Replace the six_* calculations with the original formula that uses normalized components, e.g.:\\n```python\\nred, green, blue = self.triplet.normalized\\ncolor_number = 16 + 36 * round(red * 5) + 6 * round(green * 5) + round(blue * 5)\\n```\\nor compute normalized values from the raw triplet before scaling."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The changes introduce magic numeric constants without explanation, reducing code clarity and maintainability.",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 1360,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r0/f0",
+     "path": "rich/color.py",
+     "line": 45,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Magic numbers used in 8\u2011bit color conversion",
+     "explanation": "The values 95 and 40 in the piecewise scaling of red, green, and blue are hard\u2011coded with no comment or named constant, making the algorithm obscure and error\u2011prone. Define descriptive constants (e.g., `LOW_THRESHOLD = 95`, `HIGH_SCALE = 40`) and add a comment explaining the conversion formula."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Potential correctness issue in 8-bit color conversion logic",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 936,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L1/r1/f0",
+     "path": "rich/color.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Incorrect mapping from truecolor to 8\u2011bit color",
+     "explanation": "The new code replaces the original formula `round(red * 5.0)` (where `red` is a normalized 0\u20111 value) with a piecewise mapping using magic constants (95 and 40). This produces different bucket values for low\u2011intensity colors (e.g., red=94 maps to 1 instead of 2), leading to inaccurate 8\u2011bit color numbers and visual artifacts. Revert to the original normalized\u2011based calculation or adjust the mapping to correctly emulate the 0\u20115 range: `six_red = red / 51.0` (similarly for green and blue) and then `round(six_red)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 561,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0063-clean-rich-color-downgrade",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Color conversion regression introduced in downgrade method",
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 1937,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0063-clean-rich-color-downgrade/L2/r0/f0",
+     "path": "rich/color.py",
+     "line": 37,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Inaccurate truecolor to 8\u2011bit mapping",
+     "explanation": "The new piecewise scaling (red/95 or 1+(red-95)/40) does not match the standard conversion used previously (round(red * 5 / 255)). This yields different 8\u2011bit color numbers for many inputs (e.g., red=135 maps to 2 instead of 3), causing visible color mismatches. Replace the custom scaling with the original formula or a mathematically equivalent implementation, e.g., `six_red = round(red * 5 / 255)` (and similarly for green and blue)."
+    }
+   ]
   }
  ]
 }

@@ -14420,10 +14420,1021 @@
    "case": "py-0064-clean-rich-syntax-superfluous-italics",
    "level": "L1",
    "run": 1,
-   "error": "rate_limited: retry-after 1256s (quota)",
-   "summary": "",
-   "usage": {},
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 484,
+    "served_model": "openai/gpt-oss-120b"
+   },
    "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 956,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 394,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 421,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Indent guide style modification may unintentionally strip italic formatting",
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 751,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0064-clean-rich-syntax-superfluous-italics/L2/r2/f0",
+     "path": "rich/syntax.py",
+     "line": 263,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Indent guide style forcibly disables italic",
+     "explanation": "The change replaces `.with_indent_guides(self.tab_size, style=style)` with `.with_indent_guides(self.tab_size, style=style + Style(italic=False))`. Adding `Style(italic=False)` overrides any existing italic attribute in `style`, potentially removing intended italic formatting for indent guides. This alters visual output and may be unintended. Fix by removing the `+ Style(italic=False)` addition or only applying it when you explicitly need to ensure non\u2011italic text."
+    }
+   ]
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 327,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 240,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found in the changed code.",
+   "usage": {
+    "input_tokens": 659,
+    "output_tokens": 184,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 300,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 305,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 184,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 359,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found in the changes.",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changes.",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 345,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential information disclosure by exposing full traceback in NoAppException message.",
+   "usage": {
+    "input_tokens": 760,
+    "output_tokens": 569,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L0/r0/f0",
+     "path": "src/flask/cli.py",
+     "line": 33,
+     "category": "security",
+     "severity": "low",
+     "title": "Traceback included in user\u2011visible exception message",
+     "explanation": "The updated code adds `traceback.format_exc()` to the NoAppException message, which may be displayed to end users of the CLI. This can leak internal module paths and code details, constituting an information\u2011disclosure risk. Limit the traceback to logs or include it only when a debug flag is set, and keep the user\u2011facing message generic."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential information leakage in error handling",
+   "usage": {
+    "input_tokens": 760,
+    "output_tokens": 703,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L0/r1/f0",
+     "path": "src/flask/cli.py",
+     "line": 31,
+     "category": "security",
+     "severity": "medium",
+     "title": "Exposes internal traceback in NoAppException message",
+     "explanation": "The new code includes `traceback.format_exc()` in the exception message, which can reveal file paths, source code, and internal details to end users. This may aid attackers or leak sensitive information. Replace the detailed traceback with a generic message or log the traceback internally while keeping the user\u2011facing error concise."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Missing import for traceback module causing NameError when ImportError occurs.",
+   "usage": {
+    "input_tokens": 760,
+    "output_tokens": 666,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L0/r2/f0",
+     "path": "src/flask/cli.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Undefined name 'traceback' after adding traceback.format_exc()",
+     "explanation": "The updated exception handling uses `traceback.format_exc()` but the file does not import the `traceback` module. When an ImportError is caught, this will raise a NameError, masking the original problem and breaking CLI execution. Add `import traceback` at the top of the file (or use an already imported module) to fix."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Potential information leakage in error handling",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 852,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L1/r0/f0",
+     "path": "src/flask/cli.py",
+     "line": 30,
+     "category": "security",
+     "severity": "medium",
+     "title": "Traceback included in user\u2011visible exception message",
+     "explanation": "The code now embeds the full traceback (`traceback.format_exc()`) in the `NoAppException` message. When this exception propagates to the CLI output, internal file paths and code details may be exposed to end users, leaking potentially sensitive information. Replace the detailed traceback with a concise, user\u2011friendly message and log the full traceback to a debug log instead."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Potential information leakage in error handling",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 972,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L1/r1/f0",
+     "path": "src/flask/cli.py",
+     "line": 29,
+     "category": "security",
+     "severity": "low",
+     "title": "Traceback included in exception message may expose internal details",
+     "explanation": "The revised code adds `traceback.format_exc()` to the NoAppException message, which can reveal file paths, code snippets, and environment information to end users. This could aid an attacker in fingerprinting the system. Remove the traceback from the user\u2011facing message or log it separately at a debug level."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Potential information leakage via detailed traceback in exception message",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 891,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L1/r2/f0",
+     "path": "src/flask/cli.py",
+     "line": 30,
+     "category": "security",
+     "severity": "low",
+     "title": "Traceback included in NoAppException message may expose internal details",
+     "explanation": "The new code adds `traceback.format_exc()` to the exception message, which can reveal file paths, source code snippets, and other internal information to end users. This could aid an attacker in reconnaissance. Replace the detailed traceback with a generic error message or log the traceback internally while keeping the user-facing message concise."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Potential information disclosure in error handling",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 909,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L2/r0/f0",
+     "path": "src/flask/cli.py",
+     "line": 28,
+     "category": "security",
+     "severity": "low",
+     "title": "Traceback included in exception message may leak internal details",
+     "explanation": "The new code adds the full traceback (`traceback.format_exc()`) to the `NoAppException` message. If this exception propagates to the user (e.g., via the CLI), it can expose file paths, code snippets, and other internal information, which is an information disclosure risk. Replace the detailed traceback with a concise, user\u2011friendly message and log the full traceback to a debug log instead."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Potential information leakage in error handling.",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 734,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L2/r1/f0",
+     "path": "src/flask/cli.py",
+     "line": 30,
+     "category": "security",
+     "severity": "low",
+     "title": "Error message includes full traceback",
+     "explanation": "The revised exception handling now embeds `traceback.format_exc()` in the `NoAppException` message. This can expose internal file paths, code snippets, and other implementation details to end users, which may aid an attacker. Limit the information shown to the user (e.g., provide a concise message) and log the full traceback separately."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Potential information leakage due to inclusion of full traceback in error message.",
+   "usage": {
+    "input_tokens": 1096,
+    "output_tokens": 606,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L2/r2/f0",
+     "path": "src/flask/cli.py",
+     "line": 31,
+     "category": "security",
+     "severity": "low",
+     "title": "Error message may expose internal traceback",
+     "explanation": "When an ImportError occurs inside the imported module, the code now builds the NoAppException message with `traceback.format_exc()`, which includes the full stack trace and potentially sensitive file paths or code snippets. This information could be displayed to end\u2011users or logged insecurely, leading to information leakage. Replace the detailed traceback with a generic message or log the traceback separately while keeping the exception message concise."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential side\u2011effect by mutating caller\u2011provided params list",
+   "usage": {
+    "input_tokens": 885,
+    "output_tokens": 862,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L0/r0/f0",
+     "path": "src/click/decorators.py",
+     "line": 58,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Mutating user\u2011supplied params list",
+     "explanation": "The code pops the ``params`` entry from ``attrs`` and assigns it directly to the local variable ``params``. When decorator\u2011defined parameters are later appended via ``params.extend(...)``, the original list supplied by the caller is mutated, which can cause unexpected side\u2011effects if the caller reuses that list after calling ``@click.command``. Fix by copying the list (e.g. ``params = list(attr_params)``) before extending."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential TypeError when non\u2011list ``params`` argument is provided to @click.command",
+   "usage": {
+    "input_tokens": 885,
+    "output_tokens": 1554,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L0/r1/f0",
+     "path": "src/click/decorators.py",
+     "line": 57,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Assumes ``attrs['params']`` is a mutable list",
+     "explanation": "The new implementation does ``attr_params = attrs.pop(\"params\", None)`` and later calls ``params.extend(...)``. If the caller supplies a tuple or other immutable iterable for the ``params`` argument, ``params`` will reference that immutable object and ``extend`` will raise an AttributeError at runtime. Convert the value to a list (e.g. ``params = list(attr_params)``) before extending, or validate the type and raise a clear error."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Potential side\u2011effect from mutating user\u2011provided params list",
+   "usage": {
+    "input_tokens": 885,
+    "output_tokens": 1446,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L0/r2/f0",
+     "path": "src/click/decorators.py",
+     "line": 57,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Mutates external list passed via `params` argument",
+     "explanation": "The code assigns `params = attr_params` where `attr_params` is the list object supplied by the caller in `attrs['params']`. It then extends this list with the decorator\u2011generated parameters, mutating the original list that the caller may still hold. This can cause unexpected side\u2011effects if the same list is reused for multiple commands. Fix by copying the list before extending, e.g. `params = list(attr_params) if attr_params is not None else []`."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Potential bug when user supplies a non\u2011list value for the `params` attribute.",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1108,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r0/f0",
+     "path": "src/click/decorators.py",
+     "line": 57,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "`params` attribute assumed to be mutable list",
+     "explanation": "The code does `attr_params = attrs.pop(\"params\", None); params = attr_params if attr_params is not None else []` and later calls `params.extend(...)`. If a caller passes `params` as an immutable iterable (e.g., a tuple) the `extend` call will raise an `AttributeError` because tuples have no `extend` method. This breaks the decorator for valid but non\u2011list inputs. Fix by normalising `params` to a list, e.g. `params = list(attr_params) if attr_params is not None else []` before extending."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No problems detected in the changed code.",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1787,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1552,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The updated decorator mutates a caller\u2011provided list when handling the `params` attribute, which can cause unexpected side effects.",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1212,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r0/f0",
+     "path": "src/click/decorators.py",
+     "line": 57,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Mutating caller\u2011provided `params` list",
+     "explanation": "The code does `attr_params = attrs.pop(\"params\", None)` and later `params.extend(...)`. If the caller passed a mutable list as the `params` argument, that list is modified in\u2011place, potentially affecting the caller's data. Copy the list before mutating: `params = list(attr_params) if attr_params is not None else []`."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No concrete problems detected in the changed code.",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1320,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Potential side\u2011effect when caller provides a mutable params list",
+   "usage": {
+    "input_tokens": 1577,
+    "output_tokens": 1199,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r2/f0",
+     "path": "src/click/decorators.py",
+     "line": 57,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "Mutating caller\u2011provided params list",
+     "explanation": "The decorator extracts `params` from `attrs` with `attr_params = attrs.pop(\"params\", None)` and then directly extends that list (`params.extend(...)`). If the caller passed a mutable list, it will be modified in\u2011place, which can surprise the caller who may reuse the list later. Fix by copying the list before mutating, e.g. `params = list(attr_params) if attr_params is not None else []`."
+    }
+   ]
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 809,
+    "output_tokens": 703,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 809,
+    "output_tokens": 646,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changed lines.",
+   "usage": {
+    "input_tokens": 809,
+    "output_tokens": 618,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 515,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 552,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues introduced by the changes.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 584,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Added parentheses for async calls introduce mismatched closing parentheses, causing syntax errors.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 1343,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0068-clean-jinja-auto-await-parens/L2/r0/f0",
+     "path": "src/jinja2/compiler.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Extra closing parenthesis in async filter/test generation",
+     "explanation": "The async branch now writes \"(await auto_await(\" (two opening parentheses) and later writes three closing parentheses: one from `self.write(\")\")` and two from `self.write(\")\")` in the async block. This results in a syntax error like `(...)))`. Reduce the async block to write a single \")\" (or remove the earlier extra \")\") so that the number of opening and closing parentheses match."
+    },
+    {
+     "id": "py-0068-clean-jinja-auto-await-parens/L2/r0/f1",
+     "path": "src/jinja2/compiler.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Extra closing parenthesis in async call generation",
+     "explanation": "Similarly, `visit_Call` now emits \"(await auto_await(\" and later adds three closing parentheses (one before the async block and two inside it). This mismatched parenthesis will break generated code. Adjust the async block to emit only one closing parenthesis, matching the two openings."
+    }
+   ]
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 748,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Added parentheses around async auto_await calls introduce mismatched parentheses in generated code, causing syntax errors.",
+   "usage": {
+    "input_tokens": 1537,
+    "output_tokens": 1194,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0068-clean-jinja-auto-await-parens/L2/r2/f0",
+     "path": "src/jinja2/compiler.py",
+     "line": 34,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Mismatched parentheses in async filter/test generation",
+     "explanation": "The code now writes \"(await auto_await(\" (opening two parentheses) and later writes \")\" followed by \"))\" (three closing parentheses). This produces an extra ')' in the generated template code, leading to a SyntaxError at runtime. Fix by either removing the leading '(' (use \"await auto_await(\") or adjusting the closing writes to match the number of opens (write only one ')' after the signature)."
+    },
+    {
+     "id": "py-0068-clean-jinja-auto-await-parens/L2/r2/f1",
+     "path": "src/jinja2/compiler.py",
+     "line": 78,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Mismatched parentheses in async call generation",
+     "explanation": "Similar to the filter/test case, the visit_Call method now writes \"(await auto_await(\" and later writes \")\" then \"))\", resulting in three closing parentheses for two opens. This will also cause a SyntaxError in generated code. Fix by aligning the number of opening and closing parentheses as described above."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Introduces a NameError due to undefined async_func in decorator",
+   "usage": {
+    "input_tokens": 826,
+    "output_tokens": 1273,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L0/r0/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 27,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Undefined async_func in @wraps decorator",
+     "explanation": "The added decorator `@wraps(async_func, assigned=async_func_attrs, updated=())` references `async_func` before it is defined. Decorators are evaluated at function definition time, so importing this module will raise a NameError, breaking the package. Define `async_func` before the wrapper (or apply the second wraps after `async_func` is created) or merge the attribute handling without referencing an undefined name."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Introduces a NameError due to undefined variable async_func in decorator usage.",
+   "usage": {
+    "input_tokens": 826,
+    "output_tokens": 1705,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L0/r1/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 18,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Undefined variable async_func in @wraps decorator",
+     "explanation": "The second @wraps decorator references async_func, which is not defined anywhere in the scope before its use. This causes a NameError at import time, breaking the module. Define async_func (e.g., retrieve the async counterpart of normal_func) before applying the decorator, or restructure the code to avoid referencing an undefined name."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The new decorator ordering sets __wrapped__ to the async function, contradicting the comment and expected behavior for tools that rely on __wrapped__ pointing to the sync function.",
+   "usage": {
+    "input_tokens": 826,
+    "output_tokens": 1429,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L0/r2/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 23,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "The code applies @wraps(normal_func, ...) first and then @wraps(async_func, ...). The outermost wraps sets the __wrapped__ attribute to async_func, but the comment states that __wrapped__ should point to the sync (normal) function for Pallets\u2011Sphinx\u2011Themes. This mismatch can break documentation generation or other introspection tools. Fix by applying the wraps for async_func first and then for normal_func, or explicitly set wrapper.__wrapped__ = normal_func after the decorations."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Incorrect __wrapped__ target due to double @wraps ordering",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 1120,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L1/r0/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 33,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "The wrapper is decorated with @wraps(normal_func) followed by @wraps(async_func). The second wraps call overwrites the __wrapped__ attribute, making it reference the async function. The comment and downstream code (e.g., Pallets\u2011Sphinx\u2011Themes) expect __wrapped__ to point to the synchronous function. This can break introspection and documentation generation. Fix by applying the wraps for the async function first and the sync function second, or by using a single wraps call that sets the desired attributes and then manually assigning wrapper.__wrapped__ = normal_func."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The double @wraps decorator overrides __wrapped__ to point to the async function, contradicting the intended behavior and breaking tools that rely on __wrapped__ referencing the sync function.",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 802,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L1/r1/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 25,
+     "category": "correctness",
+     "severity": "high",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "Applying @wraps(async_func, ...) after @wraps(normal_func, ...) overwrites the __wrapped__ attribute set by the first decorator, so wrapper.__wrapped__ now references the async function. The comment explicitly states that __wrapped__ should point to the sync function for Pallets\u2011Sphinx\u2011Themes. This can cause runtime errors or incorrect documentation generation. Fix by removing the second @wraps or by manually copying only the desired attributes without altering __wrapped__, e.g., use functools.update_wrapper(async_func, wrapper, assigned=async_func_attrs, updated=()) after the first wraps."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The double @wraps decorator overrides __wrapped__ to point to the async function, contradicting the intended behavior and breaking tools that rely on __wrapped__ referencing the sync function.",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 802,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L1/r2/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 25,
+     "category": "correctness",
+     "severity": "high",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "Applying @wraps(async_func, ...) after @wraps(normal_func, ...) overwrites the __wrapped__ attribute set by the first decorator, so wrapper.__wrapped__ now references the async function. The comment explicitly states that __wrapped__ should point to the sync function for Pallets\u2011Sphinx\u2011Themes. This can cause runtime errors or incorrect documentation generation. Fix by removing the second @wraps or by manually copying only the desired attributes without altering __wrapped__, e.g., use functools.update_wrapper(async_func, wrapper, assigned=async_func_attrs, updated=()) after the first wraps."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The double @wraps decorator overrides __wrapped__ to point to the async function, contradicting the intended behavior and breaking tools that rely on __wrapped__ referencing the sync function.",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 802,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L2/r0/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 25,
+     "category": "correctness",
+     "severity": "high",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "Applying @wraps(async_func, ...) after @wraps(normal_func, ...) overwrites the __wrapped__ attribute set by the first decorator, so wrapper.__wrapped__ now references the async function. The comment explicitly states that __wrapped__ should point to the sync function for Pallets\u2011Sphinx\u2011Themes. This can cause runtime errors or incorrect documentation generation. Fix by removing the second @wraps or by manually copying only the desired attributes without altering __wrapped__, e.g., use functools.update_wrapper(async_func, wrapper, assigned=async_func_attrs, updated=()) after the first wraps."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The double @wraps decorator overrides __wrapped__ to point to the async function, contradicting the intended behavior and breaking tools that rely on __wrapped__ referencing the sync function.",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 802,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L2/r1/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 25,
+     "category": "correctness",
+     "severity": "high",
+     "title": "__wrapped__ points to async function instead of sync function",
+     "explanation": "Applying @wraps(async_func, ...) after @wraps(normal_func, ...) overwrites the __wrapped__ attribute set by the first decorator, so wrapper.__wrapped__ now references the async function. The comment explicitly states that __wrapped__ should point to the sync function for Pallets\u2011Sphinx\u2011Themes. This can cause runtime errors or incorrect documentation generation. Fix by removing the second @wraps or by manually copying only the desired attributes without altering __wrapped__, e.g., use functools.update_wrapper(async_func, wrapper, assigned=async_func_attrs, updated=()) after the first wraps."
+    }
+   ]
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Incorrect ordering of @wraps decorators causes __wrapped__ to reference the async function instead of the sync function, breaking expectations.",
+   "usage": {
+    "input_tokens": 1222,
+    "output_tokens": 1120,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0069-clean-jinja-async-variant-pickleable/L2/r2/f0",
+     "path": "src/jinja2/async_utils.py",
+     "line": 34,
+     "category": "correctness",
+     "severity": "high",
+     "title": "__wrapped__ points to async function due to decorator order",
+     "explanation": "The code applies @wraps(normal_func) first and then @wraps(async_func). Each @wraps sets the __wrapped__ attribute, so the second decorator overwrites the first, leaving wrapper.__wrapped__ pointing to async_func. The comment explicitly states that __wrapped__ should point to the sync function, and external tools rely on this. Swap the decorator order (apply @wraps(async_func) first, then @wraps(normal_func)) or manually set wrapper.__wrapped__ after both decorators to the sync function."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential unintended side\u2011effects from mutating Context.params during forward calls.",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 648,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L0/r0/f0",
+     "path": "src/click/core.py",
+     "line": 86,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Mutating shared Context.params can leak kwargs across commands",
+     "explanation": "The added `ctx.params.update(kwargs)` permanently stores forwarded keyword arguments in the shared Context.params dictionary. Subsequent calls to `forward` (or other commands using the same Context) will see these values even if they were meant to be temporary, leading to unexpected overrides of defaults or stale data. Replace the mutation with a local copy when forwarding, or remove the update and rely on explicit argument passing."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No problems detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 380,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Potential unintended side\u2011effects from mutating Context.params during forward calls.",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 648,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L0/r2/f0",
+     "path": "src/click/core.py",
+     "line": 86,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Mutating shared Context.params can leak kwargs across commands",
+     "explanation": "The added `ctx.params.update(kwargs)` permanently stores forwarded keyword arguments in the shared Context.params dictionary. Subsequent calls to `forward` (or other commands using the same Context) will see these values even if they were meant to be temporary, leading to unexpected overrides of defaults or stale data. Replace the mutation with a local copy when forwarding, or remove the update and rely on explicit argument passing."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Potential param leakage across command invocations due to unconditional update of Context.params",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 1047,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L1/r0/f0",
+     "path": "src/click/core.py",
+     "line": 97,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context.params accumulates kwargs across invokes",
+     "explanation": "The new code unconditionally updates `ctx.params` with the kwargs passed to a sub\u2011command (`ctx.params.update(kwargs)`). Because `Context.params` is not cleared after the sub\u2011command finishes, subsequent invocations may receive stale or unintended parameters from previous calls, leading to incorrect command behavior. Fix by using a fresh parameters dict for each sub\u2011context (e.g., copy the parent params before updating, or reset `ctx.params` after the sub\u2011command returns) or by only merging kwargs that are not already present."
+    }
+   ]
   }
  ]
 }

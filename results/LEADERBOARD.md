@@ -10,16 +10,16 @@ Precision is shown only once 80% of the findings needing a human verdict have on
 |---|---|---|---|---|---|---|---|---|---|---|
 | cerebras / `gpt-oss-120b` | L0 | 3 | **33/34 runs; per-bug mean 97% (95% CI 72–100, 12 bugs)** | 12/12 (100%, 76–100) | 11/12 (92%, 65–98) | n/a / n/a | not measured (9 of 9 unjudged) | n/a | 9 | [2026-11-27_cerebras-gpt-oss-120b_v0.2](2026-11-27_cerebras-gpt-oss-120b_v0.2.json) |
 | cerebras / `qwen-3.8-27b` | L0 | 3 | **87/93 runs; per-bug mean 94% (95% CI 79–98, 31 bugs)** | 29/31 (94%, 79–98) | 29/31 (94%, 79–98) | 12/14 (86%, 60–96) / 12/14 (86%, 60–96) | not measured (51 of 51 unjudged) | 0/39 (0%, 0–9) | 51 | [2026-11-27_cerebras-qwen-3.8-27b_v0.2](2026-11-27_cerebras-qwen-3.8-27b_v0.2.json) |
-| groq / `qwen/qwen3.8-27b` (partial) | L0 | 3 | **89/105 runs; per-bug mean 85% (95% CI 70–93, 35 bugs)** | 30/35 (86%, 71–94) | 29/35 (83%, 67–92) | 13/18 (72%, 49–88) / 12/18 (67%, 44–84) | not measured (71 of 74 unjudged) | 3/105 (3%, 1–8) | 71 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
-| groq / `openai/gpt-oss-120b` (partial) | L0 | 3 | **82/105 runs; per-bug mean 78% (95% CI 62–89, 35 bugs)** | 30/35 (86%, 71–94) | 25/35 (71%, 55–84) | 14/18 (78%, 55–91) / 10/18 (56%, 34–75) | not measured (72 of 75 unjudged) | 3/72 (4%, 1–12) | 72 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
+| groq / `qwen/qwen3.8-27b` | L0 | 3 | **89/105 runs; per-bug mean 85% (95% CI 70–93, 35 bugs)** | 30/35 (86%, 71–94) | 29/35 (83%, 67–92) | 13/18 (72%, 49–88) / 12/18 (67%, 44–84) | not measured (71 of 74 unjudged) | 3/108 (3%, 1–8) | 71 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
+| groq / `openai/gpt-oss-120b` (partial) | L0 | 3 | **82/105 runs; per-bug mean 78% (95% CI 62–89, 35 bugs)** | 30/35 (86%, 71–94) | 25/35 (71%, 55–84) | 14/18 (78%, 55–91) / 10/18 (56%, 34–75) | not measured (78 of 81 unjudged) | 3/84 (4%, 1–10) | 78 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
 | cerebras / `gpt-oss-120b` | L1 | 3 | **33/33 runs; per-bug mean 100% (95% CI 74–100, 11 bugs)** | 11/11 (100%, 74–100) | 11/11 (100%, 74–100) | n/a / n/a | not measured (2 of 2 unjudged) | n/a | 2 | [2026-11-27_cerebras-gpt-oss-120b_v0.2](2026-11-27_cerebras-gpt-oss-120b_v0.2.json) |
 | cerebras / `qwen-3.8-27b` | L1 | 3 | **87/93 runs; per-bug mean 94% (95% CI 79–98, 31 bugs)** | 29/31 (94%, 79–98) | 29/31 (94%, 79–98) | 12/14 (86%, 60–96) / 12/14 (86%, 60–96) | not measured (57 of 60 unjudged) | 3/39 (8%, 3–20) | 57 | [2026-11-27_cerebras-qwen-3.8-27b_v0.2](2026-11-27_cerebras-qwen-3.8-27b_v0.2.json) |
-| groq / `qwen/qwen3.8-27b` (partial) | L1 | 3 | **85/103 runs; per-bug mean 83% (95% CI 67–92, 35 bugs)** | 29/35 (83%, 67–92) | 29/35 (83%, 67–92) | 13/18 (72%, 49–88) / 13/18 (72%, 49–88) | not measured (77 of 79 unjudged) | 2/102 (2%, 0–7) | 77 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
-| groq / `openai/gpt-oss-120b` (partial) | L1 | 3 | **74/105 runs; per-bug mean 70% (95% CI 54–83, 35 bugs)** | 30/35 (86%, 71–94) | 21/35 (60%, 44–74) | 13/18 (72%, 49–88) / 9/18 (50%, 29–71) | not measured (55 of 58 unjudged) | 3/72 (4%, 1–12) | 55 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
+| groq / `qwen/qwen3.8-27b` | L1 | 3 | **85/103 runs; per-bug mean 83% (95% CI 67–92, 35 bugs)** | 29/35 (83%, 67–92) | 29/35 (83%, 67–92) | 13/18 (72%, 49–88) / 13/18 (72%, 49–88) | not measured (79 of 81 unjudged) | 2/107 (2%, 0–7) | 79 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
+| groq / `openai/gpt-oss-120b` (partial) | L1 | 3 | **74/105 runs; per-bug mean 70% (95% CI 54–83, 35 bugs)** | 30/35 (86%, 71–94) | 21/35 (60%, 44–74) | 13/18 (72%, 49–88) / 9/18 (50%, 29–71) | not measured (58 of 61 unjudged) | 3/84 (4%, 1–10) | 58 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
 | cerebras / `gpt-oss-120b` | L2 | 3 | **33/33 runs; per-bug mean 100% (95% CI 74–100, 11 bugs)** | 11/11 (100%, 74–100) | 11/11 (100%, 74–100) | n/a / n/a | not measured (4 of 4 unjudged) | n/a | 4 | [2026-11-27_cerebras-gpt-oss-120b_v0.2](2026-11-27_cerebras-gpt-oss-120b_v0.2.json) |
 | cerebras / `qwen-3.8-27b` | L2 | 3 | **93/93 runs; per-bug mean 100% (95% CI 89–100, 31 bugs)** | 31/31 (100%, 89–100) | 31/31 (100%, 89–100) | 14/14 (100%, 78–100) / 14/14 (100%, 78–100) | not measured (54 of 54 unjudged) | 0/38 (0%, 0–9) | 54 | [2026-11-27_cerebras-qwen-3.8-27b_v0.2](2026-11-27_cerebras-qwen-3.8-27b_v0.2.json) |
-| groq / `qwen/qwen3.8-27b` (partial) | L2 | 3 | **96/104 runs; per-bug mean 92% (95% CI 79–98, 35 bugs)** | 33/35 (94%, 81–98) | 32/35 (91%, 78–97) | 16/18 (89%, 67–97) / 16/18 (89%, 67–97) | not measured (70 of 70 unjudged) | 0/102 (0%, 0–4) | 70 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
-| groq / `openai/gpt-oss-120b` (partial) | L2 | 3 | **78/105 runs; per-bug mean 74% (95% CI 58–86, 35 bugs)** | 31/35 (89%, 74–96) | 22/35 (63%, 46–77) | 14/18 (78%, 55–91) / 9/18 (50%, 29–71) | not measured (58 of 58 unjudged) | 0/72 (0%, 0–5) | 58 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
+| groq / `qwen/qwen3.8-27b` | L2 | 3 | **96/104 runs; per-bug mean 92% (95% CI 79–98, 35 bugs)** | 33/35 (94%, 81–98) | 32/35 (91%, 78–97) | 16/18 (89%, 67–97) / 16/18 (89%, 67–97) | not measured (73 of 73 unjudged) | 0/108 (0%, 0–3) | 73 | [2026-11-27_groq-qwen-qwen3.8-27b_v0.2](2026-11-27_groq-qwen-qwen3.8-27b_v0.2.json) |
+| groq / `openai/gpt-oss-120b` (partial) | L2 | 3 | **78/105 runs; per-bug mean 74% (95% CI 58–86, 35 bugs)** | 31/35 (89%, 74–96) | 22/35 (63%, 46–77) | 14/18 (78%, 55–91) / 9/18 (50%, 29–71) | not measured (61 of 61 unjudged) | 0/82 (0%, 0–4) | 61 | [2026-11-27_groq-openai-gpt-oss-120b_v0.2](2026-11-27_groq-openai-gpt-oss-120b_v0.2.json) |
 
 ### Per-run recall by case origin
 
@@ -29,16 +29,16 @@ Synthetic cases were written for this benchmark by LLMs (py-0028 onward by Claud
 |---|---|---|---|
 | cerebras / `gpt-oss-120b` | L0 | 97% (95% CI 72–100, 12 bugs) | n/a |
 | cerebras / `qwen-3.8-27b` | L0 | 91% (95% CI 72–97, 22 bugs) | 100% (95% CI 70–100, 9 bugs) |
+| groq / `qwen/qwen3.8-27b` | L0 | 77% (95% CI 57–90, 22 bugs) | 97% (95% CI 73–100, 13 bugs) |
 | groq / `openai/gpt-oss-120b` (partial) | L0 | 80% (95% CI 60–92, 22 bugs) | 74% (95% CI 47–90, 13 bugs) |
-| groq / `qwen/qwen3.8-27b` (partial) | L0 | 77% (95% CI 57–90, 22 bugs) | 97% (95% CI 73–100, 13 bugs) |
 | cerebras / `gpt-oss-120b` | L1 | 100% (95% CI 74–100, 11 bugs) | n/a |
 | cerebras / `qwen-3.8-27b` | L1 | 91% (95% CI 72–97, 22 bugs) | 100% (95% CI 70–100, 9 bugs) |
+| groq / `qwen/qwen3.8-27b` | L1 | 77% (95% CI 57–90, 22 bugs) | 92% (95% CI 67–99, 13 bugs) |
 | groq / `openai/gpt-oss-120b` (partial) | L1 | 79% (95% CI 58–91, 22 bugs) | 56% (95% CI 31–79, 13 bugs) |
-| groq / `qwen/qwen3.8-27b` (partial) | L1 | 77% (95% CI 57–90, 22 bugs) | 92% (95% CI 67–99, 13 bugs) |
 | cerebras / `gpt-oss-120b` | L2 | 100% (95% CI 74–100, 11 bugs) | n/a |
 | cerebras / `qwen-3.8-27b` | L2 | 100% (95% CI 85–100, 22 bugs) | 100% (95% CI 70–100, 9 bugs) |
+| groq / `qwen/qwen3.8-27b` | L2 | 91% (95% CI 72–97, 22 bugs) | 95% (95% CI 70–99, 13 bugs) |
 | groq / `openai/gpt-oss-120b` (partial) | L2 | 88% (95% CI 68–96, 22 bugs) | 51% (95% CI 27–75, 13 bugs) |
-| groq / `qwen/qwen3.8-27b` (partial) | L2 | 91% (95% CI 72–97, 22 bugs) | 95% (95% CI 70–99, 13 bugs) |
 
 ## v0.1 — public cases
 

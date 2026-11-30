@@ -6,15 +6,15 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 30/35 (86%, 71–94) | 29/35 (83%, 67–92) | 89/105 runs; per-bug mean 85% (95% CI 70–93, 35 bugs) | not measured (67 of 70 unjudged) | 3/87 (3%, 1–10) | 67 | 0 |
-| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (67 of 70 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
-| L0 | hard | 13/18 (72%, 49–88) | 12/18 (67%, 44–84) | 38/54 runs; per-bug mean 70% (95% CI 47–86, 18 bugs) | not measured (67 of 70 unjudged) | 0/75 (0%, 0–5) | 57 | 0 |
-| L1 | all | 29/35 (83%, 67–92) | 29/35 (83%, 67–92) | 85/103 runs; per-bug mean 83% (95% CI 67–92, 35 bugs) | not measured (74 of 76 unjudged) | 2/83 (2%, 1–8) | 74 | 4 |
-| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (74 of 76 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
-| L1 | hard | 13/18 (72%, 49–88) | 13/18 (72%, 49–88) | 37/52 runs; per-bug mean 72% (95% CI 49–88, 18 bugs) | not measured (74 of 76 unjudged) | 0/72 (0%, 0–5) | 70 | 3 |
-| L2 | all | 33/35 (94%, 81–98) | 32/35 (91%, 78–97) | 96/104 runs; per-bug mean 92% (95% CI 79–98, 35 bugs) | not measured (69 of 69 unjudged) | 0/84 (0%, 0–4) | 69 | 1 |
-| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (69 of 69 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
-| L2 | hard | 16/18 (89%, 67–97) | 16/18 (89%, 67–97) | 47/53 runs; per-bug mean 89% (95% CI 67–97, 18 bugs) | not measured (69 of 69 unjudged) | 0/72 (0%, 0–5) | 63 | 1 |
+| L0 | all | 30/35 (86%, 71–94) | 29/35 (83%, 67–92) | 89/105 runs; per-bug mean 85% (95% CI 70–93, 35 bugs) | not measured (71 of 74 unjudged) | 3/105 (3%, 1–8) | 71 | 0 |
+| L0 | easy | 17/17 (100%, 82–100) | 17/17 (100%, 82–100) | 51/51 runs; per-bug mean 100% (95% CI 82–100, 17 bugs) | not measured (71 of 74 unjudged) | 3/12 (25%, 9–53) | 10 | 0 |
+| L0 | hard | 13/18 (72%, 49–88) | 12/18 (67%, 44–84) | 38/54 runs; per-bug mean 70% (95% CI 47–86, 18 bugs) | not measured (71 of 74 unjudged) | 0/93 (0%, 0–4) | 61 | 0 |
+| L1 | all | 29/35 (83%, 67–92) | 29/35 (83%, 67–92) | 85/103 runs; per-bug mean 83% (95% CI 67–92, 35 bugs) | not measured (77 of 79 unjudged) | 2/102 (2%, 0–7) | 77 | 3 |
+| L1 | easy | 16/17 (94%, 73–99) | 16/17 (94%, 73–99) | 48/51 runs; per-bug mean 94% (95% CI 73–99, 17 bugs) | not measured (77 of 79 unjudged) | 2/11 (18%, 5–48) | 4 | 1 |
+| L1 | hard | 13/18 (72%, 49–88) | 13/18 (72%, 49–88) | 37/52 runs; per-bug mean 72% (95% CI 49–88, 18 bugs) | not measured (77 of 79 unjudged) | 0/91 (0%, 0–4) | 73 | 2 |
+| L2 | all | 33/35 (94%, 81–98) | 32/35 (91%, 78–97) | 96/104 runs; per-bug mean 92% (95% CI 79–98, 35 bugs) | not measured (70 of 70 unjudged) | 0/102 (0%, 0–4) | 70 | 1 |
+| L2 | easy | 17/17 (100%, 82–100) | 16/17 (94%, 73–99) | 49/51 runs; per-bug mean 96% (95% CI 76–99, 17 bugs) | not measured (70 of 70 unjudged) | 0/12 (0%, 0–24) | 6 | 0 |
+| L2 | hard | 16/18 (89%, 67–97) | 16/18 (89%, 67–97) | 47/53 runs; per-bug mean 89% (95% CI 67–97, 18 bugs) | not measured (70 of 70 unjudged) | 0/90 (0%, 0–4) | 64 | 1 |
 
 ## Per case
 
@@ -210,4 +210,22 @@ Created 2026-11-27T00:42:15+00:00, k=3 runs per case and level, status `partial`
 | py-0063-clean-rich-color-downgrade | L1 | control | 0 | 0 | 0 | 0 | 3 | 0 |
 | py-0063-clean-rich-color-downgrade | L2 | control | 0 | 0 | 0 | 0 | 4 | 0 |
 | py-0064-clean-rich-syntax-superfluous-italics | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
-| py-0064-clean-rich-syntax-superfluous-italics | L1 | control | 0 | 0 | 0 | 0 | 0 | 1 |
+| py-0064-clean-rich-syntax-superfluous-italics | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0064-clean-rich-syntax-superfluous-italics | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0065-clean-flask-cli-super-in-comprehension | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0065-clean-flask-cli-super-in-comprehension | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0065-clean-flask-cli-super-in-comprehension | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0066-clean-flask-cli-verbose-importerror | L0 | control | 0 | 0 | 0 | 0 | 1 | 0 |
+| py-0066-clean-flask-cli-verbose-importerror | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0066-clean-flask-cli-verbose-importerror | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0067-clean-click-command-params-argument | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0067-clean-click-command-params-argument | L1 | control | 0 | 3 | 0 | 0 | 2 | 0 |
+| py-0067-clean-click-command-params-argument | L2 | control | 0 | 5 | 0 | 0 | 1 | 0 |
+| py-0068-clean-jinja-auto-await-parens | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0068-clean-jinja-auto-await-parens | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0068-clean-jinja-auto-await-parens | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0069-clean-jinja-async-variant-pickleable | L0 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0069-clean-jinja-async-variant-pickleable | L1 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0069-clean-jinja-async-variant-pickleable | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0070-clean-click-forward-params | L0 | control | 0 | 0 | 0 | 0 | 3 | 0 |
+| py-0070-clean-click-forward-params | L1 | control | 0 | 0 | 0 | 0 | 1 | 0 |

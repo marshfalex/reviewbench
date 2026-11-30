@@ -14633,10 +14633,871 @@
    "case": "py-0064-clean-rich-syntax-superfluous-italics",
    "level": "L1",
    "run": 0,
-   "error": "rate_limited: retry-after 1312s (quota)",
-   "summary": "",
-   "usage": {},
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the indent guide style is a minor visual adjustment and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
    "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the indent guide style is a minor visual adjustment and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the style logic is correct and addresses a potential visual inconsistency where indent guides might inherit italic styling from the base theme or comment style.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 68,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the style logic is correct and addresses a potential visual inconsistency where indent guides might inherit italic styling from the base theme or comment style.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 68,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the indent guide style is a minor visual adjustment and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0064-clean-rich-syntax-superfluous-italics",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies the style applied to indent guides in `rich/syntax.py` to explicitly disable italics, and removes some blank lines. The change to the indent guide style is a minor visual adjustment and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 2950,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The change correctly addresses a Python 3.11 compatibility issue where calling no-arg super() inside a list comprehension is not supported. The fix binds super().convert to a local variable before the comprehension, which is the standard workaround. No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 590,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The change correctly addresses a Python 3.11 compatibility issue where calling no-arg super() inside a list comprehension is not supported. The fix binds super().convert to a local variable before the comprehension, which is the standard workaround. No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 590,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The change correctly addresses a Python 3.11 compatibility issue where calling no-arg super() inside a list comprehension is not supported. The fix binds super().convert to a local variable before the comprehension, which is the standard workaround. No bugs, security issues, or maintainability concerns are introduced.",
+   "usage": {
+    "input_tokens": 590,
+    "output_tokens": 77,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0065-clean-flask-cli-super-in-comprehension",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The change correctly addresses a Python version compatibility issue regarding the use of no-argument `super()` inside a list comprehension. The refactoring is safe and does not introduce any bugs, security vulnerabilities, or maintainability concerns.",
+   "usage": {
+    "input_tokens": 862,
+    "output_tokens": 66,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR changes exception chaining in `locate_app` to use `from None` and includes the full traceback in the error message. This is a reasonable change to improve error reporting by showing the actual import error details, and suppressing the original exception chain to avoid redundant/confusing chained tracebacks. No significant issues found.",
+   "usage": {
+    "input_tokens": 694,
+    "output_tokens": 85,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR improves error messages for import failures by including the full traceback, but it introduces a potential security vulnerability by exposing internal file paths and stack traces to the user.",
+   "usage": {
+    "input_tokens": 694,
+    "output_tokens": 177,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0066-clean-flask-cli-verbose-importerror/L0/r1/f0",
+     "path": "src/flask/cli.py",
+     "line": 34,
+     "category": "security",
+     "severity": "medium",
+     "title": "Information disclosure via full traceback",
+     "explanation": "Including `traceback.format_exc()` in the exception message exposes internal file paths, module names, and potentially sensitive configuration details to the user. This can aid an attacker in understanding the application's structure. Consider logging the full traceback internally and providing a sanitized, user-friendly error message instead."
+    }
+   ]
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR changes exception chaining in `locate_app` to use `from None` and includes the full traceback in the error message. This is a reasonable change to improve error reporting by showing the actual import error details, and suppressing the original exception chain to avoid redundant/confusing chained tracebacks. No significant issues found.",
+   "usage": {
+    "input_tokens": 694,
+    "output_tokens": 85,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the original exception chain. The changes are correct and improve debuggability.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 46,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the exception chain. The changes are correct and improve debuggability without introducing new bugs or security issues.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the exception chain. The changes are correct and improve debuggability without introducing new bugs or security issues.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the original exception chain. The changes are correct and improve debuggability.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 46,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the original exception chain. The changes are correct and improve debuggability.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 46,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0066-clean-flask-cli-verbose-importerror",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR improves error reporting for import failures in `locate_app` by including the full traceback and suppressing the exception chain. The changes are correct and improve debuggability without introducing new bugs or security issues.",
+   "usage": {
+    "input_tokens": 1047,
+    "output_tokens": 52,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated parameters. The implementation correctly appends decorated parameters to the end of the explicit list, preserving the expected order (explicit first, then decorators in reverse application order). No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 843,
+    "output_tokens": 81,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated parameters. The implementation correctly appends decorated parameters to the end of the explicit list, preserving the expected order (explicit first, then decorators in reverse application order). No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 843,
+    "output_tokens": 81,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated parameters. The implementation correctly appends decorated parameters to the end of the explicit list, preserving the expected order (explicit first, then decorators in reverse application order). No significant bugs or security issues were found.",
+   "usage": {
+    "input_tokens": 843,
+    "output_tokens": 81,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated ones. The implementation has a critical bug where it mutates the caller's list object, and a high-severity bug where it incorrectly reverses the order of explicitly provided parameters.",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 426,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r0/f0",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "Mutates caller's list object",
+     "explanation": "The code `params = attr_params if attr_params is not None else []` assigns the caller's list directly to `params`. Subsequent calls to `params.extend(...)` will mutate the original list provided by the user, leading to unexpected side effects and potential data corruption if the list is reused."
+    },
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r0/f1",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect parameter ordering for explicit params",
+     "explanation": "The docstring states that decorated params are appended to the end of the list. However, the implementation `params.extend(reversed(decorator_params))` reverses the order of the decorated params. More critically, if the user provides `params=[A, B]` and has decorated params `[C, D]`, the resulting order is `[A, B, D, C]` instead of the expected `[A, B, C, D]` (or similar logical order). The `reversed` call is likely a leftover from the previous implementation where `params` was built solely from decorators and needed to be reversed to maintain the correct order (since decorators are applied bottom-up). Now that `params` can be a mix, the logic is flawed."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated ones. The implementation has a critical bug where it mutates the caller's list object, leading to data corruption and duplicate parameters when the decorator is applied multiple times (e.g., in tests or dynamic command generation).",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 270,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r1/f0",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Mutation of caller's list object",
+     "explanation": "The line `params = attr_params if attr_params is not None else []` assigns the caller's list directly to `params`. Subsequently, `params.extend(...)` mutates this list in-place. If the same list object is passed to the decorator multiple times (e.g., `@command(params=my_list)` applied to different functions, or the decorator being called repeatedly in a loop), the list will accumulate duplicate parameters, leading to broken command definitions. The fix is to create a copy: `params = list(attr_params) if attr_params is not None else []`."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated ones. The implementation has a critical bug where it mutates the caller's list object, and a high-severity bug where it incorrectly reverses the order of explicitly provided parameters.",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 336,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r2/f0",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "Mutates caller's list object",
+     "explanation": "The code `params = attr_params if attr_params is not None else []` assigns the caller's list directly to `params`. Subsequent calls to `params.extend(...)` will mutate the original list provided by the user, leading to unexpected side effects and potential data corruption if the list is reused."
+    },
+    {
+     "id": "py-0067-clean-click-command-params-argument/L1/r2/f1",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect order of explicit params",
+     "explanation": "The docstring states that decorated params are appended to the end of the list. However, the code does not reverse `attr_params` before extending it with the reversed decorator params. This results in the explicit params being in reverse order relative to how they were defined, which is likely unintended and inconsistent with the behavior of decorated params."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated parameters. However, the implementation mutates the `attrs` dictionary by popping the `params` key, which causes a `KeyError` if the decorator is applied to multiple functions (e.g., via a helper or reuse). Additionally, the order of parameters is changed such that explicit `params` come before decorated ones, which may be unexpected if the intent was to append decorated params to the end of the explicit list (as the docstring suggests).",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 818,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r0/f0",
+     "path": "src/click/decorators.py",
+     "line": 64,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Mutation of `attrs` causes `KeyError` on reuse",
+     "explanation": "The line `attr_params = attrs.pop(\"params\", None)` mutates the `attrs` dictionary. If the `command` decorator is applied to multiple functions (e.g., `cmd = command(...)` followed by `@cmd` on two different functions), the `params` key is removed from `attrs` after the first call. On the second call, `attrs.pop` will not find the key (returning `None`), but more critically, if the user intended to pass `params` again or if the decorator is reused in a way that expects `attrs` to be intact, this leads to incorrect behavior or errors. Specifically, if `params` was provided, it is consumed. If the decorator is reused, the second function will not have the `params` from `attrs` (since it's popped), but `attrs` is a local variable in the closure? No, `attrs` is a local variable in `command`, so it is shared across calls to `decorator` if `command` is called once and `decorator` is applied multiple times. Wait, `command` returns `decorator`. If I do `my_cmd = command(params=[...])`, then `@my_cmd` on func1, `attrs` is mutated. Then `@my_cmd` on func2, `attrs` no longer has `params`. This is a bug for reusable decorators. Fix: Use `attrs.get(\"params\")` and then `attrs.pop(\"params\", None)` only if needed, or better, do not mutate `attrs` if it's meant to be reused, or copy `attrs`."
+    },
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r0/f1",
+     "path": "src/click/decorators.py",
+     "line": 72,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Parameter order contradicts docstring",
+     "explanation": "The docstring states: \"For the ``params`` argument, any decorated params are appended to the end of the list.\" However, the code initializes `params` with `attr_params` (explicit params) and then extends it with `decorator_params`. This results in the order: `[explicit_params..., decorated_params...]`. If the user passes `params=[A]` and decorates with `@option(B)`, the result is `[A, B]`. This matches \"appended to the end\". Wait, let's re-read. \"decorated params are appended to the end of the list\". If the list is the explicit params, then yes, `[A, B]` is correct. However, traditionally, decorators are applied bottom-up, so the last decorator is the first param. The code uses `reversed(decorator_params)`, which restores the original order of decorators (top-down). So if you have `@option(A)` then `@option(B)`, `__click_params__` is `[B, A]`. Reversed is `[A, B]`. So the final list is `[explicit..., A, B]`. This seems correct. The issue is primarily the mutation of `attrs`."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated parameters. However, the implementation mutates the `attrs` dictionary by popping the `params` key, which causes a `KeyError` if the decorator is applied to multiple functions (e.g., via a helper or repeated calls). Additionally, the order of parameters is changed such that explicit `params` come before decorated ones, which may be unexpected if the intent was to append decorated params to the end of the explicit list (as the docstring suggests).",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 534,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r1/f0",
+     "path": "src/click/decorators.py",
+     "line": 64,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Mutation of `attrs` causes `KeyError` on repeated use",
+     "explanation": "`attrs.pop(\"params\", None)` modifies the `attrs` dictionary in place. If the `command` decorator is applied to multiple functions (e.g., `cmd = command(...)` followed by `@cmd` on two different functions), the second call will fail with a `KeyError` because `params` has already been removed from `attrs`. Fix: Use `attrs.get(\"params\")` and remove it from a copy, or avoid mutating `attrs` directly."
+    },
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r1/f1",
+     "path": "src/click/decorators.py",
+     "line": 73,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Parameter order contradicts docstring",
+     "explanation": "The docstring states that decorated params are 'appended to the end of the list', implying the order should be `[explicit_params..., decorated_params...]`. However, the code does `params = attr_params` (explicit) and then `params.extend(reversed(decorator_params))`, which results in `[explicit_params..., decorated_params...]`. This is actually correct per the docstring. Wait, let me re-read. The docstring says 'decorated params are appended to the end'. The code puts `attr_params` first, then extends with `decorator_params`. So the order is explicit then decorated. This matches the docstring. However, the previous behavior was that decorated params were reversed and used as the entire list. If a user relied on the order of decorated params being preserved (after reversal), this change might be fine. But if `attr_params` is provided, the decorated params are appended. This seems correct. Let me check for other issues. The main issue is the mutation of `attrs`."
+    }
+   ]
+  },
+  {
+   "case": "py-0067-clean-click-command-params-argument",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR introduces a `params` argument to the `command` decorator, allowing explicit parameters to be combined with decorated ones. The implementation has a critical bug where it mutates the caller's list object, and a high-severity bug where it incorrectly reverses the order of explicitly provided parameters.",
+   "usage": {
+    "input_tokens": 1574,
+    "output_tokens": 426,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r2/f0",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "critical",
+     "title": "Mutates caller's list object",
+     "explanation": "The code `params = attr_params if attr_params is not None else []` assigns the caller's list directly to `params`. Subsequent calls to `params.extend(...)` will mutate the original list provided by the user, leading to unexpected side effects and potential data corruption if the list is reused."
+    },
+    {
+     "id": "py-0067-clean-click-command-params-argument/L2/r2/f1",
+     "path": "src/click/decorators.py",
+     "line": 65,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Incorrect parameter ordering for explicit params",
+     "explanation": "The docstring states that decorated params are appended to the end of the list. However, the implementation `params.extend(reversed(decorator_params))` reverses the order of the decorated params. More critically, if the user provides `params=[A, B]` and has decorated params `[C, D]`, the resulting order is `[A, B, D, C]` instead of the expected `[A, B, C, D]` (or similar logical order). The `reversed` call is likely a leftover from the previous implementation where `params` was built solely from decorators and needed to be reversed to maintain the correct order (since decorators are applied bottom-up). Now that `params` can be a mix, the logic is flawed."
+    }
+   ]
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR fixes a syntax error in the generated Python code for async Jinja2 templates by correctly balancing parentheses around `await auto_await(...)` calls. The changes are correct and necessary.",
+   "usage": {
+    "input_tokens": 768,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR fixes a syntax error in the generated Python code for async Jinja2 templates by correctly balancing parentheses around `await auto_await(...)` calls. The changes are correct and necessary.",
+   "usage": {
+    "input_tokens": 768,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR fixes a syntax error in the generated Python code for async Jinja2 templates by correctly balancing parentheses around `await auto_await(...)` calls. The changes are correct and necessary.",
+   "usage": {
+    "input_tokens": 768,
+    "output_tokens": 49,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR fixes a parenthesis mismatch in the generated async code for filters, tests, and calls, ensuring that the `await auto_await(...)` expression is correctly wrapped in parentheses to maintain operator precedence and syntactic validity.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR fixes a parenthesis mismatch in the generated async code for filters, tests, and calls, ensuring that the `await auto_await(...)` expression is correctly wrapped in parentheses to maintain operator precedence and syntactic validity.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR fixes a parenthesis mismatch in the generated async code for filters, tests, and calls, ensuring that the `await auto_await(...)` expression is correctly wrapped in parentheses to maintain operator precedence and syntactic validity.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR fixes a syntax error in the generated Python code for async Jinja2 templates by correctly balancing parentheses around `await auto_await(...)` calls.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 42,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR fixes a parenthesis mismatch in the generated async code for filters, tests, and calls, ensuring that the `await auto_await(...)` expression is correctly wrapped in parentheses to maintain operator precedence and syntactic validity.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0068-clean-jinja-auto-await-parens",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR fixes a syntax error in the generated Python code for async Jinja2 templates by correctly balancing parentheses around `await auto_await(...)` calls.",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 42,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to correctly attribute the async function's name and module while preserving the sync function's docstring and annotations. The implementation is correct and addresses the Sphinx documentation generation issue.",
+   "usage": {
+    "input_tokens": 769,
+    "output_tokens": 59,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to correctly attribute the async function's name and module while preserving the sync function's docstring and annotations. The implementation is correct and addresses the Sphinx documentation generation issue.",
+   "usage": {
+    "input_tokens": 769,
+    "output_tokens": 59,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to correctly attribute the async function's name and module while preserving the sync function's docstring and annotations. The implementation is correct and addresses the Sphinx documentation generation issue.",
+   "usage": {
+    "input_tokens": 769,
+    "output_tokens": 59,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to selectively copy attributes from the sync and async functions to satisfy Sphinx documentation requirements. The implementation is correct and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to selectively copy attributes from the sync and async functions to satisfy Sphinx documentation requirements. The implementation is correct and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to selectively copy attributes from the sync and async functions to satisfy Sphinx documentation requirements. The implementation is correct and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to selectively copy attributes from the sync and async functions to satisfy Sphinx documentation requirements. The implementation is correct and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to selectively copy attributes from the sync and async functions to satisfy Sphinx documentation requirements. The implementation is correct and does not introduce bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 61,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0069-clean-jinja-async-variant-pickleable",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates the `async_variant` decorator to correctly attribute the wrapper function's name and module to the async function while preserving the sync function's documentation and annotations. The implementation is correct and addresses the Sphinx documentation generation issue.",
+   "usage": {
+    "input_tokens": 1191,
+    "output_tokens": 56,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR modifies `Context.invoke` to update `ctx.params` with all `kwargs` before invoking the callback. This introduces a bug where `ctx.params` is mutated with default values for parameters that are not explicitly passed, potentially overwriting existing values or causing unexpected behavior in nested invocations. Additionally, the documentation for `forward` is updated to reflect this change, but the implementation of `forward` itself is not shown, making it unclear if the change is fully consistent.",
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 305,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L0/r0/f0",
+     "path": "src/click/core.py",
+     "line": 87,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unintended mutation of ctx.params with default values",
+     "explanation": "The line `ctx.params.update(kwargs)` is executed after `kwargs` has been populated with default values for parameters not explicitly passed (lines 84-85). This means that `ctx.params` will be updated with these default values, which may not be the intended behavior. If `ctx.params` already contains a value for a parameter (e.g., from a previous invocation or explicit setting), it will be overwritten by the default value. This can lead to subtle bugs in nested command invocations where parameters are expected to persist or be explicitly set. Fix: Only update `ctx.params` with the explicitly passed `kwargs` before defaults are applied, or ensure that existing values in `ctx.params` are not overwritten by defaults."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR modifies `Context.invoke` to update `ctx.params` with all `kwargs` before invoking the callback. This introduces a bug where `ctx.params` is mutated with default values for parameters that are not explicitly passed, potentially overwriting existing values or causing unexpected behavior in nested invocations. Additionally, the documentation for `forward` is updated to reflect this change, but the implementation of `forward` itself is not shown, making it unclear if the change is fully consistent.",
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 305,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L0/r1/f0",
+     "path": "src/click/core.py",
+     "line": 87,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unintended mutation of ctx.params with default values",
+     "explanation": "The line `ctx.params.update(kwargs)` is executed after `kwargs` has been populated with default values for parameters not explicitly passed (lines 84-85). This means that `ctx.params` will be updated with these default values, which may not be the intended behavior. If `ctx.params` already contains a value for a parameter (e.g., from a previous invocation or explicit setting), it will be overwritten by the default value. This can lead to subtle bugs in nested command invocations where parameters are expected to persist or be explicitly set. Fix: Only update `ctx.params` with the explicitly passed `kwargs` before defaults are applied, or ensure that existing values in `ctx.params` are not overwritten by defaults."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR modifies `Context.invoke` to update `ctx.params` with all `kwargs` before invoking the callback. This introduces a bug where `ctx.params` is mutated with default values for parameters that are not explicitly passed, potentially overwriting existing values or causing unexpected behavior in nested invocations. Additionally, the documentation for `forward` is updated to reflect this change, but the implementation of `forward` itself is not shown, making it unclear if the change is fully consistent.",
+   "usage": {
+    "input_tokens": 813,
+    "output_tokens": 305,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L0/r2/f0",
+     "path": "src/click/core.py",
+     "line": 87,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Unintended mutation of ctx.params with default values",
+     "explanation": "The line `ctx.params.update(kwargs)` is executed after `kwargs` has been populated with default values for parameters not explicitly passed (lines 84-85). This means that `ctx.params` will be updated with these default values, which may not be the intended behavior. If `ctx.params` already contains a value for a parameter (e.g., from a previous invocation or explicit setting), it will be overwritten by the default value. This can lead to subtle bugs in nested command invocations where parameters are expected to persist or be explicitly set. Fix: Only update `ctx.params` with the explicitly passed `kwargs` before defaults are applied, or ensure that existing values in `ctx.params` are not overwritten by defaults."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 355,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L1/r0/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception or if the context is reused, the `params` dictionary may contain values that were not actually processed by the callback in the way intended, or it may contain side-effects from the callback that are not expected. A safer approach would be to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a copy that is not shared with the callback's mutable state if the callback is expected to modify it."
+    }
+   ]
   }
  ]
 }

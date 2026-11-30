@@ -9,7 +9,7 @@
   "L1",
   "L2"
  ],
- "status": "partial",
+ "status": "complete",
  "prompt_sha256": "d08c51ab869c7874",
  "cases": {
   "py-0001-sql-injection": {
@@ -15496,6 +15496,298 @@
      "severity": "medium",
      "title": "Context params mutated before callback execution",
      "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception or if the context is reused, the `params` dictionary may contain values that were not actually processed by the callback in the way intended, or it may contain side-effects from the callback that are not expected. A safer approach would be to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a copy that is not shared with the callback's mutable state if the callback is expected to modify it."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 358,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L1/r1/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception, the context is left in a modified state. A safer approach is to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a snapshot that is not mutated by the callback. Given that `ctx` is a new sub-context created by `_make_sub_context`, mutating it before the callback is risky if the callback relies on `ctx.params` being immutable or if it expects to be the one to populate it."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 358,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L1/r2/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception, the context is left in a modified state. A safer approach is to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a snapshot that is not mutated by the callback. Given that `ctx` is a new sub-context created by `_make_sub_context`, mutating it before the callback is risky if the callback relies on `ctx.params` being immutable or if it expects to be the one to populate it."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 358,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L2/r0/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception, the context is left in a modified state. A safer approach is to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a snapshot that is not mutated by the callback. Given that `ctx` is a new sub-context created by `_make_sub_context`, mutating it before the callback is risky if the callback relies on `ctx.params` being immutable or if it expects to be the one to populate it."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 358,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L2/r1/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception, the context is left in a modified state. A safer approach is to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a snapshot that is not mutated by the callback. Given that `ctx` is a new sub-context created by `_make_sub_context`, mutating it before the callback is risky if the callback relies on `ctx.params` being immutable or if it expects to be the one to populate it."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR updates `Context.invoke` to track all keyword arguments in `ctx.params` to support multi-level `forward` calls. However, this introduces a correctness bug where `ctx.params` is mutated before the callback is executed. If the callback modifies the `params` dictionary (a common pattern for stateful commands or when `params` is passed by reference), the context's state becomes inconsistent with the actual arguments passed to the callback, potentially leading to unexpected behavior in subsequent operations or error reporting.",
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 358,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0070-clean-click-forward-params/L2/r2/f0",
+     "path": "src/click/core.py",
+     "line": 89,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Context params mutated before callback execution",
+     "explanation": "The line `ctx.params.update(kwargs)` modifies the context's `params` dictionary before `callback(*args, **kwargs)` is called. If the callback modifies the `params` dictionary (e.g., `ctx.params['key'] = 'new_value'`), the context state will reflect these changes, but the callback has already received the original `kwargs`. More critically, if the callback raises an exception, the context is left in a modified state. A safer approach is to update `ctx.params` after the callback returns successfully, or to ensure that `ctx.params` is a snapshot that is not mutated by the callback. Given that `ctx` is a new sub-context created by `_make_sub_context`, mutating it before the callback is risky if the callback relies on `ctx.params` being immutable or if it expects to be the one to populate it."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "The PR refactors the `_is_slot_attr` function to use `dict.get` and a truthiness check instead of a separate helper function. The change is functionally equivalent for the intended use case and does not introduce any bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 593,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "The PR refactors the `_is_slot_attr` function to use `dict.get` and a truthiness check instead of a separate helper function. The change is functionally equivalent for the intended use case and does not introduce any bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 593,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "The PR refactors the `_is_slot_attr` function to use `dict.get` and a truthiness check instead of a separate helper function. The change is functionally equivalent for the intended use case and does not introduce any bugs, security vulnerabilities, or significant maintainability issues.",
+   "usage": {
+    "input_tokens": 593,
+    "output_tokens": 72,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to `None` (or any falsy value), the function will return `None` instead of `False`. While `None` is falsy and likely won't break `if` statements, it violates the function's implicit boolean return type and can cause issues if the return value is used in boolean contexts that expect a strict `bool` (e.g., `is True` checks, or serialization). More importantly, the original code using `in` and direct indexing was safer against `None` values in the map if the intent was to check for the *presence* of the key. However, the most significant issue is that `base_attr_map.get(a_name)` returns `None` if the key is missing, and `None and ...` evaluates to `None`. The original code `a_name in base_attr_map and ...` would return `False` if the key was missing. Returning `None` instead of `False` is a type inconsistency.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 455,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "low",
+     "title": "Function returns None instead of False for missing keys",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `None` if `cls` is `None` (which happens when `a_name` is not in `base_attr_map` or maps to `None`). The original code returned `False` in this case. While `None` is falsy, returning a non-boolean value from a function named `_is_slot_attr` (implying a boolean check) is a type inconsistency that can lead to subtle bugs if the return value is used in contexts expecting a strict `bool` (e.g., `assert result is False` or JSON serialization)."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to a falsy value (e.g., `None` or `0`), the function will return `False` instead of raising a `TypeError` or correctly evaluating the slot status. While `base_attr_map` is expected to map to classes (which are truthy), relying on truthiness for a class object is a code smell and a potential source of bugs if the map's values are ever falsy. More importantly, the original code `a_name in base_attr_map and _is_slot_cls(base_attr_map[a_name])` would raise a `TypeError` if `base_attr_map[a_name]` was not a class (e.g., `None`), whereas the new code silently returns `False`. This change masks potential errors in the construction of `base_attr_map`.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 398,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Truthiness check on class object masks errors",
+     "explanation": "The expression `return cls and \"__slots__\" in cls.__dict__` relies on the truthiness of `cls`. If `base_attr_map` contains a falsy value (e.g., `None`) for a key, this will return `False` instead of raising a `TypeError` (which would occur if `cls` were `None` and `cls.__dict__` was accessed). This can hide bugs in the construction of `base_attr_map`. A more explicit check like `if cls is None: return False` or simply `return cls is not None and \"__slots__\" in cls.__dict__` would be safer and clearer."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to a falsy value (e.g., `None` or `0`), the function will return `False` instead of raising a `TypeError` or correctly evaluating the slot status. While `base_attr_map` is expected to map to classes (which are truthy), relying on truthiness for a class object is a code smell and a potential source of bugs if the map's values are ever falsy. More importantly, the original code `a_name in base_attr_map and _is_slot_cls(base_attr_map[a_name])` would raise a `TypeError` if `base_attr_map[a_name]` was not a class (e.g., `None`), whereas the new code silently returns `False`. This change masks potential errors in the construction of `base_attr_map`.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 398,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Truthiness check on class object masks errors",
+     "explanation": "The expression `return cls and \"__slots__\" in cls.__dict__` relies on the truthiness of `cls`. If `base_attr_map` contains a falsy value (e.g., `None`) for a key, this will return `False` instead of raising a `TypeError` (which would occur if `cls` were `None` and `cls.__dict__` was accessed). This can hide bugs in the construction of `base_attr_map`. A more explicit check like `if cls is None: return False` or simply `return cls is not None and \"__slots__\" in cls.__dict__` would be safer and clearer."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to a falsy value (e.g., `None` or `0`), the function will return `False` instead of raising a `TypeError` or correctly evaluating the slot status. While `base_attr_map` is expected to map to classes (which are truthy), relying on truthiness for a class object is a code smell and a potential source of bugs if the map's values are ever falsy. More importantly, the original code `a_name in base_attr_map and _is_slot_cls(base_attr_map[a_name])` would raise a `TypeError` if `base_attr_map[a_name]` was not a class (e.g., `None`), whereas the new code silently returns `False`. This change masks potential errors in the construction of `base_attr_map`.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 398,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Truthiness check on class object masks errors",
+     "explanation": "The expression `return cls and \"__slots__\" in cls.__dict__` relies on the truthiness of `cls`. If `base_attr_map` contains a falsy value (e.g., `None`) for a key, this will return `False` instead of raising a `TypeError` (which would occur if `cls` were `None` and `cls.__dict__` was accessed). This can hide bugs in the construction of `base_attr_map`. A more explicit check like `if cls is None: return False` or simply `return cls is not None and \"__slots__\" in cls.__dict__` would be safer and clearer."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to a falsy value (e.g., `None` or `0`), the function will return `False` instead of raising a `TypeError` or correctly evaluating the slot status. While `base_attr_map` is expected to map to classes (which are truthy), relying on truthiness for a class object is a code smell and a potential source of bugs if the map's values are ever falsy. More importantly, the original code `a_name in base_attr_map and _is_slot_cls(base_attr_map[a_name])` would raise a `TypeError` if `base_attr_map[a_name]` was not a class (e.g., `None`), whereas the new code silently returns `False`. This change masks potential errors in the construction of `base_attr_map`.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 398,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Truthiness check on class object masks errors",
+     "explanation": "The expression `return cls and \"__slots__\" in cls.__dict__` relies on the truthiness of `cls`. If `base_attr_map` contains a falsy value (e.g., `None`) for a key, this will return `False` instead of raising a `TypeError` (which would occur if `cls` were `None` and `cls.__dict__` was accessed). This can hide bugs in the construction of `base_attr_map`. A more explicit check like `if cls is None: return False` or simply `return cls is not None and \"__slots__\" in cls.__dict__` would be safer and clearer."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "The PR refactors `_is_slot_attr` to use `dict.get` and a truthiness check. This introduces a subtle bug where if `base_attr_map` maps an attribute name to a falsy value (e.g., `None` or `0`), the function will return `False` instead of raising a `TypeError` or correctly evaluating the slot status. While `base_attr_map` is expected to map to classes (which are truthy), relying on truthiness for a class object is a code smell and a potential source of bugs if the map's values are ever falsy. More importantly, the original code `a_name in base_attr_map and _is_slot_cls(base_attr_map[a_name])` would raise a `TypeError` if `base_attr_map[a_name]` was not a class (e.g., `None`), whereas the new code silently returns `False`. This change masks potential errors in the construction of `base_attr_map`.",
+   "usage": {
+    "input_tokens": 819,
+    "output_tokens": 398,
+    "served_model": "qwen/qwen3.8-27b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 35,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Truthiness check on class object masks errors",
+     "explanation": "The expression `return cls and \"__slots__\" in cls.__dict__` relies on the truthiness of `cls`. If `base_attr_map` contains a falsy value (e.g., `None`) for a key, this will return `False` instead of raising a `TypeError` (which would occur if `cls` were `None` and `cls.__dict__` was accessed). This can hide bugs in the construction of `base_attr_map`. A more explicit check like `if cls is None: return False` or simply `return cls is not None and \"__slots__\" in cls.__dict__` would be safer and clearer."
     }
    ]
   }

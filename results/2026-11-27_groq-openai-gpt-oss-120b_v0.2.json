@@ -13053,6 +13053,629 @@
     "served_model": "openai/gpt-oss-120b"
    },
    "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the added encoding setter logic.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the added encoding setter logic.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the added encoding setter logic.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the added encoding setter logic.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0055-clean-httpx-encoding-after-text",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the added encoding setter logic.",
+   "usage": {
+    "input_tokens": 1065,
+    "output_tokens": 301,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 822,
+    "output_tokens": 189,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 822,
+    "output_tokens": 189,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 822,
+    "output_tokens": 208,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0056-clean-rich-progress-negative-time",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 252,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 663,
+    "output_tokens": 350,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No problems introduced by the changes.",
+   "usage": {
+    "input_tokens": 663,
+    "output_tokens": 411,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 663,
+    "output_tokens": 346,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 420,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 594,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 510,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 476,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 491,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0057-clean-rich-traceback-missing-file",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No functional issues detected in the changes.",
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 533,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 621,
+    "output_tokens": 172,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 621,
+    "output_tokens": 172,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 621,
+    "output_tokens": 172,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 206,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No issues detected in the added __str__ methods.",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 206,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No issues detected in the added __str__ methods.",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 206,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the added __str__ methods.",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 206,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No actionable issues detected in the added __str__ methods.",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 289,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0058-clean-starlette-exception-str-kwargs",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No issues found",
+   "usage": {
+    "input_tokens": 732,
+    "output_tokens": 199,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "Potential correctness regression due to changed initialization order of private attributes",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 914,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 84,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attributes are set after __pydantic_post_init__",
+     "explanation": "The new code updates private attributes only after calling `model_post_init`. Previously, private attributes were populated before the post\u2011init hook, allowing user\u2011defined `__pydantic_post_init__` implementations to rely on those values. Moving the update after the hook can cause unexpected `None` or default values inside post\u2011init logic, leading to subtle bugs. Fix by moving the private\u2011attribute update block to precede the `model_post_init` call (or clearly document the changed semantics)."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Potential correctness regression due to changed initialization order of private attributes",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 914,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 84,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attributes are set after __pydantic_post_init__",
+     "explanation": "The new code updates private attributes only after calling `model_post_init`. Previously, private attributes were populated before the post\u2011init hook, allowing user\u2011defined `__pydantic_post_init__` implementations to rely on those values. Moving the update after the hook can cause unexpected `None` or default values inside post\u2011init logic, leading to subtle bugs. Fix by moving the private\u2011attribute update block to precede the `model_post_init` call (or clearly document the changed semantics)."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Introduces a security risk by allowing private attributes to be set from unvalidated input values.",
+   "usage": {
+    "input_tokens": 698,
+    "output_tokens": 765,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L0/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 84,
+     "category": "security",
+     "severity": "high",
+     "title": "Private attributes populated from constructor values",
+     "explanation": "The new block copies entries from the raw ``values`` dict into ``__pydantic_private__`` when the key matches a private attribute name. This bypasses the intended encapsulation of private attributes, allowing callers to set them via model construction without validation, which can expose secrets or enable injection attacks. Private attributes should only be set internally (e.g., in ``__pydantic_post_init__``) or via explicit setter methods. Remove this block or restrict it to trusted internal code only."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Introduced a correctness issue where private attributes may not be initialized when using model_construct.",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 841,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attributes not set due to mutated `values` dict",
+     "explanation": "The added loop iterates over `values` after it has been mutated (items popped for field assignment and possibly moved to `_extra`). As a result, the original input values intended for private attributes are lost, so private attributes are never populated. Capture the original input before mutating it (e.g., `original_values = dict(values)`) and iterate over that copy when updating `__pydantic_private__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Potential correctness issue: private attributes are set without validation",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 1177,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Direct assignment to __pydantic_private__ bypasses attribute validation",
+     "explanation": "The new code updates private attributes by writing directly into the internal __pydantic_private__ dict. Private attributes may have type validators or other constraints that are normally enforced when setting them via setattr or the model's normal initialization path. Bypassing this validation can leave the model in an inconsistent state and cause later errors. Fix by assigning the values using setattr on the model instance (e.g., `setattr(m, k, v)`) after ensuring the attribute is a declared private attribute, or by invoking the existing private attribute handling logic instead of mutating the dict directly."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Potential bug: private attributes are set after post\u2011init hook, which may be too late for user code expecting them during model_post_init.",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 918,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L1/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attributes updated after model_post_init",
+     "explanation": "The new code assigns values to private attributes only after calling `m.model_post_init(None)`. If a user\u2011defined `model_post_init` implementation accesses private attributes, they will see default/uninitialized values, leading to incorrect behavior. Move the private\u2011attribute update before the `model_post_init` call or document that private attributes are not available during post\u2011init."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "The new private\u2011attribute handling uses the mutated `values` dict, so private attributes are never populated (or are populated with only leftover extra fields). This can cause missing private data and runtime errors.",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 717,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r0/f0",
+     "path": "pydantic/main.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attributes populated from mutated input dict",
+     "explanation": "The code mutates `values` while extracting field values (pop operations) and later iterates over the same `values` to assign private attributes. After the earlier processing `values` may be empty or contain only extra fields, so private attributes are not set as intended. Capture the original input dict (e.g., `original_values = dict(values)`) before any mutation and iterate over that copy when updating `__pydantic_private__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Potential incorrect handling of private attributes due to mutation of the input values dict",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 1002,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r1/f0",
+     "path": "pydantic/main.py",
+     "line": 115,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Private attribute update iterates over mutated `values` dict",
+     "explanation": "The new code iterates over `values.items()` after the function has already popped field entries and possibly merged remaining items into `fields_values` or `_extra`. This means private attributes may be set from a dict that no longer contains the original input values, leading to missing or duplicated attribute assignments. Copy the original input dict before mutating it (e.g., `original_values = dict(values)`) and iterate over that copy when updating `__pydantic_private__`."
+    }
+   ]
+  },
+  {
+   "case": "py-0059-clean-pydantic-model-construct-private",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Potential AttributeError when handling private attributes",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 1326,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0059-clean-pydantic-model-construct-private/L2/r2/f0",
+     "path": "pydantic/main.py",
+     "line": 80,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Assumes __private_attributes__ exists on the instance",
+     "explanation": "The added loop accesses `m.__private_attributes__` directly. If the model class defines no private attributes, this attribute is absent and accessing it raises an AttributeError, breaking model construction. Use `getattr(m, \"__private_attributes__\", ())` or check the class attribute instead before iterating."
+    }
+   ]
   }
  ]
 }

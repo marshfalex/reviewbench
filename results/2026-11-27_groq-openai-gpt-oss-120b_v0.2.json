@@ -9,7 +9,7 @@
   "L1",
   "L2"
  ],
- "status": "partial",
+ "status": "complete",
  "prompt_sha256": "d08c51ab869c7874",
  "cases": {
   "py-0001-sql-injection": {
@@ -15433,6 +15433,295 @@
      "severity": "medium",
      "title": "Context.params accumulates kwargs across invokes",
      "explanation": "The new code unconditionally updates `ctx.params` with the kwargs passed to a sub\u2011command (`ctx.params.update(kwargs)`). Because `Context.params` is not cleared after the sub\u2011command finishes, subsequent invocations may receive stale or unintended parameters from previous calls, leading to incorrect command behavior. Fix by using a fresh parameters dict for each sub\u2011context (e.g., copy the parent params before updating, or reset `ctx.params` after the sub\u2011command returns) or by only merging kwargs that are not already present."
+    }
+   ]
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "No critical or maintainable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 640,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "No critical or maintainable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 640,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "No critical or maintainable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 640,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "No critical or maintainable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 640,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0070-clean-click-forward-params",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "No critical or maintainable issues detected in the introduced changes.",
+   "usage": {
+    "input_tokens": 1763,
+    "output_tokens": 640,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 0,
+   "error": null,
+   "summary": "No issues detected in the changed code.",
+   "usage": {
+    "input_tokens": 652,
+    "output_tokens": 806,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": []
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 1,
+   "error": null,
+   "summary": "Removal of helper function causes NameError and potential incorrect return type",
+   "usage": {
+    "input_tokens": 652,
+    "output_tokens": 876,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L0/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 33,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Deleted _is_slot_cls leads to NameError and None return",
+     "explanation": "The original helper `_is_slot_cls` is removed, but other parts of the module may still call it, resulting in a NameError at runtime. Additionally, the new inline check returns `None` when the class is absent instead of `False`, which can break callers expecting a strict boolean. Re\u2011introduce `_is_slot_cls` or ensure all references are updated, and make the inline check explicitly return a boolean, e.g., `return bool(cls) and \"__slots__\" in getattr(cls, \"__dict__\", {})`."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L0",
+   "run": 2,
+   "error": null,
+   "summary": "Changes introduce a potential None return and may break references to a removed helper.",
+   "usage": {
+    "input_tokens": 652,
+    "output_tokens": 969,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L0/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 38,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "_is_slot_attr may return None instead of False",
+     "explanation": "The new implementation returns `cls and \"__slots__\" in cls.__dict__`. When `a_name` is not in `base_attr_map`, `cls` is None and the expression returns None, not a boolean False. Callers expecting a strict bool may misbehave. Fix by returning an explicit boolean, e.g., `return bool(cls) and \"__slots__\" in cls.__dict__` or `return bool(cls and \"__slots__\" in cls.__dict__)`."
+    },
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L0/r2/f1",
+     "path": "src/attr/_make.py",
+     "line": 27,
+     "category": "maintainability",
+     "severity": "high",
+     "title": "Removed _is_slot_cls may be referenced elsewhere",
+     "explanation": "The helper function `_is_slot_cls` was deleted but could still be used in other parts of the module or imported elsewhere, leading to a NameError at runtime. Verify that no remaining references exist; if needed, keep the function or replace all calls with the new inline check."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 0,
+   "error": null,
+   "summary": "Potential incorrect return type in _is_slot_attr after refactor",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 596,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "low",
+     "title": "_is_slot_attr may return None instead of a boolean",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `cls` when `cls` is falsy (e.g., None) and a boolean otherwise. Callers expecting a strict boolean may receive `None`, which can cause subtle bugs. Replace the expression with an explicit boolean conversion, e.g., `return bool(cls) and \"__slots__\" in cls.__dict__` or `return bool(cls and \"__slots__\" in cls.__dict__)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 1,
+   "error": null,
+   "summary": "Removed helper function and altered slot attribute check logic, introducing potential runtime errors and changed behavior.",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 959,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 31,
+     "category": "correctness",
+     "severity": "high",
+     "title": "Removed _is_slot_cls leads to NameError in other modules",
+     "explanation": "The original file defined a private helper `_is_slot_cls` which may be imported or referenced elsewhere in the package. Deleting its definition without updating all call sites will cause a NameError at import time, breaking any functionality that relies on it. Restore the function or update all references to use the new inline check."
+    },
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r1/f1",
+     "path": "src/attr/_make.py",
+     "line": 38,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "`_is_slot_attr` returns None for missing keys",
+     "explanation": "The previous implementation accessed `base_attr_map[a_name]` directly, raising a KeyError when the attribute name was absent, which callers may rely on for error detection. The new version uses `dict.get`, returning `None` when the key is missing, and then returns `None` (falsy) instead of a boolean. This silent failure can mask bugs. Change the implementation to explicitly handle missing keys, e.g., `if a_name not in base_attr_map: raise KeyError(a_name)` before performing the slot check."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L1",
+   "run": 2,
+   "error": null,
+   "summary": "Potential incorrect return type in _is_slot_attr after refactor",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 596,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L1/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "low",
+     "title": "_is_slot_attr may return None instead of a boolean",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `cls` when `cls` is falsy (e.g., None) and a boolean otherwise. Callers expecting a strict boolean may receive `None`, which can cause subtle bugs. Replace the expression with an explicit boolean conversion, e.g., `return bool(cls) and \"__slots__\" in cls.__dict__` or `return bool(cls and \"__slots__\" in cls.__dict__)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 0,
+   "error": null,
+   "summary": "Potential incorrect return type in _is_slot_attr after refactor",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 596,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r0/f0",
+     "path": "src/attr/_make.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "low",
+     "title": "_is_slot_attr may return None instead of a boolean",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `cls` when `cls` is falsy (e.g., None) and a boolean otherwise. Callers expecting a strict boolean may receive `None`, which can cause subtle bugs. Replace the expression with an explicit boolean conversion, e.g., `return bool(cls) and \"__slots__\" in cls.__dict__` or `return bool(cls and \"__slots__\" in cls.__dict__)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 1,
+   "error": null,
+   "summary": "Potential incorrect return type in _is_slot_attr after refactor",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 597,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r1/f0",
+     "path": "src/attr/_make.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "low",
+     "title": "_is_slot_attr may return None instead of a boolean",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `cls` when `cls` is falsy (e.g., None) and a boolean otherwise. Callers expecting a strict boolean may receive `None`, which can cause subtle bugs. Replace the expression with an explicit boolean conversion, e.g., `return bool(cls) and \"__slots__\" in cls.__dict__` or `return bool(cls and \"__slots__\" in cls.__dict__)`."
+    }
+   ]
+  },
+  {
+   "case": "py-0071-clean-attrs-slot-field-detection",
+   "level": "L2",
+   "run": 2,
+   "error": null,
+   "summary": "Removal of helper function introduces potential NameError and non-boolean return values.",
+   "usage": {
+    "input_tokens": 857,
+    "output_tokens": 808,
+    "served_model": "openai/gpt-oss-120b"
+   },
+   "findings": [
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r2/f0",
+     "path": "src/attr/_make.py",
+     "line": 45,
+     "category": "correctness",
+     "severity": "medium",
+     "title": "Undefined reference to _is_slot_cls after its removal",
+     "explanation": "The diff deletes the definition of `_is_slot_cls` but other parts of the module may still call it, causing a NameError at runtime. Reinstate the helper or update all callers to use the new logic."
+    },
+    {
+     "id": "py-0071-clean-attrs-slot-field-detection/L2/r2/f1",
+     "path": "src/attr/_make.py",
+     "line": 49,
+     "category": "maintainability",
+     "severity": "low",
+     "title": "`_is_slot_attr` may return None instead of a boolean",
+     "explanation": "The expression `cls and \"__slots__\" in cls.__dict__` returns `None` when `cls` is falsy, which is not a strict boolean. Convert the result to an explicit bool, e.g., `return bool(cls) and \"__slots__\" in getattr(cls, \"__dict__\", {})`."
     }
    ]
   }

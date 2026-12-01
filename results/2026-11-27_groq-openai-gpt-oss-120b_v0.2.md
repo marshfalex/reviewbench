@@ -1,20 +1,20 @@
 # groq / openai/gpt-oss-120b — ReviewBench v0.2
 
-Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`. Rates are hits/n (%, Wilson 95% CI).
+Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `complete`. Rates are hits/n (%, Wilson 95% CI).
 
 ## public
 
 | level | difficulty | any-of-k recall | all-of-k recall | per-run recall | precision (adjudicated) | control runs w/ FP | unadjudicated | errors |
 |---|---|---|---|---|---|---|---|---|
-| L0 | all | 30/35 (86%, 71–94) | 25/35 (71%, 55–84) | 82/105 runs; per-bug mean 78% (95% CI 62–89, 35 bugs) | not measured (89 of 92 unjudged) | 3/105 (3%, 1–8) | 89 | 0 |
-| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (89 of 92 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
-| L0 | hard | 14/18 (78%, 55–91) | 10/18 (56%, 34–75) | 35/54 runs; per-bug mean 65% (95% CI 42–82, 18 bugs) | not measured (89 of 92 unjudged) | 0/93 (0%, 0–4) | 77 | 0 |
-| L1 | all | 30/35 (86%, 71–94) | 21/35 (60%, 44–74) | 74/105 runs; per-bug mean 70% (95% CI 54–83, 35 bugs) | not measured (64 of 67 unjudged) | 3/103 (3%, 1–8) | 64 | 0 |
-| L1 | easy | 17/17 (100%, 82–100) | 12/17 (71%, 47–87) | 42/51 runs; per-bug mean 82% (95% CI 59–94, 17 bugs) | not measured (64 of 67 unjudged) | 3/12 (25%, 9–53) | 11 | 0 |
-| L1 | hard | 13/18 (72%, 49–88) | 9/18 (50%, 29–71) | 32/54 runs; per-bug mean 59% (95% CI 37–78, 18 bugs) | not measured (64 of 67 unjudged) | 0/91 (0%, 0–4) | 53 | 0 |
-| L2 | all | 31/35 (89%, 74–96) | 22/35 (63%, 46–77) | 78/105 runs; per-bug mean 74% (95% CI 58–86, 35 bugs) | not measured (69 of 69 unjudged) | 0/102 (0%, 0–4) | 69 | 0 |
-| L2 | easy | 17/17 (100%, 82–100) | 13/17 (76%, 53–90) | 44/51 runs; per-bug mean 86% (95% CI 63–96, 17 bugs) | not measured (69 of 69 unjudged) | 0/12 (0%, 0–24) | 11 | 0 |
-| L2 | hard | 14/18 (78%, 55–91) | 9/18 (50%, 29–71) | 34/54 runs; per-bug mean 63% (95% CI 40–81, 18 bugs) | not measured (69 of 69 unjudged) | 0/90 (0%, 0–4) | 58 | 0 |
+| L0 | all | 30/35 (86%, 71–94) | 25/35 (71%, 55–84) | 82/105 runs; per-bug mean 78% (95% CI 62–89, 35 bugs) | not measured (90 of 93 unjudged) | 3/108 (3%, 1–8) | 90 | 0 |
+| L0 | easy | 16/17 (94%, 73–99) | 15/17 (88%, 66–97) | 47/51 runs; per-bug mean 92% (95% CI 70–98, 17 bugs) | not measured (90 of 93 unjudged) | 3/12 (25%, 9–53) | 12 | 0 |
+| L0 | hard | 14/18 (78%, 55–91) | 10/18 (56%, 34–75) | 35/54 runs; per-bug mean 65% (95% CI 42–82, 18 bugs) | not measured (90 of 93 unjudged) | 0/96 (0%, 0–4) | 78 | 0 |
+| L1 | all | 30/35 (86%, 71–94) | 21/35 (60%, 44–74) | 74/105 runs; per-bug mean 70% (95% CI 54–83, 35 bugs) | not measured (65 of 68 unjudged) | 3/108 (3%, 1–8) | 65 | 0 |
+| L1 | easy | 17/17 (100%, 82–100) | 12/17 (71%, 47–87) | 42/51 runs; per-bug mean 82% (95% CI 59–94, 17 bugs) | not measured (65 of 68 unjudged) | 3/12 (25%, 9–53) | 11 | 0 |
+| L1 | hard | 13/18 (72%, 49–88) | 9/18 (50%, 29–71) | 32/54 runs; per-bug mean 59% (95% CI 37–78, 18 bugs) | not measured (65 of 68 unjudged) | 0/96 (0%, 0–4) | 54 | 0 |
+| L2 | all | 31/35 (89%, 74–96) | 22/35 (63%, 46–77) | 78/105 runs; per-bug mean 74% (95% CI 58–86, 35 bugs) | not measured (70 of 70 unjudged) | 0/108 (0%, 0–3) | 70 | 0 |
+| L2 | easy | 17/17 (100%, 82–100) | 13/17 (76%, 53–90) | 44/51 runs; per-bug mean 86% (95% CI 63–96, 17 bugs) | not measured (70 of 70 unjudged) | 0/12 (0%, 0–24) | 11 | 0 |
+| L2 | hard | 14/18 (78%, 55–91) | 9/18 (50%, 29–71) | 34/54 runs; per-bug mean 63% (95% CI 40–81, 18 bugs) | not measured (70 of 70 unjudged) | 0/96 (0%, 0–4) | 59 | 0 |
 
 ## Per case
 
@@ -229,3 +229,7 @@ Created 2026-11-27T00:42:12+00:00, k=3 runs per case and level, status `partial`
 | py-0069-clean-jinja-async-variant-pickleable | L2 | control | 0 | 0 | 0 | 0 | 3 | 0 |
 | py-0070-clean-click-forward-params | L0 | control | 0 | 0 | 0 | 0 | 2 | 0 |
 | py-0070-clean-click-forward-params | L1 | control | 0 | 0 | 0 | 0 | 1 | 0 |
+| py-0070-clean-click-forward-params | L2 | control | 0 | 0 | 0 | 0 | 0 | 0 |
+| py-0071-clean-attrs-slot-field-detection | L0 | control | 0 | 2 | 0 | 0 | 1 | 0 |
+| py-0071-clean-attrs-slot-field-detection | L1 | control | 0 | 1 | 0 | 0 | 1 | 0 |
+| py-0071-clean-attrs-slot-field-detection | L2 | control | 0 | 0 | 0 | 0 | 1 | 0 |
